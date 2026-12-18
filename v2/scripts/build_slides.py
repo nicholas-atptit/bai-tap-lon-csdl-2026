@@ -159,7 +159,7 @@ def build():
     bullets(s, ["Users WITHOUT LOGIN — không đăng nhập thật, không mật khẩu trong repo", f"Nhóm test SEC: {R.pass_of('SEC')}/{R.gtotal('SEC')} PASS", "Chưa làm: TDE, Row-Level Security, SQL Server Audit"], y=9.5, h=6, size=18, gap=8)
     s = new("Chỉ mục và hiệu năng — số đo thật", n); n += 1
     pic(s, chart_png(), 1.5, 3.0, w=19.5)
-    bullets(s, ["1 triệu dòng giá, 388 nghìn dự báo", "STATISTICS IO, trung vị 5 lần, cache ấm, một máy", "Không chứng minh: chi phí ghi của chỉ mục; IX_ModelRun_Model; I/O lạnh", "B3 đủ chỉ mục dao động 8–11 reads giữa các cấu hình"], x=21.6, y=3.2, w=10.8, h=12, size=14, gap=8)
+    bullets(s, [f"{R.fmt(R.BEN['results']['1m']['info']['price_rows'])} dòng giá, {R.fmt(R.BEN['results']['1m']['info']['prediction_rows'])} dự báo", f"STATISTICS IO, trung vị {R.BEN['reps']} lần, cache ấm, một máy", "Không chứng minh: chi phí ghi của chỉ mục; IX_ModelRun_Model; I/O lạnh", f"B3 với đủ chỉ mục: {R.bench('ALL_INDEXES', 'B3')} logical reads"], x=21.6, y=3.2, w=10.8, h=12, size=14, gap=8)
     s = new("Chất lượng dữ liệu theo thời điểm", n); n += 1
     rows28 = [r for r in R.QOUT["Q28"][-1]["rows"] if r[0] == "SYNTHETIC_DEMO_V2_ALT"]
     table(s, ["Loại ô (dataset 2)", "Số ô"], [(r[1], r[2]) for r in rows28], 1.5, 3.4, 15, [9, 3], 14, 1.2)
@@ -170,16 +170,23 @@ def build():
                 "Tổng quan gọi /v1/overview. Đối chiếu api.vw_Overview với COUNT_BIG(*) trên dbo.DailyPrice.",
                 "CSV → SHA-256 → staging → usp_ImportDailyPrices. ABORT hoàn tác giá và lưu đợt FAILED.",
                 "Hai user WITHOUT LOGIN, EXECUTE AS và REVERT. HTTP chưa xác thực, chỉ demo cục bộ."], size=22, gap=12)
-    s = new("Kiểm thử theo bằng chứng lưu trữ", n); n += 1
-    grp = [(g, R.GRP[g]["PASS"], ", ".join(f"{R.GRP[g][st]} {st}" for st in R.GRP[g] if st != "PASS") or "—") for g in ["DEP", "INT", "EVAL", "PROC", "IMP", "SEC", "CONC", "MIG", "QRY", "DEMO", "COMPAT", "DOCS"] if g in R.GRP]
-    table(s, ["Nhóm", "PASS", "Khác"], grp, 1.5, 3.2, 17, [4, 3, 8], 12, 0.85)
+    integrated = "APP" in R.GRP and "E2E" in R.GRP
+    if integrated:
+        s = new("Đối chiếu trước và sau khi nhập CSV", n); n += 1
+        for x, name, caption in [(1.1,"overview","E2E-01 · Tổng quan trước khi nhập"),
+                                 (17.3,"import_ok","E2E-10 · Sổ cái sau khi nhập")]:
+            pic(s,R.FINAL/"e2e_screens"/(name+".png"),x,3.3,w=15.4)
+            tb(s,x,14.6,15.4,1.8,caption,16,True)
+    s = new("Kết quả kiểm thử tích hợp" if integrated else "Kiểm thử theo bằng chứng lưu trữ", n); n += 1
+    grp = [(g, R.GRP[g]["PASS"], ", ".join(f"{R.GRP[g][st]} {st}" for st in R.GRP[g] if st != "PASS") or "—") for g in ["DEP", "INT", "EVAL", "PROC", "IMP", "SEC", "CONC", "MIG", "QRY", "DEMO", "COMPAT", "APP", "E2E", "DOCS"] if g in R.GRP]
+    table(s, ["Nhóm", "PASS", "Khác"], grp, 1.5, 3.2, 17, [4, 3, 8], 12, 0.80)
     bullets(s, [f"Commit {R.SHA} • {len(R.TESTS)} bản ghi: " + ", ".join(f"{R.TOT[k]} {k}" for k in ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"] if R.TOT[k]),
                 f"44 test V1 chạy nguyên văn: {R.COMPAT_UNCHANGED} PASS, {R.COMPAT_NA} NOT APPLICABLE có giải thích",
                 f"SQL Server {R.ENG}; commit {R.SHA}", "Demo SSMS: integrity · SQL phức tạp · giao dịch · đúng thời điểm · hai cửa sổ"], x=19.2, y=3.2, w=13.2, h=13, size=15, gap=8)
     s = new("Hạn chế — nói trước khi được hỏi", n); n += 1
-    bullets(s, ["Một instance, một phiên bản engine (17.0); phiên bản khác: NOT VERIFIED", "Dữ liệu mô phỏng; không kết luận về thị trường; không phải khuyến nghị đầu tư",
+    bullets(s, [f"Một instance, một phiên bản engine ({R.ENG}); phiên bản khác: NOT VERIFIED", "Dữ liệu mô phỏng; không kết luận về thị trường; không phải khuyến nghị đầu tư",
                 "Đồng thời: cuộc đua lặp 8 lần chứng minh bất biến, không đo thông lượng; leo thang khoá: NOT VERIFIED",
-                "Benchmark cache ấm; chi phí ghi của chỉ mục không kết luận", "Sao lưu: restore vào CSDL mới đã kiểm; point-in-time restore: NOT VERIFIED",
+                "Benchmark cache ấm; chi phí ghi của chỉ mục không kết luận", "Phục hồi dữ liệu không được kiểm thử trong đợt này",
                 "Chuẩn hoá bằng tay; DailyPrice là ngoại lệ BCNF có chủ ý", "Nâng cấp từ lược đồ 12 bảng: chưa kiểm thử"], size=23, gap=12)
     s = new("Kết luận", n); n += 1
     bullets(s, ["Một CSDL T-SQL có thể bảo vệ được: thiết kế có lý do, toàn vẹn bằng ràng buộc/trigger, giao dịch đã đo trên engine", "Đúng đắn theo thời điểm: AsOfDate tường minh, universe theo thời điểm, NULL thay vì 0",

@@ -26,6 +26,8 @@ def main():
     run = Path(sys.argv[1]) if len(sys.argv) > 1 else next((r for r in sorted(RUNS.iterdir(), reverse=True) if complete(r)), None)
     if run is None or not complete(run): sys.exit("no complete run found (a partial --only run cannot be curated)")
     d = json.loads((run / "results.json").read_text(encoding="utf-8"))
+    if not all((run / f).is_file() for f in COPY):
+        sys.exit("missing evidence inputs")
     if any(r["status"] in ("FAIL","BLOCKED") or (r["status"]=="NOT RUN" and r["test_id"]!="CONC-20") for r in d["results"]): sys.exit("incomplete run")
     if FINAL.exists():   # replace only what this script writes; other evidence (object_inventory.json, clone_repro.json) is kept
         for p in FINAL.iterdir():
@@ -37,6 +39,14 @@ def main():
         if s.exists(): (FINAL / f).write_text(redact(s.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
     if (run / "demo_outputs").exists():
         (FINAL / "demo_outputs").mkdir(); [(FINAL / "demo_outputs" / p.name).write_text(redact(p.read_text(encoding="utf-8")), encoding="utf-8") for p in (run / "demo_outputs").glob("*.txt")]
+    import struct
+    images = FINAL / "e2e_screens"
+    images.mkdir(exist_ok=True)
+    for name in ("overview", "import_ok"):
+        raw = (run/"e2e_screens"/(name+".png")).read_bytes()
+        if raw[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",raw[16:24]) != (1280,900):
+            raise ValueError("Invalid browser capture")
+        (images/(name+".png")).write_bytes(raw)
     res = d["results"]; tot = Counter(r["status"] for r in res); grp = defaultdict(Counter)
     for r in res: grp[r["group"]][r["status"]] += 1
     order = ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"]

@@ -64,15 +64,32 @@ def main():
                     if m: findings.append(f"{rel}: private path ({m.group(0)[:30]})")
     # 2b -- machine/account identifiers of whoever runs the gate (evidence included; Office containers unzipped). Natural-language words are not flagged:
     #       the account name only counts in path/e-mail/domain form; the host/domain name counts anywhere (case-insensitive).
+    import hashlib
+    exception = json.loads((V2/"evidence/baseline_exceptions.json").read_text(encoding="utf-8"))
+    locked = ('report/MarketLabVN30_Report.docx', 'report/MarketLabVN30_Report.md', 'report/MarketLabVN30_Report.pdf', 'tests/publication_evidence/controlled_import_conflict.log', 'tests/publication_evidence/preflight.log', 'tests/reference_evidence/10_preflight.log', 'tests/reference_evidence/expected_import_conflict_demo.log', 'tests/reference_evidence/expected_migration_refusal.log')
+    if a.base != BASE or exception["baseline"] != BASE or set(exception["files"]) != set(locked):
+        sys.exit("Invalid historical exception scope")
+    for path in locked:
+        old = subprocess.check_output(["git","show",BASE+":"+path],cwd=ROOT)
+        if old != (ROOT/path).read_bytes() or hashlib.sha256(old).hexdigest() != exception["files"][path]:
+            sys.exit("Historical exception bytes differ: "+path)
+    ok.append("Historical upstream: 8/8 SHA-256 and Git blobs match. Legacy host names remain public.")
+    legacy_hosts = set()
+    for path in locked:
+        if path.endswith(".log"):
+            legacy_hosts.update(re.findall(r"(?i)\bServer ([\w.-]+), Line \d+", (ROOT/path).read_text(errors="replace")))
+    if not legacy_hosts:
+        sys.exit("Cannot verify historical host identity")
     ident = []
     host_like = [v for v in {os.environ.get("COMPUTERNAME", ""), os.environ.get("USERDOMAIN", "")} if len(v) > 2]
+    host_like.extend(legacy_hosts)
     user = os.environ.get("USERNAME", "")
     pats_id = [re.compile(r"\b" + re.escape(h) + r"\b", re.I) for h in host_like]
     if len(user) > 2: pats_id.append(re.compile(r"(?:[\\/]|@)" + re.escape(user) + r"\b|\b" + re.escape(user) + r"@", re.I))
     pats_id.append(re.compile(r"\bServer ([A-Za-z0-9_-]+), Line \d+", re.I))   # SQL Server error text names the host; evidence must show <redacted>
     for f in files:
         rel = f.relative_to(ROOT).as_posix(); suf = f.suffix.lower()
-        if f.resolve() == SELF: continue
+        # Scan the gate source for identifiers too.
         blobs = []
         if suf in TEXT_EXT or suf == ".log": blobs = [f.read_text(encoding="utf-8-sig", errors="replace")]
         elif suf == ".pdf":
@@ -91,8 +108,11 @@ def main():
                     if re.search(pat, b): findings.append(f"{rel}: {what} in document")
             for p in pats_id:
                 m = p.search(b)
+                if m and rel in locked and (m.group(0).casefold() in {h.casefold() for h in legacy_hosts} or
+                        (m.lastindex and m.group(1).casefold() in {h.casefold() for h in legacy_hosts})):
+                    continue
                 if m and not (p.pattern.startswith(r"\bServer") and m.group(1).lower() in ("<redacted>", "redacted")): ident.append(f"{rel}: host/account identifier"); break
-    (bad if ident else ok).append("no host/account identifiers of the build machine in any repository file (evidence and Office XML included)" + (": " + "; ".join(sorted(set(ident))[:8]) if ident else ""))
+    (bad if ident else ok).append("V2 and all non-exempt files: no detected build host/account identifiers" + (": " + "; ".join(sorted(set(ident))[:8]) if ident else ""))
     (bad if findings else ok).append("no secrets / private paths in deliverables" + (": " + "; ".join(findings[:8]) if findings else ""))
     (bad if ext_bad else ok).append("no forbidden file types" + (": " + "; ".join(ext_bad[:8]) if ext_bad else ""))
     (bad if big else ok).append(f"no file over {MAX_BYTES // 1048576} MB" + (": " + "; ".join(big) if big else ""))

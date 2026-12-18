@@ -29,6 +29,9 @@ def measure(name):
 def main():
     res = {}
     v1 = new_db_name("inv1"); v2 = None
+    import os
+    if os.environ.get("MARKETLAB_SCRATCH_JOURNAL"):
+        create_scratch(v1)
     try:
         text = V1_AIO.read_text(encoding="utf-8-sig").replace("MarketLabVN30_Demo", v1)
         rc, _ = sqlcmd(None, text=text); assert rc == 0, "V1 deploy failed"
@@ -44,4 +47,9 @@ def main():
     for k in Q: print(f"{k:38}{res['V1'][k]:>6}{res['V2'][k]:>6}")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        import os
+        if os.environ.get("MARKETLAB_SCRATCH_JOURNAL"):
+            cleanup_owned()

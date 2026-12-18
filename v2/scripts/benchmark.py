@@ -166,7 +166,7 @@ def markdown(allres, env, reps):
               "Index sizes (MB): " + ", ".join(f"{k}={v}" for k, v in sorted(i["index_sizes_mb"].items())), ""]
     return "\n".join(L)
 
-if __name__ == "__main__":
+def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--scales", default="10k,100k"); ap.add_argument("--reps", type=int, default=5); a = ap.parse_args()
     env = engine_info(); allres = {}
     outdir = Path(__file__).resolve().parents[1] / "evidence" / "benchmark"; outdir.mkdir(parents=True, exist_ok=True)
@@ -176,3 +176,11 @@ if __name__ == "__main__":
     (outdir / "results.json").write_text(json.dumps(dict(engine=env, reps=a.reps, commit=git_sha(), results=allres), indent=1, default=str), encoding="utf-8")
     (outdir / "RESULTS.md").write_text(markdown(allres, env, a.reps), encoding="utf-8")
     print("wrote", outdir)
+
+if __name__ == "__main__":
+    try:
+        main()
+    finally:
+        import os
+        if os.environ.get("MARKETLAB_SCRATCH_JOURNAL"):
+            cleanup_owned()

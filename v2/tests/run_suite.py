@@ -56,4 +56,9 @@ def main():
     sys.exit(1 if any(r["status"] in ("FAIL", "BLOCKED") or (r["status"] == "NOT RUN" and r["test_id"] != "CONC-20") for r in rec.results) else 0)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        import os
+        if os.environ.get("MARKETLAB_SCRATCH_JOURNAL"):
+            cleanup_owned()

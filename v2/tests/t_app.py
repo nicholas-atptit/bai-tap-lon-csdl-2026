@@ -47,12 +47,27 @@ def run_all(rec: Recorder, ctx: dict):
         def sessions():
             from marketlab_api.db import Db
             db = Db(Settings(server=SERVER, database=name))
+            # Observe the real SQL session immediately before physical close.
+            from unittest.mock import patch
+            original = pyodbc.connect
+            observations = []
+            class Observed:
+                def __init__(self, *args, **kwargs):
+                    self.sql = original(*args, **kwargs)
+                    self.initial = scalar(self.sql,"SELECT USER_NAME()")
+                def cursor(self):
+                    return self.sql.cursor()
+                def close(self):
+                    try:
+                        observations.append(rows(self.sql,"SELECT USER_NAME(),XACT_STATE(),@@TRANCOUNT") == [(self.initial,0,0)])
+                    finally:
+                        self.sql.close()
             for role in ("reader", "operator") * 5:
-                with db.session(role) as conn:
+                with patch.object(pyodbc,"connect",Observed), db.session(role) as conn:
                     if rows(conn, "SELECT USER_NAME(),XACT_STATE(),@@TRANCOUNT") != [("ml_app_"+role,0,0)]:
                         return False
                     conn.cursor().execute("BEGIN TRANSACTION")
-            return not pyodbc.pooling
+            return not pyodbc.pooling and observations == [True]*10
         rec.check("APP-41", G, "Alternating impersonated sessions start clean after open transactions", True, sessions)
         G_ = lambda u: cl.get(u)
         norm = lambda p: re.sub(r"\{[^}]*\}", "{}", p)
@@ -294,6 +309,36 @@ def run_all(rec: Recorder, ctx: dict):
         rd = dead.get("/v1/overview")
         rec.check("APP-39", G, "Database unavailable / not installed: 503 with the standard error body and no connection-string or driver text", (503, True, False),
                   lambda: (rd.status_code, contract(rd), any(w in rd.text for w in ("Driver", "Trusted_Connection", "Server=", "localhost"))), "")
+        def concurrent_import():
+            from concurrent.futures import ThreadPoolExecutor
+            from threading import Barrier
+            import uuid
+            gate = Barrier(2)
+            payload = (hdr + f"DEMO06,{days[1]},10,11,9,10,6622\n").encode()
+            digest = hashlib.sha256(payload).hexdigest()
+            def send(i):
+                with TestClient(create_app(Settings(server=SERVER, database=name)), base_url="http://127.0.0.1") as client:
+                    gate.wait(timeout=15)
+                    response = client.post("/v1/imports", data={"dataset_id":3},
+                                           files={"file":(f"race{i}.csv",payload,"text/csv")})
+                    data = response.json()
+                    return i, response.status_code, data.get("code"), data["batch"]
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                replies = list(pool.map(send, (0,1)))
+            ledger = {row[0]:row[1:] for row in S("SELECT BatchId,SourceLabel,Status FROM dbo.ImportBatch WHERE DatasetId=3 AND SourceSha256=?",digest)}
+            keys = set()
+            for i, status, code, batch in replies:
+                label, state = ledger[batch["batch_id"]]
+                match = re.fullmatch(rf"race{i}\.csv \[([0-9a-f-]+)\]",label)
+                if not match or state != batch["status"] or batch["sha256"] != digest:
+                    return False
+                keys.add(uuid.UUID(match[1]))
+                if (status,code,state) not in [(201,None,"CLOSED"), (409,"SQL_51052","FAILED")]:
+                    return False
+            return (len(keys)==len(ledger)==2 and sorted(x[1] for x in replies)==[201,409]
+                    and scalar(d,"SELECT COUNT(*) FROM stg.DailyPriceImport")==0
+                    and scalar(d,"SELECT COUNT(*) FROM dbo.DailyPrice WHERE DatasetId=3 AND StockId=6 AND TradeDate=? AND Volume=6622",days[1])==1)
+        rec.check("APP-42",G,"Concurrent identical bytes return the correct UUID ledger row to each caller",True,concurrent_import)
         # ---------------------------------------------------------------- repository hygiene of the app layer
         bad_tokens = re.compile(r"amazonaws|mangum|boto3|\bs3://|cloudfront|lambda_handler|aws-sdk", re.I)
         offenders = [str(p.relative_to(ROOT)) for p in APP.rglob("*") if p.is_file() and "node_modules" not in p.parts and ".venv" not in p.parts and "dist" not in p.parts and p.suffix in (".py", ".ts", ".tsx", ".sql", ".json", ".html", ".css")

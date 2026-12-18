@@ -1,11 +1,11 @@
 # RELEASE_MANIFEST — danh sách tệp của bản V2 kèm SHA-256
 
-* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `52cdcc2c4a0f`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
+* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `c75b44eaa789`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
 * Danh sách gồm mọi tệp theo dõi + chưa theo dõi nhưng không bị bỏ qua dưới `v2/`, trừ chính tệp này; sinh bằng `scripts/build_release_manifest.py` (`--check` so sánh với tệp hiện có).
 * Mã băm cho phép kiểm tra tệp đã nhận có đúng như đã phát hành; **không** chứng minh tác giả (không có chữ ký số).
 * Tệp V1 ở thư mục gốc repo **không** thuộc danh sách vì không bị sửa (byte-identical với `main`; test `COMPAT-00`).
 
-Tổng: **174** tệp.
+Tổng: **178** tệp.
 
 ## (gốc v2) — tệp gốc của v2 (5 tệp)
 
@@ -124,11 +124,12 @@ Tổng: **174** tệp.
 | `docs/erd/physical_erd.png` | 622564 | `0e1a33afcc244794ccbcaafa12421995f1ba835f6bc54b4f8e9df972d2a8e222` |
 | `docs/erd/physical_erd.svg` | 367559 | `028c9880530c2542b4cf2066567087da38f862b9937717527f5b21c46472dd9c` |
 
-## evidence — bằng chứng (kết quả thật) (25 tệp)
+## evidence — bằng chứng (kết quả thật) (26 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
 | `evidence/backup_restore/result.json` | 1701 | `78ed02066479f56bb99ef899bd8efc8319cad88264f409ad971708daab2f33bd` |
+| `evidence/baseline_exceptions.json` | 1241 | `87884e71b4fc56525286346f925509e12e93a9cfd1c89f4329af035804427af6` |
 | `evidence/benchmark/RESULTS.md` | 9702 | `d31581f11203b358a9f37aadbfc37ea3151677b9afa9c42d08e72db951cdd0ef` |
 | `evidence/benchmark/results.json` | 98334 | `15abb9e28915606b7b37eeeefe18778328d3f1e594e11959ae3d26aeb6044f8f` |
 | `evidence/final/SUMMARY.md` | 1858 | `d1d6f2a61b8e64af9bfad40274feac93260950a63cabc1d8e69f4a4f58305600` |
@@ -178,27 +179,30 @@ Tổng: **174** tệp.
 | `report/BAO_CAO_MarketLab_V2.docx` | 848823 | `e7108d381bcfa10966908afc9b326fcc05940a59ff9f20d33fbe8571a088fda6` |
 | `report/BAO_CAO_MarketLab_V2.pdf` | 934361 | `f9baec71f1ca4f8d4a6fd15e429ddf95f18d4e10c334f328cdda54ecfe0a28b2` |
 
-## scripts — bộ sinh/benchmark/kiểm tra (17 tệp)
+## scripts — bộ sinh/benchmark/kiểm tra (20 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
+| `scripts/Verify-Interactive.ps1` | 1414 | `4f0ad65cb9fb5187bbb107514319bd6152fc5e7a1dfdf2d494f0544e574f306b` |
 | `scripts/backup_restore_demo.py` | 5603 | `d9f58636447ae525809cdb2b010644f16ab72865e369027995db1599c9021125` |
-| `scripts/benchmark.py` | 15894 | `9526d90c06551f2f3d216853be47187faaedccac4c06a415510a286d34bb8ae4` |
+| `scripts/benchmark.py` | 16046 | `9b5c6313c172187b1285a2b996801774107f93a3c0abd91bd1b7124fd3fb7af3` |
 | `scripts/build_data_dictionary.py` | 6366 | `c9c333cade113a02ca9484f604146f4555745a9e66982f6fd82a249c8a6f81bc` |
 | `scripts/build_erd.py` | 18982 | `3b0304b5811652b6fffc1e7a38c9cf631b2ed08461e43f07c9da488bb168dbfd` |
-| `scripts/build_final_evidence.py` | 4601 | `ceef3e5ed269988e94f6187764cc93aa6a26205a37bf3ab9031e81b10038901a` |
+| `scripts/build_final_evidence.py` | 5082 | `d7921f6056c3a42379a3bf81234f0d95deb8a9ec2afbc5a030751e25cac4476b` |
 | `scripts/build_master_demo.py` | 2240 | `6112884f82af0cb53d97e06d417463af91028792f0004af8f08d01fe701532ab` |
 | `scripts/build_queries.py` | 2216 | `bc9de061ed16e5195acde5c6a0eae48d4cb6e89c97fce3b5f4e6b289d0b6f461` |
 | `scripts/build_query_handbook.py` | 4582 | `0ea672422691ecf7aa25a0a39efe2e077b8fbd60390f7eca9c2ce0aaf1e11543` |
 | `scripts/build_release_manifest.py` | 3562 | `ec38bb228b09aed3e425fe2c2d5b3f535035b5fd998fe72e5769538c76950d05` |
-| `scripts/build_report.py` | 34350 | `741ae498765a6ee7db403d6a228ed7b5d5934e71a70936ab4ea1e86ac689395d` |
-| `scripts/build_slides.py` | 21729 | `26c9d47b3a0488fa365488c4fc5710ba05521d3132bff057e8e96b1f5612b26c` |
+| `scripts/build_report.py` | 34827 | `696db227a7ecdd78a8a81706c1b374869fae2c3b458d002e952795bf8614eaee` |
+| `scripts/build_slides.py` | 22357 | `dd1fb4ae2c499d77ffe0d7e5ecde4aa8b24dbe4a0de41674901bc9ecceaeb8a2` |
 | `scripts/build_sql_map.py` | 2244 | `08bc84d7e0986386e31ff2880a4795aff34f3ce5e3c5af9d8043333b23646803` |
 | `scripts/build_v2.py` | 17042 | `8a89d1b45118ea1e5787af87fa64300b8c7aef4cf1a84e4188d3afbfec642654` |
-| `scripts/check_v2_publication.py` | 8088 | `32c3e4c13a7a3daac70f28601d541ca7899ea86e85bc457a27359d5effb623dc` |
+| `scripts/check_v2_publication.py` | 9668 | `671c1bebf8e59cc15af041f4616727608ecad297070c71c94c5f8ffa9c457165` |
 | `scripts/clone_repro.py` | 5617 | `65fa592a493633bdb2295307bad52a4ae85dd598184fb07de24558d7fc693321` |
 | `scripts/deploy_scratch.ps1` | 1509 | `6b5f201ea1f30a4bbd1072621c6b705f48066ccfff0660b5e5ec6355f7ca6a1a` |
-| `scripts/object_inventory.py` | 2691 | `e9dc0a60c14f9cf4498025fefc5ad3b13a8866cdd55b8834297fd35e559b0187` |
+| `scripts/object_inventory.py` | 2912 | `c96ca95752903862e55172dcecc76f451443addd0ce855f6421279affd528953` |
+| `scripts/render_check.py` | 1069 | `5246d66c47a79eaad5cba5da954d26e50b81a3fa4413c38fc9bb367d71555f22` |
+| `scripts/verify_interactive.py` | 9583 | `f29022eb1d540ac12ff5390d1f097e816cc1a29bc0e22ddc68eb0957476ea9a6` |
 
 ## slides — bài trình bày (2 tệp)
 
@@ -229,19 +233,19 @@ Tổng: **174** tệp.
 | Tệp | Byte | SHA-256 |
 |---|---|---|
 | `tests/app_contract.py` | 2555 | `55fbc7015522439f9b602d92c2912ad4a74093e8dc093a121fbc13d4204eddd0` |
-| `tests/common.py` | 8750 | `49e3a186a82621c669fdd7ef66ddc75625c2faea69fd6d68fba97bb35faeadf5` |
+| `tests/common.py` | 10802 | `ead8372ff3505b0e613bf755d5adb8f5917359d81f7e14401e77bf90ae10eeec` |
 | `tests/independent_eval.py` | 4232 | `d9ea98cb18ab16690ae7ccfceaf2bfac92f292ab32200a7022df4b3831d8668d` |
-| `tests/run_suite.py` | 3054 | `eda11ec2bfab69a433dd9224b331beefd9be7c6a10fa59af7d3d546657cb0936` |
-| `tests/t_app.py` | 34644 | `a7a80690a63e779a2e6bb2e566ef866fbd9e011524cd04d760ad45aa93bdb72e` |
+| `tests/run_suite.py` | 3181 | `f00de3f614aed5912569337ed2afc16e79a246d68516acc9898957d1f530fdb5` |
+| `tests/t_app.py` | 37498 | `4fcf3ca3891088470444295ea2becda68b09b6b4f6c114d4fe493f502ea259c5` |
 | `tests/t_app_e2e.py` | 23679 | `3cd18568ea4dcc7a0daff93bb34ea3a551e780435a2c74ffde0d8a224ad816db` |
 | `tests/t_conc.py` | 20361 | `565d4bc75cae57daa9dd8deea28ed7e06edb15a8ca0caf51db2aa001a03bc1dd` |
 | `tests/t_demo.py` | 11447 | `f149fc8a68155d9525892668337dc65d29150d4ba786c6d36b0afad6dd305ab3` |
 | `tests/t_docs.py` | 6493 | `d4b54badec13d5c3ea9f59866ef8249dd4dd5228eaba41207248a1fe8000fe9a` |
 | `tests/t_eval.py` | 16996 | `85d73671fc958e439e207a4a910650e0958f3b74d170b0637fa60e2473da125c` |
 | `tests/t_import.py` | 13620 | `2f5a2c8180e0f227f8607dde84791940d537582c9de8b3123ad98f73ed0a0e99` |
-| `tests/t_integrity.py` | 18919 | `870b6a96a0f109d83e4f185d9c26b77ca2298e5dd95711fe9d8368926c6428cf` |
+| `tests/t_integrity.py` | 18663 | `6b5f1f28d4d90e76253d32adecaf270d18473c719964bcde2ffdae1a57077da3` |
 | `tests/t_legacy_v1.py` | 4247 | `564cd46fdedb75a8f65c5d0f104bfb5650e4de2ab1901e8dbc4ccc1ddd2b0fb5` |
-| `tests/t_migration.py` | 14020 | `936258fcd7a4cdcbe80866f1721f5db753e6d5d298857c1111e1965e47a95872` |
+| `tests/t_migration.py` | 13991 | `0417f59a927b67f0ad09e51f98f96495bad425fd5ef7d7a563e015c4c77aa512` |
 | `tests/t_proc.py` | 16123 | `d548a44947cfd2254e5929693531cfd7bd8ef4a46d996e533c4e98d3eeca83b1` |
 | `tests/t_queries.py` | 18948 | `3513d8254be6d89c66396a74b4973dbf35552cfea0742671cf27c222f0588010` |
 | `tests/t_security.py` | 9328 | `9795397b967db29ae292bdc330da788377f535a8de7de991a680aabd605fc664` |

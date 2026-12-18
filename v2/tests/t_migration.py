@@ -10,6 +10,9 @@ V1TABLES = ["Market", "Industry", "Stock", "Dataset", "TradingDay", "DailyPrice"
 
 def deploy_v1(tag):
     name = new_db_name(tag)
+    import os
+    if os.environ.get("MARKETLAB_SCRATCH_JOURNAL"):
+        create_scratch(name)
     text = V1_AIO.read_text(encoding="utf-8-sig").replace("MarketLabVN30_Demo", name)
     rc, out = sqlcmd(None, text=text)
     return name, rc, out
@@ -119,10 +122,11 @@ def run_all(rec: Recorder, ctx: dict):
         def refuse_unrelated():
             n = new_db_name("migunrel"); cm = connect("master")
             try:
-                run(cm, f"CREATE DATABASE [{n}]"); cu = connect(n); run(cu, "CREATE TABLE dbo.Mine(x int); INSERT dbo.Mine VALUES(7)"); cu.close()
+                create_scratch(n); cu = connect(n); run(cu, "CREATE TABLE dbo.Mine(x int); INSERT dbo.Mine VALUES(7)"); cu.close()
                 rc, o = migrate(n); cu = connect(n); r = (rc != 0, scalar(cu, "SELECT COUNT(*) FROM sys.tables"), scalar(cu, "SELECT x FROM dbo.Mine"), "Khong phai database MarketLab 1.0" in o); cu.close(); return r
             finally:
-                run(cm, f"IF DB_ID(N'{n}') IS NOT NULL BEGIN ALTER DATABASE [{n}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{n}]; END"); cm.close()
+                cm.close()
+                drop_db(n)
         rec.check("MIG-12", G, "REFUSES an unrelated database and leaves it untouched", (True, 1, 7, True), refuse_unrelated)
         def refuse_disabled_trigger():
             v1b, rcb, _ = deploy_v1("migtrg")

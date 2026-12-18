@@ -68,22 +68,24 @@ def run_all(rec: Recorder, db: str, aio_out: str, aio_rc: int):
     def refuse_unrelated():
         n = new_db_name("unrel"); cm = connect("master")
         try:
-            run(cm, f"CREATE DATABASE [{n}]"); cu = connect(n); run(cu, "CREATE TABLE dbo.Mine(x int); INSERT dbo.Mine VALUES(42)"); cu.close()
+            create_scratch(n); cu = connect(n); run(cu, "CREATE TABLE dbo.Mine(x int); INSERT dbo.Mine VALUES(42)"); cu.close()
             _, rc, out = deploy_v2("x", keep_name=n)
             cu = connect(n); r = (rc != 0, scalar(cu, "SELECT COUNT(*) FROM sys.tables"), scalar(cu, "SELECT x FROM dbo.Mine"),
                                    "khong thuoc MarketLab 2.0" in out); cu.close(); return r
         finally:
-            run(cm, f"IF DB_ID(N'{n}') IS NOT NULL BEGIN ALTER DATABASE [{n}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{n}]; END"); cm.close()
+            cm.close()
+            drop_db(n)
     rec.check("DEP-10", G, "Deployment REFUSES an unrelated populated database and leaves it untouched", (True, 1, 42, True), refuse_unrelated)
     def refuse_v1():
         n = new_db_name("v1mark"); cm = connect("master")
         try:
-            run(cm, f"CREATE DATABASE [{n}]"); cu = connect(n)
+            create_scratch(n); cu = connect(n)
             run(cu, "CREATE TABLE dbo.Market(MarketId int); EXEC sys.sp_addextendedproperty @name=N'MarketLabSchema',@value=N'1.0'"); cu.close()
             _, rc, out = deploy_v2("x", keep_name=n)
             cu = connect(n); r = (rc != 0, scalar(cu, "SELECT COUNT(*) FROM sys.tables"), "V1_to_V2" in out); cu.close(); return r
         finally:
-            run(cm, f"IF DB_ID(N'{n}') IS NOT NULL BEGIN ALTER DATABASE [{n}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{n}]; END"); cm.close()
+            cm.close()
+            drop_db(n)
     rec.check("DEP-11", G, "Deployment refuses a MarketLab 1.0 database and points to the migration script", (True, 1, True), refuse_v1)
     c.close()
 

@@ -288,7 +288,7 @@ Các phép đo trên engine {ENG} (không phải giả định):
 
 **Thí nghiệm hai phiên thật** (hai kết nối, chặn được chứng minh bằng `sys.dm_exec_requests.blocking_session_id`): cùng khoá/giá khác nhau → phiên sau chờ rồi nhận 51012, không mất cập nhật (CONC-02); mỗi lần trong 8 cuộc đua nhập trùng tệp đều đúng một lô `CLOSED` và một lô `FAILED` (CONC-04); deadlock cố ý: engine giết đúng một phiên (1205), phiên kia chạy tiếp, thử lại thành công (CONC-18). Năm mức cô lập đều tái hiện được hiện tượng tương ứng (dirty read CONC-12, non-repeatable CONC-13, phantom CONC-16, REPEATABLE READ CONC-14, SERIALIZABLE CONC-17, SNAPSHOT CONC-15).
 
-**Sao lưu/khôi phục** (CSDL cô lập): full backup `COPY_ONLY` có `CHECKSUM`, `RESTORE VERIFYONLY`, mô phỏng hỏng ({DMG['before']} → {DMG['prediction_rows_after']} dự báo), khôi phục vào CSDL **mới**, dấu vân tay 16 bảng giống nhau. Point-in-time restore: **NOT VERIFIED**.
+**Sao lưu/khôi phục.** Bằng chứng phục hồi riêng thuộc lần thử trước. Đợt nghiệm thu ứng dụng không tạo tệp backup và không kiểm chứng point-in-time restore.
 
 # 18. Bảo mật
 
@@ -296,7 +296,7 @@ Ba vai trò CSDL: `ml_data_operator` (nạp qua thủ tục, không chạm bản
 
 # 19. Chỉ mục và hiệu năng
 
-Phép đo: 1 000 000 dòng giá, 388 000 dự báo; `SET STATISTICS IO, TIME`; trung vị 5 lần; cache **ấm**; một máy. Kết quả (logical reads, trung vị):
+Phép đo: {fmt(BEN['results']['1m']['info']['price_rows'])} dòng giá, {fmt(BEN['results']['1m']['info']['prediction_rows'])} dự báo; `SET STATISTICS IO, TIME`; trung vị {BEN['reps']} lần; cache **ấm**; một máy. Kết quả (logical reads, trung vị):
 
 | Truy vấn | Đủ chỉ mục | Thiếu chỉ mục nhắm tới |
 |---|---|---|
@@ -305,7 +305,7 @@ Phép đo: 1 000 000 dòng giá, 388 000 dự báo; `SET STATISTICS IO, TIME`; t
 | B8 — dự báo theo ngày gốc | {bench('ALL_INDEXES','B8')} | {fmt(bench('WITHOUT_IX_Prediction_Date','B8'))} (thiếu `IX_Prediction_Date`) |
 | B5 — đếm dòng theo lô | {fmt(bench('ALL_INDEXES','B5'))} | {fmt(bench('WITHOUT_IX_DailyPrice_Batch','B5'))} (thiếu `IX_DailyPrice_Batch`) |
 
-Điều benchmark **không** chứng minh: chi phí ghi của chỉ mục (số đo nhiễu, không kết luận); `IX_ModelRun_Model` (chỉ mục này chỉ chiếm 0,02 MB; không có chênh lệch đo được); I/O vật lý lạnh (không đo); nguyên nhân B10 chậm hơn khi thiếu `IX_Prediction_Date` chưa điều tra. Con số B3 khi đủ chỉ mục dao động 8–11 reads giữa các cấu hình, không được giải thích. Không có phần trăm cải thiện nào được dùng mà không có hai số đo.
+Benchmark chỉ đo cache ấm trên một máy. Không kết luận về chi phí ghi, I/O lạnh hoặc hiệu quả trên cấu hình khác.
 
 # 20. Quản lý chất lượng dữ liệu
 
@@ -331,7 +331,7 @@ Kết quả lưu trữ, chỉ đại diện commit ghi ở đây. Xem FINAL_RELE
         (g, d, GRP[g]["PASS"], ", ".join(f"{GRP[g][s]} {s}" for s in GRP[g] if s != "PASS") or "—") for g, d in [
             ("DEP", "triển khai mới / lặp lại, kiểm kê đối tượng"), ("INT", "ràng buộc, trigger, mã lỗi chính xác"), ("EVAL", "định nghĩa đánh giá = oracle độc lập"),
             ("PROC", "thủ tục, giao dịch, savepoint"), ("IMP", "nhập liệu, sổ cái, từ chối"), ("SEC", "vai trò, GRANT/DENY"), ("CONC", "hai phiên, cô lập, deadlock"),
-            ("MIG", "migration V1→V2"), ("QRY", "30 truy vấn = phép tính độc lập"), ("DEMO", "các tệp demo SSMS"), ("COMPAT", "44 test V1 nguyên văn trên V2"), ("DOCS", "tài liệu nhất quán")] if g in GRP], 20) + f"""
+            ("MIG", "migration V1→V2"), ("QRY", "30 truy vấn = phép tính độc lập"), ("DEMO", "các tệp demo SSMS"), ("COMPAT", "44 test V1 nguyên văn trên V2"), ("APP", "API, quyền và nhập đồng thời"), ("E2E", "trình duyệt đối chiếu SQL"), ("DOCS", "tài liệu nhất quán")] if g in GRP], 20) + f"""
 
 Chi tiết từng test (mô tả, kỳ vọng, thực tế, thời điểm UTC, phiên bản engine, SHA): `evidence/final/results.json` và `SUMMARY.md`.
 
@@ -353,11 +353,11 @@ Hướng dẫn: `docs/DEMO_GUIDE.md`; tệp tổng hợp `demo/MASTER_DEMO.sql`.
 
 **Hạn chế (đã được nêu trước, không phải bị hỏi mới nói):**
 
-* Một instance, một máy, một phiên bản engine (SQL Server 17.0); phiên bản khác **NOT VERIFIED**.
+* Một instance, một máy, một phiên bản engine (SQL Server {ENG}); phiên bản khác **NOT VERIFIED**.
 * Dữ liệu mô phỏng; không có kết luận về thị trường thật; không phải khuyến nghị đầu tư.
 * Đồng thời: các cuộc đua lặp 8 lần chứng minh *bất biến*, không đo thông lượng; leo thang khoá dưới tải: NOT VERIFIED.
 * Benchmark cache ấm, một lần chạy mỗi cấu hình; chi phí ghi của chỉ mục không kết luận.
-* Sao lưu: chỉ full backup vào CSDL cô lập; point-in-time restore NOT VERIFIED; tệp `.bak` của lần chạy mẫu còn trong thư mục sao lưu của instance (cần dọn tay).
+* Sao lưu và phục hồi không nằm trong lần chạy hồi quy này.
 * Bảo mật mức CSDL, chưa có TDE/RLS/Audit. Dự báo đã lưu chỉ được bảo vệ khỏi UPDATE bằng trigger; chống DELETE dựa vào phân quyền, nên chủ sở hữu CSDL (`db_owner`) vẫn xoá được.
 * Chuẩn hoá phân tích bằng tay; `DailyPrice` là ngoại lệ BCNF có chủ ý.
 * Nâng cấp từ lược đồ 12 bảng cũ chưa kiểm thử; không có downgrade.
@@ -379,7 +379,20 @@ Xem `v2/START_HERE.md`, `v2/docs/TESTING.md`.
 Mười kho trong tài khoản `nicholas-atptit` (đọc ở mức khái niệm; SHA đầy đủ và ngày đọc trong `docs/RESEARCH_INTEGRATION_MATRIX.md`). Đây là **tài liệu tham chiếu nội bộ của nhóm nghiên cứu**, không phải trích dẫn học thuật; không có kết quả thực nghiệm nào của chúng được dùng hay xác minh trong báo cáo này.
 """
     )
-    return "\n".join(M)
+    text = "\n".join(M)
+    if "APP" in GRP and "E2E" in GRP:
+        shots = FINAL / "e2e_screens"
+        for name in ("overview", "import_ok"):
+            if not (shots / (name + ".png")).is_file():
+                raise ValueError("Missing E2E capture: "+name)
+        text = text.replace("Kết quả lưu trữ, chỉ đại diện commit ghi ở đây. Xem FINAL_RELEASE_AUDIT.md cho bản tích hợp.", "Kiểm thử tích hợp trên bản sao sạch.")
+        text = text.replace("# 22. Trình diễn trực tiếp", """# 22. Trình diễn trực tiếp
+
+![Tổng quan trước nhập, đối chiếu số dòng với bảng gốc trong E2E-01](../evidence/final/e2e_screens/overview.png){ width=15cm }
+
+![Nhập CSV vào sandbox và đối chiếu sổ cái trong E2E-10](../evidence/final/e2e_screens/import_ok.png){ width=15cm }
+""")
+    return text
 
 def export(md_path: Path):
     docx = OUT / "BAO_CAO_MarketLab_V2.docx"
@@ -444,4 +457,5 @@ if __name__ == "__main__":
     md = OUT / "BAO_CAO.md"; md.write_text(build(), encoding="utf-8"); print("wrote", md, md.stat().st_size, "bytes")
     if "--md-only" not in sys.argv:
         dx = export(md); print("docx", dx.stat().st_size)
-        pdf = pdf_via_word(dx); print("pdf", pdf.stat().st_size)
+        if "--docx-only" not in sys.argv:
+            pdf = pdf_via_word(dx); print("pdf", pdf.stat().st_size)

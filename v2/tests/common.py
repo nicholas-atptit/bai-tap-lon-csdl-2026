@@ -84,9 +84,49 @@ def sqlcmd(path: Path | str, db: str | None = None, server: str | None = None, e
         if tmp:
             Path(tmp).unlink(missing_ok=True)
 
+# The interactive verifier sets a private journal, never a database name.
+_owned = {}
+_journal = os.environ.get("MARKETLAB_SCRATCH_JOURNAL")
+
+def _record(name, action, guid):
+    if _journal:
+        with open(_journal, "a", encoding="utf-8") as file:
+            file.write(json.dumps(dict(name=name, action=action, guid=guid))+"\n")
+
+def _guid(c, name):
+    return scalar(c, "SELECT CONVERT(varchar(36),database_guid) FROM sys.database_recovery_status WHERE database_id=DB_ID(?)",name)
+
+def create_scratch(name):
+    if not SAFE.fullmatch(name) or name in _owned:
+        raise ValueError("Invalid or reused scratch name")
+    c = connect()
+    try:
+        # CREATE is atomic and fails on collision. Never adopt an existing database.
+        run(c, f"CREATE DATABASE [{name}]")
+        guid = _guid(c,name)
+        if not guid:
+            raise RuntimeError("Missing scratch database GUID")
+        _owned[name] = guid
+        _record(name, "created", guid)
+    finally:
+        c.close()
+
+def cleanup_owned():
+    errors = []
+    for name in list(_owned):
+        try:
+            drop_db(name)
+        except Exception as exc:
+            errors.append((name, str(exc)))
+    if errors:
+        raise RuntimeError(errors)
+
 def new_db_name(tag: str) -> str:
     n = f"MarketLabV2_t_{dt.datetime.now().strftime('%y%m%d%H%M%S')}_{re.sub('[^A-Za-z0-9]', '', tag)[:12]}"
-    assert SAFE.match(n), n
+    if _journal:
+        import secrets
+        n = "MarketLabV2_t_" + str(secrets.randbelow(9*10**13)+10**13) + "_" + n.rsplit("_",1)[1]
+    assert SAFE.fullmatch(n), n
     return n
 
 def drop_db(name: str):
@@ -94,6 +134,14 @@ def drop_db(name: str):
         raise ValueError(f"refusing to drop {name!r}")
     c = connect("master")
     try:
+        if _journal or name in _owned:
+            if name not in _owned or _guid(c,name) != _owned[name]:
+                raise RuntimeError("Unowned database or changed GUID; refusing cleanup")
+            run(c, f"ALTER DATABASE [{name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{name}];")
+            if scalar(c,"SELECT DB_ID(?)",name) is not None:
+                raise RuntimeError("Scratch database remains")
+            _record(name,"dropped",_owned.pop(name))
+            return
         ok = scalar(c, f"SELECT CASE WHEN DB_ID(N'{name}') IS NULL THEN 0 WHEN EXISTS(SELECT 1 FROM [{name}].sys.extended_properties WHERE class=0 AND name IN (N'MarketLabSchema')) THEN 1 ELSE 2 END")
         if ok == 1:
             run(c, f"ALTER DATABASE [{name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{name}];")
@@ -105,6 +153,11 @@ def drop_db(name: str):
 def deploy_v2(tag: str, aio: Path = SQL_AIO, keep_name: str | None = None):
     """Create a scratch DB from v2/sql/all_in_one.sql with the DB name substituted. Returns (db_name, returncode, output)."""
     name = keep_name or new_db_name(tag)
+    if _journal:
+        if not keep_name:
+            create_scratch(name)
+        elif name not in _owned:
+            raise RuntimeError("Refusing redeploy outside this run")
     text = aio.read_text(encoding="utf-8-sig").replace("MarketLabV2_Demo", name)
     rc, out = sqlcmd(None, text=text)
     return name, rc, out
