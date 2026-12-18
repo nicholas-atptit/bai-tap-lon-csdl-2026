@@ -17,11 +17,11 @@ def run_all(rec: Recorder, ctx: dict):
     db = ctx["db"]
     rec.check("DOCS-01", G, "Every required document and figure exists (v2/docs)", [], lambda: [f for f in REQUIRED if not (DOCS / f).exists()])
     rec.check("DOCS-02", G, "README.md, START_HERE.md, CHANGELOG.md exist at v2/", [], lambda: [f for f in TOP if not (ROOT / "v2" / f).exists()])
-'    deliver = ["report/BAO_CAO_MarketLab_V2.docx", "report/BAO_CAO_MarketLab_V2.pdf", "report/BAO_CAO.md", "slides/TRINH_BAY_MarketLab_V2.pptx", "slides/TRINH_BAY_MarketLab_V2.pdf",
+    deliver = ["report/BAO_CAO_MarketLab_V2.docx", "report/BAO_CAO_MarketLab_V2.pdf", "report/BAO_CAO.md", "slides/TRINH_BAY_MarketLab_V2.pptx", "slides/TRINH_BAY_MarketLab_V2.pdf",
                "RELEASE_MANIFEST.md", "demo/MASTER_DEMO.sql", "evidence/final/SUMMARY.md", "evidence/final/results.json"]
     rec.check("DOCS-08", G, "Report (DOCX+PDF), slides (PPTX+PDF), release manifest, master demo and curated evidence exist and are non-empty", [],
               lambda: [f for f in deliver if not (ROOT / "v2" / f).exists() or (ROOT / "v2" / f).stat().st_size < 1000])
-    # ---- ERD metadata == live schema'
+    # ---- ERD metadata == live schema
     meta = json.loads((DOCS / "erd" / "metadata.json").read_text(encoding="utf-8")) if (DOCS / "erd" / "metadata.json").exists() else None
     def erd_vs_live():
         c = connect(db)
