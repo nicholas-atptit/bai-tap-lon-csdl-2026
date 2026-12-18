@@ -1,0 +1,20 @@
+Changed database context to 'MarketLabV2_Demo'.
+--- 1. OHLC inconsistent (High < Low) through the procedure: expect 51010
+    error 51010: OHLCV khong hop le.
+--- 2. Date outside the dataset trading calendar (Saturday 2025-01-04): expect 51011
+    error 51011: Ngay khong thuoc lich phien cua dataset.
+--- 3. Forecast for a stock that was NOT a member of the dataset universe on the origin date (DEMO08 joins only on 2025-02-03): expect 51041
+    error 51041: Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).
+--- 4. A stored forecast cannot be rewritten (append-only): expect 51040
+    error 51040: Du bao da luu la bat bien (append-only); khong UPDATE.
+--- 5. Overlapping membership interval for the same stock and index: expect 51004
+    error 51004: Khoang hieu luc thanh phan chi so bi chong lan.
+--- 6. Removing a membership that stored forecasts depend on: expect 51043
+    error 51043: Thay doi thanh phan chi so se lam du bao da luu nam ngoai universe.
+--- 7. Duplicate primary key, plain engine constraint: expect 2627
+    error 2627: Violation of PRIMARY KEY constraint 'PK_TradingDay'. Cannot insert duplicate key in object 'dbo.TradingDay'. The duplicate key value is (1, 2025-01-02).
+--- 8. Real research data cannot be labelled as our own synthetic data (CHECK): expect 547
+    error 547: The INSERT statement conflicted with the CHECK constraint "CK_Dataset_Rights". The conflict occurred in database "Market
+PredictionsStillStored|SandboxPrices
+----------------------|-------------
+482|0

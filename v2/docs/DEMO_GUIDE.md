@@ -1,41 +1,77 @@
 # DEMO_GUIDE — kịch bản trình diễn 8–10 phút trong SSMS
 
-Mọi file nằm ở `v2/demo/`. Mỗi file được `t_demo.py` chạy thật trên CSDL tạm với các khẳng định chính xác (`DEMO-00 … DEMO-05`, `DEMO-99`); lời thoại dưới đây chỉ nói những gì test đã kiểm chứng. Kết quả mẫu đã ghi ở `v2/evidence/final/demo_outputs/` (đã ẩn tên đăng nhập Windows/tên máy).
+Mọi file ở `v2/demo/`. Mỗi file được `t_demo.py` chạy thật trên CSDL tạm với khẳng định chính xác (`DEMO-00 … DEMO-08`, `DEMO-99`); lời thoại chỉ nói điều test đã kiểm chứng. Kết quả thật đã ghi ở `v2/evidence/final/demo_outputs/` (đã ẩn tên đăng nhập Windows/tên máy).
+
+**Hai cách chạy.** (a) *Một cửa sổ, một lần bấm:* `MASTER_DEMO.sql` (sinh tự động từ các file lẻ; không để lại thay đổi dữ liệu — `DEMO-07`, `DEMO-08`). (b) *Từng demo riêng* theo bảng dưới (khuyến nghị khi trình bày: dừng ở từng bước để giải thích).
 
 ## Chuẩn bị (trước giờ trình bày)
-1. Mở SSMS, kết nối instance cục bộ. Mở `v2/sql/all_in_one.sql` và chạy **một lần** (tạo CSDL `MarketLabV2_Demo` và nạp dữ liệu mô phỏng; file không dùng lệnh riêng của SQLCMD nên không cần bật chế độ SQLCMD). Với `sqlcmd` dùng `-I`: `sqlcmd -S localhost -E -C -I -b -f 65001 -i v2\sql\all_in_one.sql`.
-2. Chạy `v2/demo/00_preflight.sql`: thấy `MarketLabSchema 2.0`, `MarketLabDeployState COMPLETE`, 17 bảng, 6 view, 5 thủ tục, 6 hàm, 15 trigger đang bật, 3 dataset `SYNTHETIC_OWN`, 482 dự báo.
-3. Với Demo 4 mở **hai cửa sổ truy vấn** (A và B) trên cùng CSDL.
+1. Mở `v2/sql/all_in_one.sql` trong SSMS và chạy **một lần** (tạo `MarketLabV2_Demo` và nạp dữ liệu mô phỏng; không dùng lệnh riêng của SQLCMD nên không cần bật chế độ SQLCMD). Hoặc: `sqlcmd -S localhost -E -C -I -b -f 65001 -i v2\sql\all_in_one.sql`.
+2. Chạy `00_preflight.sql`: `MarketLabSchema 2.0`, `COMPLETE`, 17 bảng, 6 view, 5 thủ tục, 6 hàm, 15 trigger bật, 3 dataset `SYNTHETIC_OWN`, 482 dự báo.
+3. Cho Demo 5 mở **hai cửa sổ truy vấn** (A và B) trên cùng CSDL.
 
-> `all_in_one.sql` chạy lại an toàn nhưng **không** đặt lại dữ liệu (không bao giờ DROP). Các demo 1, 2, 4, 5 không để lại thay đổi; demo 3 để lại các lô nhập và chạy lại được (lần hai báo “đã có”). Muốn trạng thái sạch tuyệt đối, hãy tự xoá CSDL demo (`DROP DATABASE [MarketLabV2_Demo]`, chỉ khi chắc đó là CSDL demo do script tạo) rồi chạy lại `all_in_one.sql`. Script từ chối tiếp quản CSDL cùng tên không mang dấu ấn MarketLab 2.0.
+> `all_in_one.sql` chạy lại an toàn nhưng **không** đặt lại dữ liệu (không bao giờ DROP). Demo 1, 2, 4, 5 và `MASTER_DEMO.sql` không để lại thay đổi; `03_import_ledger.sql` ghi các lô nhập vào dataset 3 (sandbox) và chạy lại được. Muốn trạng thái sạch tuyệt đối: tự `DROP DATABASE [MarketLabV2_Demo]` (chỉ khi chắc đó là CSDL demo do script tạo) rồi chạy lại `all_in_one.sql`. Script từ chối tiếp quản CSDL cùng tên không mang dấu ấn MarketLab 2.0.
 
-## Trình tự (tổng ~9 phút)
+## Trình tự (≈ 9 phút)
 
-| # | File | Thời lượng | Thông điệp | Điều khán giả thấy (đã kiểm chứng) |
-|---|---|---|---|---|
-| 0 | `00_preflight.sql` | 0:30 | Hệ đã sẵn sàng, có đối tượng đúng số lượng | 17/6/5/6/15 đối tượng; 3 dataset mô phỏng |
-| 1 | `01_integrity.sql` | 2:00 | Tám cách làm bẩn dữ liệu đều bị chặn, **đúng mã lỗi** | 51010, 51011, 51041, 51040, 51004, 51043, 2627, 547 theo thứ tự; sau đó vẫn 482 dự báo, 0 giá ở sandbox |
-| 2 | `02_pit_evaluation.sql` | 2:00 | Universe tại thời điểm + đánh giá có AsOfDate tường minh | 03/01: 7/7/1; 20/01: 6/7/2 (danh sách cuối kỳ cho đáp án sai); trưởng thành 16/113 → 128/1; ngày 01/01 → chỉ số **NULL**, không phải 0; so sánh trên tập chung 106 vs 100; AsOf rỗng → 51018 |
-| 3 | `03_import_ledger.sql` | 1:30 | Nhập liệu có sổ cái, có từ chối chi tiết, không nuốt lỗi | ABORT → 51053 + lô FAILED với 4 dòng bị từ chối; SKIP: nhận 2, từ chối 4 (4 lý do); cùng SHA → 51052; chạy lại: 0 nhận / 2 đã có |
-| 4 | `04_transactions.sql` rồi `04b_session_A.sql` + `04c_session_B.sql` | 2:00 | Giao dịch: lỗi thủ tục → savepoint; lỗi trigger → giao dịch hỏng (−1); hai cửa sổ: B **chờ** A | `51012; XACT_STATE=1`, `51041; XACT_STATE=-1`, `51041; XACT_STATE=1`; B chờ ≥3 s rồi 51012; giá lưu = 30,5 của A |
-| 5 | `05_security.sql` | 1:00 | Ba vai trò, quyền tối thiểu | Operator: 229/229/OK/1088; analyst đọc view (4 dòng) nhưng 229; examiner thấy 482 dự báo nhưng không ghi được |
+| # | Demo | File | Thời lượng |
+|---|---|---|---|
+| 0 | Kiểm tra trước | `00_preflight.sql` | 0:30 |
+| 1 | Thiết kế và toàn vẹn | `01_integrity.sql` | 1:30 |
+| 2 | Truy vấn SQL phức tạp | `06_sql_complexity.sql` | 2:00 |
+| 3 | Thủ tục và giao dịch | `04_transactions.sql` | 1:30 |
+| 4 | Đúng đắn thời gian (point-in-time) | `02_pit_evaluation.sql` | 2:00 |
+| 5 | Đồng thời: hai phiên thật | `04b_session_A.sql` + `04c_session_B.sql` | 2:00 |
+| (+) | Nhập liệu có sổ cái | `03_import_ledger.sql` | tuỳ chọn |
+| (+) | Phân quyền | `05_security.sql` | tuỳ chọn |
 
-## Lời thoại ngắn theo bước
+---
 
-**Demo 1 — toàn vẹn.** “Em thử tám thao tác sai: sửa dự báo, đổi tên dataset, dự báo cho mã chưa thuộc universe… Mỗi lần CSDL từ chối bằng *đúng một* mã lỗi tự đặt (51xxx, `ERROR_CODES.md`) hoặc lỗi ràng buộc chuẩn 2627/547. Cuối cùng đếm lại: vẫn 482 dự báo — không thay đổi gì.”
+### Demo 1 — Thiết kế và toàn vẹn (`01_integrity.sql`)
+* **Câu hỏi nghiệp vụ:** Dữ liệu có thể bị làm bẩn bằng cách nào, và CSDL ngăn ra sao?
+* **SQL:** tám lệnh sai, mỗi lệnh bọc `TRY…CATCH` và in mã lỗi: OHLCV sai (51010), ngày ngoài lịch (51011), mã ngoài universe (51041), sửa dự báo (51040), thành viên chồng lấn (51004), thu hẹp thành viên làm mồ côi dự báo (51043), trùng khoá (2627), CHECK quyền dữ liệu (547).
+* **Giải thích:** 51xxx = quy tắc do trigger/thủ tục thi hành (`ERROR_CODES.md`); 2627/547 = ràng buộc khai báo. *Khai báo khi biểu diễn được; trigger chỉ cho quy tắc liên bảng.*
+* **Kết quả mong đợi = thực tế (đã kiểm chứng):** tám lỗi đúng thứ tự `51010, 51011, 51041, 51040, 51004, 51043, 2627, 547`; sau đó vẫn 482 dự báo, 0 giá ở sandbox.
+* **Nói gì:** “Em thử tám cách sai; mỗi cách bị chặn bằng đúng một mã. Cuối cùng em đếm lại: không có gì thay đổi.”
+* **Giảng viên có thể hỏi:** Vì sao dùng trigger cho 51041 mà không dùng FK? Trigger có xử lý nhiều dòng không? (`DEFENSE_HANDBOOK.md` câu 8, 26, 27.)
+* **Nếu lỗi:** dòng `UNEXPECTED` nghĩa là CSDL không ở trạng thái gốc — chạy `00_preflight.sql`; nếu số dự báo ≠ 482, tạo lại CSDL demo.
 
-**Demo 2 — PIT.** “Cùng một con số 7 che hai tập mã khác nhau: danh sách cuối kỳ áp ngược bỏ sót mã đã rời và đưa mã chưa vào. Hàm `fn_IndexMembersAsOf` lấy thành viên đúng ngày. Đánh giá chỉ tính khi mục tiêu đã quan sát tới `AsOfDate`; chưa trưởng thành thì NULL — không bịa 0.”
+### Demo 2 — Truy vấn SQL phức tạp (`06_sql_complexity.sql`)
+* **Câu hỏi nghiệp vụ:** Nhóm (dataset, ngành) nào đủ lớn để báo cáo; phiên nào bất thường so với chính mã đó; vì sao kiểm tra “không thuộc tập” phải dùng NOT EXISTS?
+* **SQL (4 phần):** (A) JOIN 4 bảng + `GROUP BY` + `HAVING COUNT_BIG(*)>=120`, kèm A2 không `HAVING` để thấy `HAVING` loại gì; (B) truy vấn con tương quan; (C) `UNION` so với `UNION ALL`; (D) `NOT IN` so với `NOT EXISTS` khi cột con có NULL.
+* **Giải thích:** `WHERE` lọc *dòng* trước khi gom; `HAVING` lọc *nhóm* sau khi tính tổng hợp. `LEFT JOIN Industry` giữ mã chưa có ngành. `UNION` khử trùng nên 16, `UNION ALL` giữ 32.
+* **Kết quả thực tế:** A có 3 dòng (140, 140, 138 dòng giá); A2 có 4 dòng — nhóm 116 dòng bị `HAVING` loại. B: ví dụ `DEMO01 2025-02-17 17400 so với 14400.00`. C: `UNION 16`, `UNION ALL 32`. D: `NOT IN 0`, `NOT EXISTS 1`.
+* **Nói gì:** “Cùng một câu hỏi về ngành chưa dùng, `NOT IN` trả 0 vì có một NULL; `NOT EXISTS` trả đúng 1.”
+* **Có thể hỏi:** WHERE khác HAVING? UNION khác UNION ALL? EXISTS khác IN? (câu 9–13).
+* **Nếu lỗi:** kết quả A khác 3 dòng ⇒ dữ liệu gốc đã bị sửa; demo này chỉ đọc nên chạy lại sau khi tạo lại CSDL.
 
-**Demo 3 — nhập liệu.** “Sáu dòng nhập, hai dòng tốt. Chế độ ABORT từ chối cả lô nhưng **vẫn ghi lại lô FAILED** (ghi bền ngoài giao dịch). Chế độ SKIP nhận 2 và ghi 4 lý do từ chối. Cùng tệp (SHA-256) thì không nhập lại.”
+### Demo 3 — Thủ tục và giao dịch (`04_transactions.sql`)
+* **Câu hỏi nghiệp vụ:** Khi một thao tác lỗi giữa chừng, điều gì xảy ra với công việc đã làm?
+* **SQL:** trong giao dịch của người gọi: (A) việc 1 hợp lệ rồi thủ tục lỗi → `XACT_STATE=1`, `ROLLBACK` về savepoint, việc 1 còn; (B) `INSERT` thô vi phạm trigger → `XACT_STATE=-1` (hỏng), chỉ còn `ROLLBACK`; (C) thủ tục kiểm tra trước nên lỗi trigger đến dưới dạng khả phục hồi; cuối cùng `ROLLBACK` và đếm lại.
+* **Kết quả thực tế:** `51012; XACT_STATE=1`, `51041; XACT_STATE=-1`, `51041; XACT_STATE=1`; `Work1StillThere = 20.500000` trong giao dịch; sau ROLLBACK: 0 dòng còn lại.
+* **Nói gì:** “Lỗi trong thủ tục: có thể quay về savepoint. Lỗi từ trigger: giao dịch hỏng, chỉ ROLLBACK. Vì vậy thủ tục V2 kiểm tra trước luật của trigger.”
+* **Có thể hỏi:** ACID? Savepoint? TRY/CATCH? Sau ROLLBACK còn gì? (câu 19–22, 46, 47).
+* **Nếu lỗi:** giao dịch còn mở? chạy `IF @@TRANCOUNT>0 ROLLBACK;` rồi chạy lại từ đầu file.
 
-**Demo 4 — giao dịch.** “Lỗi trong thủ tục: trạng thái 1, có thể quay về savepoint. Lỗi trigger: trạng thái −1, chỉ ROLLBACK được. Thủ tục V2 kiểm tra trước các luật của trigger để giữ trạng thái 1. Hai cửa sổ: A giữ khoá; B chờ; sau khi A COMMIT, B gặp trùng khoá → 51012, không mất cập nhật.” *Cách chạy:* trong cửa sổ A chạy `04b_session_A.sql` đến dòng `--@@PAUSE@@` (dừng ở đó), chuyển sang B chạy `04c_session_B.sql` (đứng chờ), quay lại A chạy phần còn lại để COMMIT.
+### Demo 4 — Đúng đắn thời gian (`02_pit_evaluation.sql`)
+* **Câu hỏi nghiệp vụ:** Dự báo chưa trưởng thành, hoặc thiếu giá cuối kỳ, có bị chấm sai không?
+* **SQL:** (A) thành viên theo ngày so với danh sách cuối kỳ áp ngược; (B) cùng một run tại ba `AsOfDate`; (C) bảng điểm kèm kế toán loại trừ; (D) `AsOf` 2025-01-01: chỉ số **NULL**, không phải 0; (E) so sánh hai mô hình chỉ trên tập chung; (F) danh sách run có token rỗng bị từ chối (51018).
+* **Kết quả thực tế:** ngày 03/01 → 7/7/1 và 20/01 → 6/7/2 (danh sách cuối kỳ cho đáp án sai); độ trưởng thành 16 chấm được/113 chưa trưởng thành tại 10/01, 128/1 tại 31/01; `DEMO_MODEL1_H5 | 129 | 0 | .000000 | NULL | NULL` tại 01/01; run 3 chấm 106, run 4 chấm 100, so trên 100 chung; `error 51018`.
+* **Nói gì:** “Không có đồng hồ ẩn: người gọi đưa `AsOfDate`. Không đủ điều kiện thì điểm là NULL — không bịa số 0.”
+* **Có thể hỏi:** AsOfDate là gì? Vì sao thiếu giá không là 0? Vì sao so sánh mô hình trên tập chung? Dữ liệu thật hay mô phỏng? (câu 16–18, 34, 35, 38, 39).
+* **Nếu lỗi:** file chỉ đọc; nếu số khác, kiểm tra dataset có bị sửa không (`00_preflight.sql`).
 
-**Demo 5 — an ninh.** “`EXECUTE AS USER` thử từng vai trò. Không dùng đăng nhập thật; không có mật khẩu trong repo.”
+### Demo 5 — Đồng thời: hai cửa sổ thật (`04b_session_A.sql`, `04c_session_B.sql`)
+* **Câu hỏi nghiệp vụ:** Hai nhân viên cùng nhập một giá cùng lúc thì sao?
+* **Cách chạy:** Cửa sổ A: chạy STEP 1 của `04b` (mở giao dịch, nạp giá, **chưa kết thúc**; ghi lại SPID). Cửa sổ B: chạy `04c` — nó **đứng chờ**. (Tuỳ chọn, cửa sổ thứ ba: chạy truy vấn `sys.dm_exec_requests` trong chú thích đầu `04c` để thấy `blocking_session_id` = SPID của A.) Quay lại A, chạy STEP 2 (`ROLLBACK`). B tiếp tục, in `B waited for A, then wrote its own row`, hiện `BsOwnClose = 31.500000`, rồi tự `ROLLBACK`.
+* **Kết quả đã kiểm chứng (test tự động dùng hai phiên thật + một phiên giám sát):** `DMV` cho thấy B bị chặn; B chờ ≥ 3 s; sau khi A kết thúc B hoàn tất; số giá và số lô ở sandbox **không đổi** so với trước demo (không để lại gì) — `DEMO-04b`.
+* **Vì sao kết thúc bằng ROLLBACK:** sổ cái nhập chỉ thêm, không xoá (51046); nếu A `COMMIT`, một lô `MANUAL_ENTRY` đang mở và một dòng giá sẽ ở lại sandbox vĩnh viễn. Kết cục `COMMIT` (B nhận lỗi `51012`, giá của A còn nguyên — không mất cập nhật) đã được chứng minh riêng bằng `CONC-02` và có thể nêu bằng lời.
+* **Nói gì:** “Phiên A giữ khoá trên lô thủ công đang mở và khoá phạm vi của khoá giá; B bị chặn thật (em thấy trong DMV), không bị mất dữ liệu. Khi A kết thúc, B mới đi tiếp.”
+* **Có thể hỏi:** Deadlock là gì? Các mức cô lập? Vì sao deadlock không nằm trong demo trực tiếp (thời điểm không ổn định; đã chứng minh ở `CONC-18`)? (Mục E của `DEFENSE_HANDBOOK.md`.)
+* **Nếu lỗi:** B không chờ ⇒ A đã kết thúc sớm: chạy lại STEP 1 rồi mới chạy B. B báo hết hạn khoá (1222) ⇒ A để quá 60 s: chạy lại. Có giao dịch mở sót ở một cửa sổ ⇒ chạy `IF @@TRANCOUNT>0 ROLLBACK;` ở cửa sổ đó.
 
-## Nếu có sự cố
-* Lỗi 1088/229 ở bước nào **được kỳ vọng** ở Demo 5. Dòng `UNEXPECTED` xuất hiện = có bước nào đó không như kịch bản → dừng, chạy lại `all_in_one.sql`.
-* Deadlock **không** có trong demo trực tiếp (không ổn định theo thời gian); minh chứng ở `CONC-*` và `TRANSACTIONS_CONCURRENCY.md`.
-* Không có kết nối SQL Server: dùng `v2/evidence/final/demo_outputs/*.txt` làm màn hình thay thế và nói rõ đó là kết quả đã ghi.
+### Tuỳ chọn
+* **`03_import_ledger.sql`:** chế độ ABORT từ chối cả lô (51053) và vẫn ghi lô `FAILED` với 4 dòng bị loại; chế độ SKIP nhận 2, loại 4 (`BAD_NUMBER`, `UNKNOWN_TICKER`, `NOT_TRADING_DAY`, `OHLC_INVALID`); cùng SHA-256 → 51052; chạy lại: 0 nhận / 2 đã có.
+* **`05_security.sql`:** operator `229/229/OK/1088`; analyst đọc được view (4 dòng) nhưng `229/229`; examiner thấy 482 dự báo nhưng không ghi được.
 
-## Điều **không** nói trong buổi trình diễn
-Không nói “hệ thống dự đoán thị trường”, không nói kết quả mô phỏng có giá trị đầu tư, không nói đã kiểm thử trên nhiều phiên bản SQL Server (xem `LIMITATIONS.md`).
+## Điều **không** nói
+Không nói “hệ thống dự đoán thị trường”; không nói kết quả mô phỏng có giá trị đầu tư; không nói đã kiểm thử trên nhiều phiên bản SQL Server (xem `LIMITATIONS.md`). Nếu mất kết nối SQL Server: mở `evidence/final/demo_outputs/*.txt` và nói rõ đó là kết quả đã ghi.

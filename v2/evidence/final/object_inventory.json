@@ -1,0 +1,33 @@
+{
+ "engine": "17.0.1165.4",
+ "V1": {
+  "tables (user)": 13,
+  "columns": 73,
+  "primary keys": 13,
+  "unique constraints": 9,
+  "foreign keys": 16,
+  "check constraints": 15,
+  "default constraints": 4,
+  "triggers": 10,
+  "views": 4,
+  "stored procedures": 4,
+  "functions": 3,
+  "indexes (non-PK/UQ, user tables)": 4,
+  "database roles (custom)": 0
+ },
+ "V2": {
+  "tables (user)": 17,
+  "columns": 122,
+  "primary keys": 17,
+  "unique constraints": 11,
+  "foreign keys": 21,
+  "check constraints": 31,
+  "default constraints": 15,
+  "triggers": 15,
+  "views": 6,
+  "stored procedures": 5,
+  "functions": 6,
+  "indexes (non-PK/UQ, user tables)": 7,
+  "database roles (custom)": 3
+ }
+}

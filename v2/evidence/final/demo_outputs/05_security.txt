@@ -1,0 +1,21 @@
+Changed database context to 'MarketLabV2_Demo'.
+--- OPERATOR: may load through procedures, may not touch tables directly
+    SELECT base table  -> error 229
+    DELETE base table  -> error 229
+    usp_InsertDailyPrice -> OK (ownership chaining; ledger will record this principal)
+    DISABLE TRIGGER    -> error 1088
+--- ANALYST: reads approved views and functions, runs read-only procedures, cannot write
+ModelPerformanceRows
+--------------------
+4
+    SELECT base table  -> error 229
+    usp_AddPrediction  -> error 229
+--- EXAMINER: reads everything, writes nothing
+PredictionRowsVisible
+---------------------
+482
+    UPDATE Prediction -> error 229
+    usp_InsertDailyPrice -> error 229
+BackToOwner|DbUser
+-----------|------
+<windows-login>|dbo

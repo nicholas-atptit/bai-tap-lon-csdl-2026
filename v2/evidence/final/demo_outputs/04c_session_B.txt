@@ -1,0 +1,8 @@
+Changed database context to 'MarketLabV2_Demo'.
+B waited for A, then wrote its own row
+BsOwnClose
+----------
+31.500000
+SandboxPrices|SandboxBatches
+-------------|--------------
+3|8

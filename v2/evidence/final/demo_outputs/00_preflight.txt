@@ -1,0 +1,28 @@
+Changed database context to 'MarketLabV2_Demo'.
+EngineVersion
+-------------
+Microsoft SQL Server 2025 (RTM-GDR) (KB5136058) - 17.0.1165.4 (X64) 
+	Dec  2 2026 22:40:46 
+	Copyright (C) 2025 Microsoft Corporation
+	Standard Developer Edition (64-bit) on Windows 10 Pro 10.0 <X64> (Build 26300: ) (Hypervisor)
+
+Edition|CompatibilityLevel|Collation
+-------|------------------|---------
+Standard Developer Edition (64|170|SQL_Latin1_General_CP1_CI_AS
+Marker|Value
+------|-----
+MarketLabDeployState|COMPLETE
+MarketLabSchema|2.0
+Tables|Views|Procedures|Functions|EnabledTriggers
+------|-----|----------|---------|---------------
+17|6|5|6|15
+DatasetId|DatasetCode|DataKind|RightsStatus|AdjustmentBasis|ObservedThrough
+---------|-----------|--------|------------|---------------|---------------
+1|SYNTHETIC_DEMO_V1|SYNTHETIC|SYNTHETIC_OWN|UNADJUSTED|2025-02-19
+2|SYNTHETIC_DEMO_V2_ALT|SYNTHETIC|SYNTHETIC_OWN|UNADJUSTED|2025-02-19
+3|SYNTHETIC_IMPORT_SANDBOX|SYNTHETIC|SYNTHETIC_OWN|UNADJUSTED|2025-02-19
+TableName|Rows_
+---------|-----
+Prediction|482
+DailyPrice|534
+ImportBatch|2

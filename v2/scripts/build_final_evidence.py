@@ -26,9 +26,9 @@ def main():
     run = Path(sys.argv[1]) if len(sys.argv) > 1 else next((r for r in sorted(RUNS.iterdir(), reverse=True) if complete(r)), None)
     if run is None or not complete(run): sys.exit("no complete run found (a partial --only run cannot be curated)")
     d = json.loads((run / "results.json").read_text(encoding="utf-8"))
-    if FINAL.exists():
+    if FINAL.exists():   # replace only what this script writes; other evidence (object_inventory.json, clone_repro.json) is kept
         for p in FINAL.iterdir():
-            if p.is_file(): p.unlink()
+            if p.is_file() and (p.name in COPY or p.name == "SUMMARY.md"): p.unlink()
             elif p.name == "demo_outputs": shutil.rmtree(p)
     FINAL.mkdir(parents=True, exist_ok=True)
     for f in COPY:

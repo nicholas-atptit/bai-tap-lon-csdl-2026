@@ -1,0 +1,36 @@
+Changed database context to 'MarketLabV2_Demo'.
+--- A. Membership depends on the date: DEMOPIT (index 2) members on four dates vs the LAST roster applied backwards
+AsOf|PointInTimeMembers|TerminalRosterMembers|WrongIfRosterAppliedBackward
+----|------------------|---------------------|----------------------------
+2025-01-03|7|7|1
+2025-01-20|6|7|2
+2025-02-05|7|7|0
+2025-02-19|7|7|0
+--- B. The SAME run, three evaluation dates: maturity is explicit (no hidden "today")
+AsOf|EvalStatus|Predictions
+----|----------|-----------
+2025-01-10|ELIGIBLE|16
+2025-01-10|IMMATURE|113
+2025-01-31|ELIGIBLE|128
+2025-01-31|IMMATURE|1
+2025-02-19|ELIGIBLE|128
+2025-02-19|IMMATURE|1
+--- C. Scorecard with exclusion accounting at 2025-02-19 (stored vs evaluated vs excluded, and WHY)
+RunCode|StoredRows|EvaluatedRows|ImmatureRows|BeyondObservedRows|MissingOriginPriceRows|MissingTargetPriceRows|EvaluationCoverage|Accuracy|Brier|LogLoss
+-------|----------|-------------|------------|------------------|----------------------|----------------------|------------------|--------|-----|-------
+DEMO_MODEL1_H5|129|128|1|0|0|0|.992248|.546875|.250000|.693147
+DEMO_MODEL2_H5|129|128|1|0|0|0|.992248|.218750|.411433|1.050525
+DEMO_MODEL1_H5_ALT|115|106|7|0|1|1|.921739|.528302|.296353|1.076301
+DEMO_MODEL2_H5_ALT|109|100|7|0|1|1|.917431|.480000|.296982|.824864
+--- D. Nothing mature yet (AsOf 2025-01-01): metrics are NULL, never 0, and the row still appears
+RunCode|StoredRows|EvaluatedRows|EvaluationCoverage|Accuracy|BrierScore
+-------|----------|-------------|------------------|--------|----------
+DEMO_MODEL1_H5|129|0|.000000|NULL|NULL
+DEMO_MODEL1_H5_ALT|115|0|.000000|NULL|NULL
+--- E. Fair comparison: runs 3 and 4 are scored ONLY on observations both can be evaluated on (common support)
+RunId|RunCode|ModelCode|EvaluableOwn|CommonObservations|EvaluationAsOf|Accuracy|BrierScore|NaturalLogLoss
+-----|-------|---------|------------|------------------|--------------|--------|----------|--------------
+3|DEMO_MODEL1_H5_ALT|demo_baseline|106|100|2025-02-19|.5300000000|0.29708053252345779|1.0941146062213105
+4|DEMO_MODEL2_H5_ALT|demo_model_b|100|100|2025-02-19|.4800000000|0.29698212081602676|0.82486448136839041
+--- F. Bad input is refused, not guessed: a run list with an empty token
+    error 51018: Danh sach run co phan tu rong (dau phay thua).

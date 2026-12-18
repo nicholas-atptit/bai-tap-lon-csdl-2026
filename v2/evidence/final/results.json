@@ -1,0 +1,8013 @@
+{
+ "suite": "marketlab-v2",
+ "engine": {
+  "version": "17.0.1165.4",
+  "edition": "Standard Developer Edition (64-bit)",
+  "level": "RTM",
+  "master_compat": 170,
+  "auth": "Windows integrated (trusted connection)",
+  "os": "nt/Windows-11-10.0.26300-SP0",
+  "tool": "pyodbc 5.x + sqlcmd (ODBC Driver 18)"
+ },
+ "commit_sha": "3b9d886943a5+dirty",
+ "summary": {
+  "PASS": 284,
+  "NOT RUN": 1,
+  "NOT APPLICABLE": 6,
+  "FAIL": 1
+ },
+ "results": [
+  {
+   "test_id": "DEP-01",
+   "group": "DEP",
+   "description": "Fresh deployment completes (exit 0), marker COMPLETE, schema 2.0",
+   "expected": [
+    0,
+    "2.0",
+    "COMPLETE"
+   ],
+   "actual": [
+    0,
+    "2.0",
+    "COMPLETE"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-02",
+   "group": "DEP",
+   "description": "Object inventory: 17 tables (16 entities + 1 staging), 6 views, 5 procedures, 6 functions, 15 triggers",
+   "expected": [
+    17,
+    6,
+    5,
+    6,
+    15
+   ],
+   "actual": [
+    17,
+    6,
+    5,
+    6,
+    15
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-03",
+   "group": "DEP",
+   "description": "Every FK/CHECK is enabled and trusted; no business trigger disabled",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-04",
+   "group": "DEP",
+   "description": "Sample-data row counts are exactly as designed",
+   "expected": {
+    "Market": 1,
+    "Industry": 2,
+    "Stock": 8,
+    "StockIndex": 2,
+    "IndexMembership": 17,
+    "Dataset": 3,
+    "TradingDay": 126,
+    "ImportBatch": 2,
+    "DailyPrice": 534,
+    "ForecastModel": 2,
+    "TargetDefinition": 1,
+    "ModelRun": 4,
+    "ForecastOrigin": 68,
+    "Prediction": 482,
+    "ImportReject": 0,
+    "PriceCorrectionLog": 0
+   },
+   "actual": {
+    "Market": 1,
+    "Industry": 2,
+    "Stock": 8,
+    "StockIndex": 2,
+    "IndexMembership": 17,
+    "Dataset": 3,
+    "TradingDay": 126,
+    "ImportBatch": 2,
+    "DailyPrice": 534,
+    "ForecastModel": 2,
+    "TargetDefinition": 1,
+    "ModelRun": 4,
+    "ForecastOrigin": 68,
+    "Prediction": 482,
+    "ImportReject": 0,
+    "PriceCorrectionLog": 0
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-05",
+   "group": "DEP",
+   "description": "Public demo contains synthetic data only (datasets, stocks, rights)",
+   "expected": [
+    0,
+    0,
+    0
+   ],
+   "actual": [
+    0,
+    0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-06",
+   "group": "DEP",
+   "description": "Vietnamese diacritics survive deployment (UTF-8 BOM round trip)",
+   "expected": "Công ty mô phỏng 1",
+   "actual": "Công ty mô phỏng 1",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-07",
+   "group": "DEP",
+   "description": "No view or function reads the system clock (reproducible evaluation)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:56+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-08",
+   "group": "DEP",
+   "description": "Deployment script has no hard-coded private filesystem path or credential",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:56+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-09",
+   "group": "DEP",
+   "description": "Re-running the deployment on a deployed database exits 0 and changes no row",
+   "expected": [
+    0,
+    true
+   ],
+   "actual": [
+    0,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:37:57+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-10",
+   "group": "DEP",
+   "description": "Deployment REFUSES an unrelated populated database and leaves it untouched",
+   "expected": [
+    true,
+    1,
+    42,
+    true
+   ],
+   "actual": [
+    true,
+    1,
+    42,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:00+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEP-11",
+   "group": "DEP",
+   "description": "Deployment refuses a MarketLab 1.0 database and points to the migration script",
+   "expected": [
+    true,
+    1,
+    true
+   ],
+   "actual": [
+    true,
+    1,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-01",
+   "group": "INT",
+   "description": "PK rejects duplicate Market",
+   "expected": 2627,
+   "actual": 2627,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-02",
+   "group": "INT",
+   "description": "UNIQUE rejects duplicate MarketCode",
+   "expected": 2627,
+   "actual": 2627,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-03",
+   "group": "INT",
+   "description": "Ticker unique WITHIN a market",
+   "expected": 2627,
+   "actual": 2627,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-04",
+   "group": "INT",
+   "description": "The same ticker string is legal in a DIFFERENT market (identity = market+ticker)",
+   "expected": 2,
+   "actual": 2,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-05",
+   "group": "INT",
+   "description": "FK rejects unknown industry",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-06",
+   "group": "INT",
+   "description": "NOT NULL rejects missing industry name",
+   "expected": 515,
+   "actual": 515,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-07",
+   "group": "INT",
+   "description": "Unknown company/industry stay NULL (never fabricated)",
+   "expected": [
+    null,
+    null
+   ],
+   "actual": [
+    null,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-08",
+   "group": "INT",
+   "description": "CHECK rejects non-positive price",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-09",
+   "group": "INT",
+   "description": "CHECK rejects High < Low",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-10",
+   "group": "INT",
+   "description": "CHECK rejects negative volume",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-11",
+   "group": "INT",
+   "description": "PK rejects a second price for (dataset,stock,date)",
+   "expected": 2627,
+   "actual": 2627,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-12",
+   "group": "INT",
+   "description": "FK rejects a date outside the dataset calendar",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-13",
+   "group": "INT",
+   "description": "Trigger rejects a price dated after ObservedThrough (calendar day 2025-02-20 exists)",
+   "expected": 51001,
+   "actual": 51001,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-14",
+   "group": "INT",
+   "description": "Trigger rejects a price whose stock belongs to another market than the dataset",
+   "expected": 51001,
+   "actual": 51001,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-15",
+   "group": "INT",
+   "description": "Trigger rejects a non-synthetic stock inside a synthetic dataset",
+   "expected": 51001,
+   "actual": 51001,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-16",
+   "group": "INT",
+   "description": "Trigger rejects inserting a price into a CLOSED (sealed) batch",
+   "expected": 51044,
+   "actual": 51044,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-17",
+   "group": "INT",
+   "description": "Composite FK: a price cannot cite a batch of ANOTHER dataset",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-18",
+   "group": "INT",
+   "description": "CHECK rejects probability > 1",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-19",
+   "group": "INT",
+   "description": "CHECK rejects target date <= origin date",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-20",
+   "group": "INT",
+   "description": "Trigger rejects rewriting a stored target date (single row)",
+   "expected": 51002,
+   "actual": 51002,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-21",
+   "group": "INT",
+   "description": "Multi-row UPDATE of 17 ForecastOrigin rows is rejected as a whole; all 17 targets still correct",
+   "expected": [
+    51002,
+    17
+   ],
+   "actual": [
+    51002,
+    17
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-22",
+   "group": "INT",
+   "description": "Trigger rejects an origin on/before ValidationEnd (no look-ahead into training period)",
+   "expected": 51002,
+   "actual": 51002,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-23",
+   "group": "INT",
+   "description": "Trigger rejects a prediction for a stock of another market",
+   "expected": 51002,
+   "actual": 51002,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-24",
+   "group": "INT",
+   "description": "Point-in-time universe: DEMO08 joins only on 2025-02-03, a 2025-01-02 forecast is rejected",
+   "expected": 51041,
+   "actual": 51041,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-25",
+   "group": "INT",
+   "description": "Deleting a membership interval that stored forecasts rely on is rejected",
+   "expected": 51043,
+   "actual": 51043,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-26",
+   "group": "INT",
+   "description": "Shrinking a membership interval below stored forecasts is rejected",
+   "expected": 51043,
+   "actual": 51043,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-27",
+   "group": "INT",
+   "description": "Extending a membership interval (no overlap) is allowed",
+   "expected": null,
+   "actual": null,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-28",
+   "group": "INT",
+   "description": "Overlapping membership interval (single row) is rejected",
+   "expected": 51004,
+   "actual": 51004,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-29",
+   "group": "INT",
+   "description": "Two NEW overlapping intervals inside ONE multi-row INSERT are rejected",
+   "expected": 51004,
+   "actual": 51004,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-30",
+   "group": "INT",
+   "description": "Adjacent (touching, non-overlapping) intervals are allowed",
+   "expected": null,
+   "actual": null,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-31",
+   "group": "INT",
+   "description": "Membership of a stock from another market is rejected",
+   "expected": 51003,
+   "actual": 51003,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-32",
+   "group": "INT",
+   "description": "Stored forecasts are append-only: UPDATE is rejected",
+   "expected": 51040,
+   "actual": 51040,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-33",
+   "group": "INT",
+   "description": "An UPDATE that touches 0 prediction rows does not fire the immutability error",
+   "expected": null,
+   "actual": null,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-34",
+   "group": "INT",
+   "description": "Run configuration is frozen once forecasts exist",
+   "expected": 51006,
+   "actual": 51006,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-35",
+   "group": "INT",
+   "description": "Run class must match dataset kind",
+   "expected": 51005,
+   "actual": 51005,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-36",
+   "group": "INT",
+   "description": "Dataset semantics frozen once used (ObservedThrough)",
+   "expected": 51007,
+   "actual": 51007,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-36b",
+   "group": "INT",
+   "description": "Dataset code frozen once used (V1 defect B-17: a rename was accepted)",
+   "expected": 51007,
+   "actual": 51007,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-37",
+   "group": "INT",
+   "description": "Universe index frozen once a run exists",
+   "expected": 51007,
+   "actual": 51007,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-38",
+   "group": "INT",
+   "description": "Universe index may be assigned while no run exists",
+   "expected": null,
+   "actual": null,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-39",
+   "group": "INT",
+   "description": "A stock that already has prices cannot change market",
+   "expected": 51008,
+   "actual": 51008,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-40",
+   "group": "INT",
+   "description": "Target definition frozen once used",
+   "expected": 51009,
+   "actual": 51009,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-41",
+   "group": "INT",
+   "description": "Calendar insert that would change a stored horizon is rejected",
+   "expected": 51022,
+   "actual": 51022,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-42",
+   "group": "INT",
+   "description": "Calendar edit of a dataset with no forecasts is allowed",
+   "expected": null,
+   "actual": null,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-43",
+   "group": "INT",
+   "description": "CHECK: a synthetic dataset must carry rights SYNTHETIC_OWN",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-44",
+   "group": "INT",
+   "description": "CHECK: REAL_PRIVATE data may never be labelled SYNTHETIC_OWN",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-45",
+   "group": "INT",
+   "description": "CHECK: CLOSED batch counters must reconcile (received = accepted + present + rejected)",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-46",
+   "group": "INT",
+   "description": "CHECK: a FAILED batch must state a reason",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-47",
+   "group": "INT",
+   "description": "CHECK: a CSV batch must carry a checksum",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-48",
+   "group": "INT",
+   "description": "CHECK: checksum must be 64 lowercase hex characters",
+   "expected": 547,
+   "actual": 547,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-49",
+   "group": "INT",
+   "description": "A CLOSED ledger row is immutable",
+   "expected": 51045,
+   "actual": 51045,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-50",
+   "group": "INT",
+   "description": "Ledger rows are never deleted",
+   "expected": 51046,
+   "actual": 51046,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-51",
+   "group": "INT",
+   "description": "The same source checksum cannot be registered twice for one dataset",
+   "expected": 2601,
+   "actual": 2601,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-52",
+   "group": "INT",
+   "description": "At most one OPEN manual batch per dataset",
+   "expected": 2601,
+   "actual": 2601,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-53",
+   "group": "INT",
+   "description": "A multi-row INSERT with one invalid row inserts NOTHING (statement atomicity)",
+   "expected": [
+    547,
+    0
+   ],
+   "actual": [
+    547,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "INT-99",
+   "group": "INT",
+   "description": "After every negative test the database is byte-for-byte unchanged (13+3 tables, all columns)",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-01",
+   "group": "EVAL",
+   "description": "SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-01-15",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-02",
+   "group": "EVAL",
+   "description": "SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-01-31",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-03",
+   "group": "EVAL",
+   "description": "SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-02-10",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-04",
+   "group": "EVAL",
+   "description": "SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-02-19",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-05",
+   "group": "EVAL",
+   "description": "SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-12-31",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-06",
+   "group": "EVAL",
+   "description": "vw_ModelPerformance (no clock) equals the independent evaluation bounded only by ObservedThrough",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-07",
+   "group": "EVAL",
+   "description": "Every stored prediction has exactly ONE status at every AsOf (partition of 482 rows)",
+   "expected": [
+    482,
+    482,
+    482,
+    482,
+    482
+   ],
+   "actual": [
+    482,
+    482,
+    482,
+    482,
+    482
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-08",
+   "group": "EVAL",
+   "description": "AsOf NULL: nothing is ELIGIBLE, every row is ASOF_MISSING (no silent evaluation)",
+   "expected": [
+    0,
+    482
+   ],
+   "actual": [
+    0,
+    482
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-09",
+   "group": "EVAL",
+   "description": "Zero evaluable rows => metrics are NULL (never 0), coverage 0, ActualLabel NULL (never 0)",
+   "expected": [
+    0,
+    null,
+    null,
+    null,
+    0.0,
+    482
+   ],
+   "actual": [
+    0,
+    null,
+    null,
+    null,
+    0.0,
+    482
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-10",
+   "group": "EVAL",
+   "description": "ActualLabel is NULL for every non-ELIGIBLE prediction and 0/1 for every ELIGIBLE one",
+   "expected": [
+    0,
+    0
+   ],
+   "actual": [
+    0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-11",
+   "group": "EVAL",
+   "description": "fn_EligiblePredictions is exactly the ELIGIBLE subset of fn_PredictionEvaluation",
+   "expected": [
+    0,
+    0
+   ],
+   "actual": [
+    0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-12",
+   "group": "EVAL",
+   "description": "Boundary scenario: p=0, p=1, p=threshold, zero return, missing origin, missing target (hand-computed)",
+   "expected": {
+    "1": [
+     "ELIGIBLE",
+     1,
+     1,
+     0.25,
+     0.693147181
+    ],
+    "2": [
+     "ELIGIBLE",
+     0,
+     1,
+     0.25,
+     0.693147181
+    ],
+    "3": [
+     "ELIGIBLE",
+     0,
+     0,
+     0.04,
+     0.223143551
+    ],
+    "4": [
+     "ELIGIBLE",
+     0,
+     0,
+     0.0,
+     0.0
+    ],
+    "5": [
+     "ELIGIBLE",
+     1,
+     0,
+     1.0,
+     27.631021116
+    ],
+    "6": [
+     "ELIGIBLE",
+     0,
+     1,
+     1.0,
+     27.631021116
+    ],
+    "7": [
+     "MISSING_ORIGIN_PRICE",
+     null,
+     null,
+     null,
+     null
+    ],
+    "8": [
+     "MISSING_TARGET_PRICE",
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "actual": {
+    "1": [
+     "ELIGIBLE",
+     1,
+     1,
+     0.25,
+     0.693147181
+    ],
+    "2": [
+     "ELIGIBLE",
+     0,
+     1,
+     0.25,
+     0.693147181
+    ],
+    "3": [
+     "ELIGIBLE",
+     0,
+     0,
+     0.04,
+     0.223143551
+    ],
+    "4": [
+     "ELIGIBLE",
+     0,
+     0,
+     0.0,
+     -0.0
+    ],
+    "5": [
+     "ELIGIBLE",
+     1,
+     0,
+     1.0,
+     27.631021116
+    ],
+    "6": [
+     "ELIGIBLE",
+     0,
+     1,
+     1.0,
+     27.631021116
+    ],
+    "7": [
+     "MISSING_ORIGIN_PRICE",
+     null,
+     null,
+     null,
+     null
+    ],
+    "8": [
+     "MISSING_TARGET_PRICE",
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-13",
+   "group": "EVAL",
+   "description": "Maturity: target 01-09 is IMMATURE at AsOf 01-08 and ELIGIBLE at 01-09 (inclusive); target beyond ObservedThrough is never evaluated",
+   "expected": {
+    "2025-01-08": "IMMATURE",
+    "2025-01-09": "ELIGIBLE",
+    "2025-12-31": "BEYOND_OBSERVED",
+    "2025-02-24": "BEYOND_OBSERVED"
+   },
+   "actual": {
+    "2025-01-08": "IMMATURE",
+    "2025-01-09": "ELIGIBLE",
+    "2025-12-31": "BEYOND_OBSERVED",
+    "2025-02-24": "BEYOND_OBSERVED"
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-14",
+   "group": "EVAL",
+   "description": "Scenario aggregate: 6 evaluated of 9 stored, 1 missing origin, 1 missing target, 1 beyond observed; accuracy/Brier/log-loss exact",
+   "expected": [
+    6,
+    9,
+    3,
+    1,
+    1,
+    1,
+    0.5,
+    0.423333333,
+    9.478580024
+   ],
+   "actual": [
+    6,
+    9,
+    3,
+    1,
+    1,
+    1,
+    0.5,
+    0.423333333,
+    9.478580024
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-15",
+   "group": "EVAL",
+   "description": "fn_CalculateReturn: exact on the full price domain (no overflow), NULL on missing/zero/negative price",
+   "expected": [
+    10,
+    null,
+    null,
+    null,
+    null,
+    "999999999999999999800.00000000",
+    "-99.99999900"
+   ],
+   "actual": [
+    10,
+    null,
+    null,
+    null,
+    null,
+    "999999999999999999800.00000000",
+    "-99.99999900"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-16",
+   "group": "EVAL",
+   "description": "fn_CheckPredictionDirection: three-state sign match; NULL in -> NULL out",
+   "expected": [
+    1,
+    1,
+    0,
+    0,
+    null
+   ],
+   "actual": [
+    1,
+    1,
+    0,
+    0,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-17",
+   "group": "EVAL",
+   "description": "fn_IndexMembersAsOf: DEMOPIT membership differs by date (stock 5 absent in its gap, 7 leaves, 8 joins)",
+   "expected": {
+    "2025-01-10": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "2025-01-25": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7
+    ],
+    "2025-02-05": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "2024-12-01": []
+   },
+   "actual": {
+    "2025-01-10": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "2025-01-25": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7
+    ],
+    "2025-02-05": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "2024-12-01": []
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-18",
+   "group": "EVAL",
+   "description": "June-2026 VN30 snapshot view returns ZERO rows on the synthetic database (expected, no VN30 index exists)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-19",
+   "group": "EVAL",
+   "description": "vw_DatasetCoverage (dataset 2) equals the independent calendar x membership calculation: gaps vs out-of-window rows",
+   "expected": {
+    "1": [
+     35,
+     35,
+     0,
+     0
+    ],
+    "2": [
+     35,
+     34,
+     1,
+     0
+    ],
+    "3": [
+     35,
+     35,
+     0,
+     0
+    ],
+    "4": [
+     35,
+     34,
+     1,
+     0
+    ],
+    "5": [
+     25,
+     25,
+     0,
+     10
+    ],
+    "6": [
+     35,
+     34,
+     1,
+     0
+    ],
+    "7": [
+     22,
+     22,
+     0,
+     13
+    ],
+    "8": [
+     13,
+     12,
+     1,
+     0
+    ]
+   },
+   "actual": {
+    "1": [
+     35,
+     35,
+     0,
+     0
+    ],
+    "2": [
+     35,
+     34,
+     1,
+     0
+    ],
+    "3": [
+     35,
+     35,
+     0,
+     0
+    ],
+    "4": [
+     35,
+     34,
+     1,
+     0
+    ],
+    "5": [
+     25,
+     25,
+     0,
+     10
+    ],
+    "6": [
+     35,
+     34,
+     1,
+     0
+    ],
+    "7": [
+     22,
+     22,
+     0,
+     13
+    ],
+    "8": [
+     13,
+     12,
+     1,
+     0
+    ]
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-20",
+   "group": "EVAL",
+   "description": "Dataset-1 coverage is complete (35/35, no gaps) while dataset-2 has exactly 4 genuine missing sessions",
+   "expected": [
+    0,
+    4
+   ],
+   "actual": [
+    0,
+    4
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-21",
+   "group": "EVAL",
+   "description": "usp_CompareModels scores runs 3 and 4 only on the common support (100 observations) and matches the independent calculation",
+   "expected": [
+    [],
+    100
+   ],
+   "actual": [
+    [],
+    100
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-22",
+   "group": "EVAL",
+   "description": "Unequal own supports (106 vs 100) are reported next to the common count (100) - no silent unequal comparison",
+   "expected": [
+    106,
+    100,
+    100
+   ],
+   "actual": [
+    106,
+    100,
+    100
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-23",
+   "group": "EVAL",
+   "description": "usp_CompareModels run-list parsing: blanks ok; empty tokens, duplicates, signs, decimals, hex, exponent, <2 runs, unknown run, mixed datasets all rejected with the right code",
+   "expected": {
+    "3,4": null,
+    " 3 , 4 ": null,
+    "03,4": null,
+    "3,,4": 51018,
+    "3,4,": 51018,
+    ",3,4": 51018,
+    "3,3,4": 51018,
+    "3;4": 51018,
+    "+3,4": 51018,
+    "3,4.0": 51018,
+    "3e0,4": 51018,
+    "0x3,4": 51018,
+    "-3,4": 51018,
+    "3": 51019,
+    "3,4,999": 51019,
+    "": 51018,
+    "None": 51018,
+    "3, 4 x": 51018,
+    "1,3": 51020
+   },
+   "actual": {
+    "3,4": null,
+    " 3 , 4 ": null,
+    "03,4": null,
+    "3,,4": 51018,
+    "3,4,": 51018,
+    ",3,4": 51018,
+    "3,3,4": 51018,
+    "3;4": 51018,
+    "+3,4": 51018,
+    "3,4.0": 51018,
+    "3e0,4": 51018,
+    "0x3,4": 51018,
+    "-3,4": 51018,
+    "3": 51019,
+    "3,4,999": 51019,
+    "": 51018,
+    "None": 51018,
+    "3, 4 x": 51018,
+    "1,3": 51020
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-24",
+   "group": "EVAL",
+   "description": "usp_CompareModels rejects an inverted date range and a NULL AsOf",
+   "expected": [
+    51018,
+    51018
+   ],
+   "actual": [
+    51018,
+    51018
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-25",
+   "group": "EVAL",
+   "description": "usp_CompareModels with no common mature observation is an ERROR (51021), not an empty result",
+   "expected": 51021,
+   "actual": 51021,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-26",
+   "group": "EVAL",
+   "description": "Two runs whose evaluable observations do not intersect raise 51021 (nothing is compared)",
+   "expected": 51021,
+   "actual": 51021,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-27",
+   "group": "EVAL",
+   "description": "usp_GetModelPerformance: no run for that horizon is an ERROR (51017); unknown model likewise",
+   "expected": [
+    51017,
+    51017
+   ],
+   "actual": [
+    51017,
+    51017
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-28",
+   "group": "EVAL",
+   "description": "usp_GetModelPerformance returns a row (NULL metrics, 0 evaluated) when nothing is mature - not an empty set",
+   "expected": [
+    1,
+    0,
+    115,
+    null
+   ],
+   "actual": [
+    1,
+    0,
+    115,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "EVAL-99",
+   "group": "EVAL",
+   "description": "Evaluation tests left the database unchanged",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-01",
+   "group": "PROC",
+   "description": "usp_InsertDailyPrice: new price lands in the standing MANUAL_ENTRY batch (created on first use, still OPEN)",
+   "expected": [
+    null,
+    1,
+    [
+     "MANUAL_ENTRY",
+     "OPEN",
+     1,
+     1,
+     0
+    ]
+   ],
+   "actual": [
+    null,
+    1,
+    [
+     "MANUAL_ENTRY",
+     "OPEN",
+     1,
+     1,
+     0
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-02",
+   "group": "PROC",
+   "description": "Identical repeat is an idempotent no-op counted as AlreadyPresent (1 row, 1 batch)",
+   "expected": [
+    null,
+    1,
+    [
+     2,
+     1,
+     1
+    ],
+    1
+   ],
+   "actual": [
+    null,
+    1,
+    [
+     2,
+     1,
+     1
+    ],
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-03",
+   "group": "PROC",
+   "description": "Conflicting repeat without @AllowUpdate is rejected (51012); stored value and log untouched",
+   "expected": [
+    51012,
+    10.0,
+    0
+   ],
+   "actual": [
+    51012,
+    10.0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-04",
+   "group": "PROC",
+   "description": "A correction needs a non-blank @Reason (51055, also for whitespace)",
+   "expected": [
+    51055,
+    51055,
+    10.0
+   ],
+   "actual": [
+    51055,
+    51055,
+    10.0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-05",
+   "group": "PROC",
+   "description": "Authorised correction updates the price AND writes old/new/reason to PriceCorrectionLog",
+   "expected": [
+    null,
+    10.5,
+    [
+     10.0,
+     10.5,
+     "Sua loi nhap tay"
+    ]
+   ],
+   "actual": [
+    null,
+    10.5,
+    [
+     10.0,
+     10.5,
+     "Sua loi nhap tay"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-06a",
+   "group": "PROC",
+   "description": "PriceCorrectionLog is append-only: UPDATE rejected (51047)",
+   "expected": 51047,
+   "actual": 51047,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-06b",
+   "group": "PROC",
+   "description": "PriceCorrectionLog is append-only: DELETE rejected (51047)",
+   "expected": 51047,
+   "actual": 51047,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-07",
+   "group": "PROC",
+   "description": "Invalid OHLCV (6 shapes + NULL) rejected with 51010; no price and no batch created",
+   "expected": {
+    "high<low": [
+     51010,
+     0,
+     0
+    ],
+    "zero open": [
+     51010,
+     0,
+     0
+    ],
+    "negative close": [
+     51010,
+     0,
+     0
+    ],
+    "low>open": [
+     51010,
+     0,
+     0
+    ],
+    "negative volume": [
+     51010,
+     0,
+     0
+    ],
+    "high<close": [
+     51010,
+     0,
+     0
+    ],
+    "null": [
+     51010
+    ]
+   },
+   "actual": {
+    "high<low": [
+     51010,
+     0,
+     0
+    ],
+    "zero open": [
+     51010,
+     0,
+     0
+    ],
+    "negative close": [
+     51010,
+     0,
+     0
+    ],
+    "low>open": [
+     51010,
+     0,
+     0
+    ],
+    "negative volume": [
+     51010,
+     0,
+     0
+    ],
+    "high<close": [
+     51010,
+     0,
+     0
+    ],
+    "null": [
+     51010
+    ]
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-08",
+   "group": "PROC",
+   "description": "Weekend (not in calendar) 51011; beyond ObservedThrough 51001; unknown stock/dataset 51014",
+   "expected": [
+    51011,
+    51001,
+    51014,
+    51014
+   ],
+   "actual": [
+    51011,
+    51001,
+    51014,
+    51014
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-09",
+   "group": "PROC",
+   "description": "A stock of another market is rejected 51001 as a RECOVERABLE error (transaction still usable)",
+   "expected": [
+    51001,
+    1
+   ],
+   "actual": [
+    51001,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-10",
+   "group": "PROC",
+   "description": "Citing a batch of another dataset, or a CLOSED batch, is rejected 51044",
+   "expected": [
+    51044,
+    51044
+   ],
+   "actual": [
+    51044,
+    51044
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-11",
+   "group": "PROC",
+   "description": "After the standing batch is closed the next manual insert opens a NEW batch (never writes into a sealed one)",
+   "expected": [
+    null,
+    2,
+    1
+   ],
+   "actual": [
+    null,
+    2,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-12",
+   "group": "PROC",
+   "description": "Caller transaction + procedure failure: only the procedure's work is undone, caller work A survives, XACT_STATE()=1, caller continues",
+   "expected": [
+    51012,
+    1,
+    1,
+    2
+   ],
+   "actual": [
+    51012,
+    1,
+    1,
+    2
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-13",
+   "group": "PROC",
+   "description": "A caller ROLLBACK removes the procedure's committed-looking work (nested tran semantics: inner COMMIT is not durable)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-14",
+   "group": "PROC",
+   "description": "Own-transaction path: a failing usp_AddPrediction leaves NO residue (no orphan ForecastOrigin), @@TRANCOUNT=0",
+   "expected": [
+    51015,
+    0,
+    true
+   ],
+   "actual": [
+    51015,
+    0,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-15",
+   "group": "PROC",
+   "description": "usp_AddPrediction: creates origin+prediction; identical repeat is a no-op (1 prediction, 1 origin); target is the 5th session",
+   "expected": [
+    null,
+    null,
+    1,
+    1,
+    "2025-01-09"
+   ],
+   "actual": [
+    null,
+    null,
+    1,
+    1,
+    "2025-01-09"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-16",
+   "group": "PROC",
+   "description": "usp_AddPrediction rejects 10 invalid shapes with the right code; transaction stays usable and only the first valid forecast exists",
+   "expected": {
+    "different probability": 51015,
+    "wrong target": 51002,
+    "target<=origin": 51013,
+    "p>1": 51013,
+    "p<0": 51013,
+    "p NULL": 51013,
+    "origin in training period": 51002,
+    "origin not a session": 51002,
+    "unknown run": 51014,
+    "unknown stock": 51014,
+    "state": 1,
+    "origins": 1,
+    "preds": 1
+   },
+   "actual": {
+    "different probability": 51015,
+    "wrong target": 51002,
+    "target<=origin": 51013,
+    "p>1": 51013,
+    "p<0": 51013,
+    "p NULL": 51013,
+    "origin in training period": 51002,
+    "origin not a session": 51002,
+    "unknown run": 51014,
+    "unknown stock": 51014,
+    "state": 1,
+    "origins": 1,
+    "preds": 1
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-17",
+   "group": "PROC",
+   "description": "Point-in-time rule via the procedure: non-member stock rejected 51041 RECOVERABLY (state 1), no orphan origin",
+   "expected": [
+    51041,
+    1,
+    1
+   ],
+   "actual": [
+    51041,
+    1,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-17b",
+   "group": "PROC",
+   "description": "Caller TRY/CATCH, procedure-raised error (XACT_ABORT OFF): state 1 and the caller's earlier work is still visible",
+   "expected": [
+    51010,
+    1,
+    1
+   ],
+   "actual": [
+    51010,
+    1,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-18",
+   "group": "PROC",
+   "description": "Contrast: the SAME business rule enforced by the TRIGGER (raw INSERT) leaves the caller transaction DOOMED (XACT_STATE -1, nothing readable)",
+   "expected": [
+    51041,
+    -1,
+    null
+   ],
+   "actual": [
+    51041,
+    -1,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-18b",
+   "group": "PROC",
+   "description": "Without TRY/CATCH a trigger error rolls back the WHOLE caller transaction (prior work gone, @@TRANCOUNT 0)",
+   "expected": [
+    51045,
+    0,
+    0
+   ],
+   "actual": [
+    51045,
+    0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-19",
+   "group": "PROC",
+   "description": "Experiment: a procedure with XACT_ABORT ON, called inside a caller transaction: duplicate-key error leaves the caller DOOMED (-1); the savepoint rollback never ran",
+   "expected": [
+    2627,
+    -1,
+    null
+   ],
+   "actual": [
+    2627,
+    -1,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-20",
+   "group": "PROC",
+   "description": "Counterpart XACT_ABORT OFF: error 2627, state 1; the procedure's own insert was rolled back to its savepoint, caller's prior work (1 batch) kept",
+   "expected": [
+    2627,
+    1,
+    1
+   ],
+   "actual": [
+    2627,
+    1,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-21",
+   "group": "PROC",
+   "description": "usp_GetModelPerformance rejects inverted range, NULL AsOf and horizon 0 with 51016",
+   "expected": [
+    51016,
+    51016,
+    51016
+   ],
+   "actual": [
+    51016,
+    51016,
+    51016
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-99",
+   "group": "PROC",
+   "description": "Procedure tests left the database unchanged",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-01",
+   "group": "IMP",
+   "description": "Valid file: batch CLOSED with counters 4/4/0/0, 4 prices stamped with that BatchId, staging rows consumed",
+   "expected": [
+    null,
+    [
+     "CLOSED",
+     4,
+     4,
+     0,
+     0,
+     "CSV_STAGING",
+     1
+    ],
+    4,
+    4,
+    0
+   ],
+   "actual": [
+    null,
+    [
+     "CLOSED",
+     4,
+     4,
+     0,
+     0,
+     "CSV_STAGING",
+     1
+    ],
+    4,
+    4,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-02",
+   "group": "IMP",
+   "description": "Ledger reconciles with the data for every batch (vw_ImportBatchSummary.LedgerMatchesData)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-03",
+   "group": "IMP",
+   "description": "Re-importing identical rows from a differently-checksummed file is idempotent: all 4 AlreadyPresent, 0 new rows",
+   "expected": [
+    null,
+    [
+     "CLOSED",
+     4,
+     0,
+     4,
+     0
+    ],
+    4,
+    1
+   ],
+   "actual": [
+    null,
+    [
+     "CLOSED",
+     4,
+     0,
+     4,
+     0
+    ],
+    4,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-04",
+   "group": "IMP",
+   "description": "The same SHA-256 cannot be imported twice into one dataset: error 51052, nothing loaded, the refused attempt is itself recorded as FAILED",
+   "expected": [
+    51052,
+    [
+     "FAILED",
+     1
+    ],
+    0,
+    1
+   ],
+   "actual": [
+    51052,
+    [
+     "FAILED",
+     1
+    ],
+    0,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-05",
+   "group": "IMP",
+   "description": "A FAILED attempt does not block a later successful import of the same checksum",
+   "expected": [
+    51053,
+    null,
+    "FAILED",
+    "CLOSED"
+   ],
+   "actual": [
+    51053,
+    null,
+    "FAILED",
+    "CLOSED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-06",
+   "group": "IMP",
+   "description": "ABORT mode: 11 bad rows each get their own reason code; the VALID row is NOT loaded (all-or-nothing); a FAILED ledger row with 11 rejects is committed",
+   "expected": [
+    51053,
+    {
+     "2": "UNKNOWN_TICKER",
+     "3": "BAD_DATE",
+     "4": "BAD_NUMBER",
+     "5": "BAD_NUMBER",
+     "6": "NEGATIVE_VOLUME",
+     "7": "OHLC_INVALID",
+     "8": "NOT_TRADING_DAY",
+     "9": "BEYOND_OBSERVED",
+     "10": "OHLC_INVALID",
+     "11": "BAD_NUMBER",
+     "12": "BAD_NUMBER"
+    },
+    [
+     "FAILED",
+     12,
+     0,
+     11
+    ],
+    0,
+    1
+   ],
+   "actual": [
+    51053,
+    {
+     "2": "UNKNOWN_TICKER",
+     "3": "BAD_DATE",
+     "4": "BAD_NUMBER",
+     "5": "BAD_NUMBER",
+     "6": "NEGATIVE_VOLUME",
+     "7": "OHLC_INVALID",
+     "8": "NOT_TRADING_DAY",
+     "9": "BEYOND_OBSERVED",
+     "10": "OHLC_INVALID",
+     "11": "BAD_NUMBER",
+     "12": "BAD_NUMBER"
+    },
+    [
+     "FAILED",
+     12,
+     0,
+     11
+    ],
+    0,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-07",
+   "group": "IMP",
+   "description": "SKIP mode: only the 1 valid row is loaded, 11 rejects recorded, counters reconcile 12 = 1 + 0 + 11",
+   "expected": [
+    null,
+    [
+     "CLOSED",
+     12,
+     1,
+     0,
+     11
+    ],
+    1,
+    11,
+    10.0
+   ],
+   "actual": [
+    null,
+    [
+     "CLOSED",
+     12,
+     1,
+     0,
+     11
+    ],
+    1,
+    11,
+    10.0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-08",
+   "group": "IMP",
+   "description": "Raw rejected record is kept verbatim for audit",
+   "expected": "ZZZZ99|2025-01-06|10|11|9|10|100",
+   "actual": "ZZZZ99|2025-01-06|10|11|9|10|100",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-09",
+   "group": "IMP",
+   "description": "In-file duplicates: an exact copy counts AlreadyPresent (1 row stored); a same-key different-value pair rejects BOTH rows (CONFLICT_IN_FILE) and stores neither",
+   "expected": [
+    [
+     4,
+     1,
+     1,
+     2
+    ],
+    1,
+    [
+     "CONFLICT_IN_FILE",
+     "CONFLICT_IN_FILE"
+    ],
+    0
+   ],
+   "actual": [
+    [
+     4,
+     1,
+     1,
+     2
+    ],
+    1,
+    [
+     "CONFLICT_IN_FILE",
+     "CONFLICT_IN_FILE"
+    ],
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-10",
+   "group": "IMP",
+   "description": "A different value for an existing key is CONFLICT_EXISTING and never overwrites (stored close stays 10.5)",
+   "expected": [
+    [
+     0,
+     0,
+     1
+    ],
+    "CONFLICT_EXISTING",
+    10.5
+   ],
+   "actual": [
+    [
+     0,
+     0,
+     1
+    ],
+    "CONFLICT_EXISTING",
+    10.5
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-11",
+   "group": "IMP",
+   "description": "Leading/trailing blanks around every field are tolerated",
+   "expected": [
+    null,
+    [
+     1
+    ]
+   ],
+   "actual": [
+    null,
+    [
+     1
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-12",
+   "group": "IMP",
+   "description": "Exactly 6 decimals are accepted and stored exactly",
+   "expected": [
+    null,
+    10.123456
+   ],
+   "actual": [
+    null,
+    10.123456
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-13",
+   "group": "IMP",
+   "description": "Calling inside a caller transaction is refused (51050) - the durable-ledger contract cannot be honoured there",
+   "expected": [
+    51050,
+    1
+   ],
+   "actual": [
+    51050,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-14",
+   "group": "IMP",
+   "description": "Parameter errors: bad/short/non-hex checksum, bad @OnReject, blank label, empty stage -> 51051; unknown dataset 51014",
+   "expected": {
+    "short sha": 51051,
+    "non-hex sha": 51051,
+    "bad OnReject": 51051,
+    "blank label": 51051,
+    "empty stage": 51051,
+    "unknown dataset": 51014
+   },
+   "actual": {
+    "short sha": 51051,
+    "non-hex sha": 51051,
+    "bad OnReject": 51051,
+    "blank label": 51051,
+    "empty stage": 51051,
+    "unknown dataset": 51014
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-15",
+   "group": "IMP",
+   "description": "An UPPER-case checksum is normalised to lower case (so case cannot defeat duplicate detection)",
+   "expected": [
+    null,
+    "9cba1c6593a62cf5e44b2d18a7331e5c20f715ca6f0fa66201ccb31392115e98"
+   ],
+   "actual": [
+    null,
+    "9cba1c6593a62cf5e44b2d18a7331e5c20f715ca6f0fa66201ccb31392115e98"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-16",
+   "group": "IMP",
+   "description": "A ledger row is never missing: every CSV attempt so far (success or failure) produced exactly one batch row; ledger reconciles with data",
+   "expected": [
+    0,
+    true
+   ],
+   "actual": [
+    0,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-17",
+   "group": "IMP",
+   "description": "Every stored price points to a batch of ITS OWN dataset (orphan/cross-dataset check)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-01",
+   "group": "SEC",
+   "description": "Deployment script creates no login, no password, no credential",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:09+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-02",
+   "group": "SEC",
+   "description": "Three roles exist and the deployment created no user other than dbo/guest/system",
+   "expected": [
+    [
+     "ml_data_operator",
+     "ml_examiner_readonly",
+     "ml_research_analyst"
+    ],
+    0
+   ],
+   "actual": [
+    [
+     "ml_data_operator",
+     "ml_examiner_readonly",
+     "ml_research_analyst"
+    ],
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-03",
+   "group": "SEC",
+   "description": "Control: a user with no role cannot read a base table, a view or run a procedure",
+   "expected": [
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "actual": [
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-04",
+   "group": "SEC",
+   "description": "Operator: cannot read base tables and cannot write them directly (INSERT/UPDATE/DELETE/TRUNCATE denied)",
+   "expected": [
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "actual": [
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-05",
+   "group": "SEC",
+   "description": "Operator CAN load through usp_InsertDailyPrice (ownership chaining) and the ledger records who did it (ImportedBy = SUSER_SNAME() of that principal; a SID string for loginless test users, the login name for real logins)",
+   "expected": [
+    null,
+    1,
+    true
+   ],
+   "actual": [
+    null,
+    1,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-06",
+   "group": "SEC",
+   "description": "Operator reaches usp_AddPrediction (validation error 51013 proves the procedure ran, not 229)",
+   "expected": 51013,
+   "actual": 51013,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-07",
+   "group": "SEC",
+   "description": "Operator cannot run evaluation procedures nor read evaluation views",
+   "expected": [
+    "DENIED",
+    "DENIED"
+   ],
+   "actual": [
+    "DENIED",
+    "DENIED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-08",
+   "group": "SEC",
+   "description": "Operator cannot disable a trigger or alter a table (business rules cannot be bypassed)",
+   "expected": [
+    "DENIED",
+    "DENIED"
+   ],
+   "actual": [
+    "DENIED",
+    "DENIED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-09",
+   "group": "SEC",
+   "description": "Operator stages a row and runs usp_ImportDailyPrices end to end; the batch carries the operator's name",
+   "expected": [
+    null,
+    null,
+    1,
+    true
+   ],
+   "actual": [
+    null,
+    null,
+    1,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-10",
+   "group": "SEC",
+   "description": "Analyst reads the approved views/functions and runs the read-only procedures",
+   "expected": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "actual": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-11",
+   "group": "SEC",
+   "description": "Analyst cannot read base tables, cannot write, cannot call the write procedures",
+   "expected": [
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "actual": [
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-12",
+   "group": "SEC",
+   "description": "Examiner reads every table and view and runs the read-only procedures",
+   "expected": [
+    null,
+    null,
+    null
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-13",
+   "group": "SEC",
+   "description": "Examiner cannot write in any way: DML, TRUNCATE, ALTER, the 3 write procedures",
+   "expected": [
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "actual": [
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED",
+    "DENIED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-14",
+   "group": "SEC",
+   "description": "Even a successful write path respects the triggers: operator cannot rewrite a forecast through any procedure (identical repeat is a no-op, conflicting value 51015)",
+   "expected": [
+    null,
+    51015
+   ],
+   "actual": [
+    null,
+    51015
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-15",
+   "group": "SEC",
+   "description": "The session is back to dbo after every impersonation (no leaked EXECUTE AS context)",
+   "expected": "dbo",
+   "actual": "dbo",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "SEC-16",
+   "group": "SEC",
+   "description": "sys.fn_my_permissions agrees: operator has no permission on dbo.Prediction, examiner has SELECT/REFERENCES only",
+   "expected": [
+    [],
+    [
+     "SELECT"
+    ]
+   ],
+   "actual": [
+    [],
+    [
+     "SELECT"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-01",
+   "group": "CONC",
+   "description": "Same price inserted by two sessions: B is BLOCKED by A (range lock), then sees A's row and counts it AlreadyPresent - one row, no error",
+   "expected": [
+    null,
+    true,
+    true,
+    null,
+    1,
+    [
+     2,
+     1,
+     1
+    ]
+   ],
+   "actual": [
+    null,
+    true,
+    true,
+    null,
+    1,
+    [
+     2,
+     1,
+     1
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-02",
+   "group": "CONC",
+   "description": "Same key, DIFFERENT value: B blocks, then fails 51012; A's value (10) is what is stored (no lost update)",
+   "expected": [
+    null,
+    true,
+    51012,
+    10.0
+   ],
+   "actual": [
+    null,
+    true,
+    51012,
+    10.0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-03",
+   "group": "CONC",
+   "description": "Two clerks fill two DIFFERENT gaps while no manual batch exists: exactly ONE standing batch is created, both rows attach to it (no unique-index violation)",
+   "expected": [
+    null,
+    true,
+    null,
+    1,
+    2
+   ],
+   "actual": [
+    null,
+    true,
+    null,
+    1,
+    2
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-04",
+   "group": "CONC",
+   "description": "RACE x8 - same file (same SHA-256) imported by two sessions at once: exactly one CLOSED, the other FAILED (51052 or 51054), exactly one price row",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": "",
+   "observed_outcomes": {
+    "('51052', 'None')|('CLOSED', 'FAILED')": 8
+   }
+  },
+  {
+   "test_id": "CONC-05",
+   "group": "CONC",
+   "description": "RACE x8 - two different files (different SHA) carrying the SAME key and SAME values: one price row, exactly one batch reports it accepted, every attempt has a ledger row",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": "",
+   "observed_outcomes": {
+    "('None', 'None')|('CLOSED', 'CLOSED')": 8
+   }
+  },
+  {
+   "test_id": "CONC-06",
+   "group": "CONC",
+   "description": "RACE x8 - two files with the SAME key and DIFFERENT values: one price row, one winner, values never mixed; every attempt has a ledger row",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": "",
+   "observed_outcomes": {
+    "('None', 'None')|('CLOSED', 'CLOSED')": 8
+   }
+  },
+  {
+   "test_id": "CONC-07",
+   "group": "CONC",
+   "description": "After all import races the ledger reconciles with the data (no batch claims rows it does not own)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-08",
+   "group": "CONC",
+   "description": "RACE x8 - two sessions insert OVERLAPPING membership intervals at once: never both persist (outcome: one 51004 or one deadlock victim 1205)",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:22+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": "",
+   "observed_outcomes": {
+    "1205|None": 2,
+    "51004|None": 6
+   }
+  },
+  {
+   "test_id": "CONC-09",
+   "group": "CONC",
+   "description": "Forecast insert (A, uncommitted) vs membership shrink (B): B is BLOCKED, then rejected 51043 - no forecast is left outside its universe",
+   "expected": [
+    null,
+    true,
+    51043,
+    0,
+    "2025-01-31"
+   ],
+   "actual": [
+    null,
+    true,
+    51043,
+    0,
+    "2025-01-31"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:22+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-10",
+   "group": "CONC",
+   "description": "Reverse order: membership shrink (A, uncommitted) vs forecast insert (B): B is BLOCKED, then rejected 51041 - no orphan, no forecast stored",
+   "expected": [
+    null,
+    true,
+    51041,
+    0,
+    0
+   ],
+   "actual": [
+    null,
+    true,
+    51041,
+    0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:22+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-11",
+   "group": "CONC",
+   "description": "READ COMMITTED (default): a reader cannot see an uncommitted update - it waits (lock timeout 1222 after 0.6 s)",
+   "expected": 1222,
+   "actual": 1222,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-12",
+   "group": "CONC",
+   "description": "READ UNCOMMITTED: dirty read DOES happen (+0.5 seen), and the value later vanishes after the writer rolls back",
+   "expected": [
+    0.5,
+    0.0
+   ],
+   "actual": [
+    0.5,
+    0.0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-13",
+   "group": "CONC",
+   "description": "READ COMMITTED: NON-REPEATABLE read - the same SELECT returns 0 then +0.25 inside one transaction",
+   "expected": [
+    0.0,
+    null,
+    0.25
+   ],
+   "actual": [
+    0.0,
+    null,
+    0.25
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-14",
+   "group": "CONC",
+   "description": "REPEATABLE READ: the writer is blocked (1222) and the reader's two reads agree",
+   "expected": [
+    0.0,
+    1222,
+    0.0
+   ],
+   "actual": [
+    0.0,
+    1222,
+    0.0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-15",
+   "group": "CONC",
+   "description": "SNAPSHOT isolation: reader never blocks, keeps seeing its snapshot (0) even after the writer commits; a new transaction sees +0.25",
+   "expected": [
+    0.0,
+    0.0,
+    true,
+    0.0,
+    0.25
+   ],
+   "actual": [
+    0.0,
+    0.0,
+    true,
+    0.0,
+    0.25
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-16",
+   "group": "CONC",
+   "description": "READ COMMITTED: PHANTOM row - the same range count goes 0 -> 1 inside one transaction",
+   "expected": [
+    0,
+    null,
+    1
+   ],
+   "actual": [
+    0,
+    null,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:25+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-17",
+   "group": "CONC",
+   "description": "SERIALIZABLE: the range is locked; the inserting writer is blocked (1222) and the reader's counts agree (0, 0)",
+   "expected": [
+    0,
+    1222,
+    0
+   ],
+   "actual": [
+    0,
+    1222,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-18",
+   "group": "CONC",
+   "description": "DEADLOCK (opposite update order): the engine kills exactly ONE session with 1205 and rolls it back; the other proceeds; the victim's retry then succeeds",
+   "expected": [
+    [
+     "1205",
+     "None"
+    ],
+    0,
+    [
+     null,
+     null
+    ]
+   ],
+   "actual": [
+    [
+     "1205",
+     "None"
+    ],
+    0,
+    [
+     null,
+     null
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:28+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-19",
+   "group": "CONC",
+   "description": "The concurrency experiments left the seed data intact (prices of dataset 1 unchanged: 280 rows, volume checksum equals the fixture)",
+   "expected": [
+    280,
+    true
+   ],
+   "actual": [
+    280,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:28+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "CONC-20",
+   "group": "CONC",
+   "description": "Lock escalation under load, Availability-Group / replica behaviour, sustained multi-user throughput",
+   "expected": "n/a",
+   "actual": "n/a",
+   "status": "NOT RUN",
+   "executed_at_utc": "2026-12-18T16:38:28+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": "NOT VERIFIED: only two-session experiments on one instance were executed."
+  },
+  {
+   "test_id": "MIG-01",
+   "group": "MIG",
+   "description": "Baseline: the V1 deployment script builds a schema-1.0 database with 13 tables",
+   "expected": [
+    0,
+    "1.0",
+    13
+   ],
+   "actual": [
+    0,
+    "1.0",
+    13
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-01b",
+   "group": "MIG",
+   "description": "The 53 V1 constraint names pinned in the migration precondition equal those of a fresh V1 deployment (guards against drift)",
+   "expected": [
+    "CK_DailyPrice_OHLC",
+    "CK_DailyPrice_Positive",
+    "CK_DailyPrice_Volume",
+    "CK_Dataset_Basis",
+    "CK_Dataset_Kind",
+    "CK_ForecastOrigin_Dates",
+    "CK_IndexMembership_Dates",
+    "CK_ModelRun_C",
+    "CK_ModelRun_Class",
+    "CK_ModelRun_Dates",
+    "CK_ModelRun_Threshold",
+    "CK_Prediction_Probability",
+    "CK_Target_Horizon",
+    "CK_Target_Output",
+    "CK_Target_Rule",
+    "FK_DailyPrice_Stock",
+    "FK_DailyPrice_TradingDay",
+    "FK_Dataset_Market",
+    "FK_ForecastOrigin_Run",
+    "FK_IndexMembership_Index",
+    "FK_IndexMembership_Stock",
+    "FK_ModelRun_Dataset",
+    "FK_ModelRun_Model",
+    "FK_ModelRun_Target",
+    "FK_Prediction_ForecastOrigin",
+    "FK_Prediction_Run",
+    "FK_Prediction_Stock",
+    "FK_StockIndex_Market",
+    "FK_Stock_Industry",
+    "FK_Stock_Market",
+    "FK_TradingDay_Dataset",
+    "PK_DailyPrice",
+    "PK_Dataset",
+    "PK_ForecastModel",
+    "PK_ForecastOrigin",
+    "PK_IndexMembership",
+    "PK_Industry",
+    "PK_Market",
+    "PK_ModelRun",
+    "PK_Prediction",
+    "PK_Stock",
+    "PK_StockIndex",
+    "PK_TargetDefinition",
+    "PK_TradingDay",
+    "UQ_Dataset_Code",
+    "UQ_ForecastModel_Code",
+    "UQ_Industry_Code",
+    "UQ_Market_Code",
+    "UQ_ModelRun_Code",
+    "UQ_StockIndex_Code",
+    "UQ_Stock_MarketTicker",
+    "UQ_TargetDefinition_Code",
+    "UQ_Target_Definition"
+   ],
+   "actual": [
+    "CK_DailyPrice_OHLC",
+    "CK_DailyPrice_Positive",
+    "CK_DailyPrice_Volume",
+    "CK_Dataset_Basis",
+    "CK_Dataset_Kind",
+    "CK_ForecastOrigin_Dates",
+    "CK_IndexMembership_Dates",
+    "CK_ModelRun_C",
+    "CK_ModelRun_Class",
+    "CK_ModelRun_Dates",
+    "CK_ModelRun_Threshold",
+    "CK_Prediction_Probability",
+    "CK_Target_Horizon",
+    "CK_Target_Output",
+    "CK_Target_Rule",
+    "FK_DailyPrice_Stock",
+    "FK_DailyPrice_TradingDay",
+    "FK_Dataset_Market",
+    "FK_ForecastOrigin_Run",
+    "FK_IndexMembership_Index",
+    "FK_IndexMembership_Stock",
+    "FK_ModelRun_Dataset",
+    "FK_ModelRun_Model",
+    "FK_ModelRun_Target",
+    "FK_Prediction_ForecastOrigin",
+    "FK_Prediction_Run",
+    "FK_Prediction_Stock",
+    "FK_StockIndex_Market",
+    "FK_Stock_Industry",
+    "FK_Stock_Market",
+    "FK_TradingDay_Dataset",
+    "PK_DailyPrice",
+    "PK_Dataset",
+    "PK_ForecastModel",
+    "PK_ForecastOrigin",
+    "PK_IndexMembership",
+    "PK_Industry",
+    "PK_Market",
+    "PK_ModelRun",
+    "PK_Prediction",
+    "PK_Stock",
+    "PK_StockIndex",
+    "PK_TargetDefinition",
+    "PK_TradingDay",
+    "UQ_Dataset_Code",
+    "UQ_ForecastModel_Code",
+    "UQ_Industry_Code",
+    "UQ_Market_Code",
+    "UQ_ModelRun_Code",
+    "UQ_StockIndex_Code",
+    "UQ_Stock_MarketTicker",
+    "UQ_TargetDefinition_Code",
+    "UQ_Target_Definition"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-02",
+   "group": "MIG",
+   "description": "Baseline row counts of the V1 sample database",
+   "expected": {
+    "Market": 1,
+    "Industry": 2,
+    "Stock": 8,
+    "Dataset": 1,
+    "TradingDay": 42,
+    "DailyPrice": 280,
+    "StockIndex": 1,
+    "IndexMembership": 8,
+    "ForecastModel": 2,
+    "TargetDefinition": 1,
+    "ModelRun": 2,
+    "ForecastOrigin": 34,
+    "Prediction": 258
+   },
+   "actual": {
+    "Market": 1,
+    "Industry": 2,
+    "Stock": 8,
+    "Dataset": 1,
+    "TradingDay": 42,
+    "DailyPrice": 280,
+    "StockIndex": 1,
+    "IndexMembership": 8,
+    "ForecastModel": 2,
+    "TargetDefinition": 1,
+    "ModelRun": 2,
+    "ForecastOrigin": 34,
+    "Prediction": 258
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-03",
+   "group": "MIG",
+   "description": "Migration exits 0 and reports MIGRATION_COMPLETE; schema marker is 2.0 / COMPLETE",
+   "expected": [
+    0,
+    true,
+    "2.0",
+    "COMPLETE"
+   ],
+   "actual": [
+    0,
+    true,
+    "2.0",
+    "COMPLETE"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "migration_v1_to_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-04",
+   "group": "MIG",
+   "description": "LOSSLESS: SHA-256 of every row of every V1 table (V1 columns only, incl. LoadedAt) is identical before and after migration",
+   "expected": {
+    "Market": [
+     1,
+     "374972e8086937f9eecbce81a7c2835bd722bb2b7ceca1aa4b426af7ef5e7ab3"
+    ],
+    "Industry": [
+     2,
+     "35464745f16552a5c351f5bc04e53cb7e2bb7d036b46ab41397c0286e589ae4d"
+    ],
+    "Stock": [
+     8,
+     "fba52562d4efd4fdd391d27696e8de7cb7f6accbac4face813a9df9266b2c391"
+    ],
+    "Dataset": [
+     1,
+     "9df608d27f4493f6559449f08c2aaa8d60f89a9b57abbeef4aa1ed0bf61eae3b"
+    ],
+    "TradingDay": [
+     42,
+     "14301d4218fdc99cc4c7b5ceb086372f4964d04c85f08cf7501db8ee020d660d"
+    ],
+    "DailyPrice": [
+     280,
+     "d818cc054435cc3f52787b029fc587ed8c270dbfaa2166002d816bf38a079988"
+    ],
+    "StockIndex": [
+     1,
+     "6e07bd5cad6d27c3774310081a17602b70e4ab661814addac015ed8947c9a960"
+    ],
+    "IndexMembership": [
+     8,
+     "2447447d833aae238f4c92fa8338940fb82766415547ed968031960823f6df4d"
+    ],
+    "ForecastModel": [
+     2,
+     "b6aaacee969d697ca8d47679ce938a489ebad4daa452045ac8c9275df6421ec1"
+    ],
+    "TargetDefinition": [
+     1,
+     "3d5e4dd1ea0aff0126600d0a05637683c42cbf4c0e27d331bc32305a8169b1c7"
+    ],
+    "ModelRun": [
+     2,
+     "f1ade205c6c59b8dd9388ffd73d20460604b4845195a8fa3d9084d26ad218197"
+    ],
+    "ForecastOrigin": [
+     34,
+     "dafe0666532841e07fc12f19f47f138083898cd23d9f21cb63417c3bb4d0ad04"
+    ],
+    "Prediction": [
+     258,
+     "eea6f68340450a46f689c793ee142145e711757061d00965f8e07d3ac8c16d70"
+    ]
+   },
+   "actual": {
+    "Market": [
+     1,
+     "374972e8086937f9eecbce81a7c2835bd722bb2b7ceca1aa4b426af7ef5e7ab3"
+    ],
+    "Industry": [
+     2,
+     "35464745f16552a5c351f5bc04e53cb7e2bb7d036b46ab41397c0286e589ae4d"
+    ],
+    "Stock": [
+     8,
+     "fba52562d4efd4fdd391d27696e8de7cb7f6accbac4face813a9df9266b2c391"
+    ],
+    "Dataset": [
+     1,
+     "9df608d27f4493f6559449f08c2aaa8d60f89a9b57abbeef4aa1ed0bf61eae3b"
+    ],
+    "TradingDay": [
+     42,
+     "14301d4218fdc99cc4c7b5ceb086372f4964d04c85f08cf7501db8ee020d660d"
+    ],
+    "DailyPrice": [
+     280,
+     "d818cc054435cc3f52787b029fc587ed8c270dbfaa2166002d816bf38a079988"
+    ],
+    "StockIndex": [
+     1,
+     "6e07bd5cad6d27c3774310081a17602b70e4ab661814addac015ed8947c9a960"
+    ],
+    "IndexMembership": [
+     8,
+     "2447447d833aae238f4c92fa8338940fb82766415547ed968031960823f6df4d"
+    ],
+    "ForecastModel": [
+     2,
+     "b6aaacee969d697ca8d47679ce938a489ebad4daa452045ac8c9275df6421ec1"
+    ],
+    "TargetDefinition": [
+     1,
+     "3d5e4dd1ea0aff0126600d0a05637683c42cbf4c0e27d331bc32305a8169b1c7"
+    ],
+    "ModelRun": [
+     2,
+     "f1ade205c6c59b8dd9388ffd73d20460604b4845195a8fa3d9084d26ad218197"
+    ],
+    "ForecastOrigin": [
+     34,
+     "dafe0666532841e07fc12f19f47f138083898cd23d9f21cb63417c3bb4d0ad04"
+    ],
+    "Prediction": [
+     258,
+     "eea6f68340450a46f689c793ee142145e711757061d00965f8e07d3ac8c16d70"
+    ]
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-05",
+   "group": "MIG",
+   "description": "Every price row now cites exactly one LEGACY_MIGRATION batch of ITS dataset; the batch ledger reconciles (280 = received = accepted)",
+   "expected": [
+    280,
+    1,
+    280,
+    280,
+    "CLOSED",
+    0
+   ],
+   "actual": [
+    280,
+    1,
+    280,
+    280,
+    "CLOSED",
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-06",
+   "group": "MIG",
+   "description": "Unknown stays unknown: AdjustmentBasis=UNKNOWN, UniverseIndexId=NULL (no invented universe), synthetic dataset rights=SYNTHETIC_OWN",
+   "expected": [
+    "UNKNOWN",
+    null,
+    "SYNTHETIC_OWN"
+   ],
+   "actual": [
+    "UNKNOWN",
+    null,
+    "SYNTHETIC_OWN"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-07",
+   "group": "MIG",
+   "description": "CONVERGENCE: a migrated database has the same columns, keys, FKs, checks, defaults, indexes, triggers, routines (definition hash) and permissions as a fresh V2 install",
+   "expected": {},
+   "actual": {},
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "migration_schema_diff.json",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-08",
+   "group": "MIG",
+   "description": "V1 evaluation results are reproduced on the migrated database (run 1: 128 evaluated, Brier 0.25; run 2: Brier 0.411433)",
+   "expected": [
+    [
+     1,
+     128,
+     0.25
+    ],
+    [
+     2,
+     128,
+     0.411433
+    ]
+   ],
+   "actual": [
+    [
+     1,
+     128,
+     0.25
+    ],
+    [
+     2,
+     128,
+     0.411433
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-09",
+   "group": "MIG",
+   "description": "V2 triggers are live on the migrated database: prediction UPDATE 51040; sealed ledger row 51045; price without batch 515",
+   "expected": [
+    51040,
+    51045,
+    515
+   ],
+   "actual": [
+    51040,
+    51045,
+    515
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-10",
+   "group": "MIG",
+   "description": "IDEMPOTENT: running the migration again exits 0, says nothing to do, and changes neither data nor schema",
+   "expected": [
+    0,
+    true,
+    true,
+    true
+   ],
+   "actual": [
+    0,
+    true,
+    true,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "migration_rerun.log",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-11",
+   "group": "MIG",
+   "description": "RESUMABLE: with the version flipped back to 1.0 (as after a crash before the last step) the migration completes again without duplicating the legacy batch",
+   "expected": [
+    0,
+    true,
+    1,
+    true,
+    "2.0"
+   ],
+   "actual": [
+    0,
+    true,
+    1,
+    true,
+    "2.0"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "migration_resume.log",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-12",
+   "group": "MIG",
+   "description": "REFUSES an unrelated database and leaves it untouched",
+   "expected": [
+    true,
+    1,
+    7,
+    true
+   ],
+   "actual": [
+    true,
+    1,
+    7,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:37+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-13",
+   "group": "MIG",
+   "description": "REFUSES a V1 database with a disabled business trigger (data may already violate the rules); stays 1.0 with 13 tables",
+   "expected": [
+    true,
+    "1.0",
+    13
+   ],
+   "actual": [
+    true,
+    "1.0",
+    13
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:41+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "MIG-14",
+   "group": "MIG",
+   "description": "REFUSES a tampered V1 schema (a dropped foreign key): names the missing constraint, stays 1.0 with 13 tables",
+   "expected": [
+    true,
+    true,
+    "1.0",
+    13
+   ],
+   "actual": [
+    true,
+    true,
+    "1.0",
+    13
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:45+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q01",
+   "group": "QRY",
+   "description": "Q01 [A] Danh mục cổ phiếu và tình trạng metadata: 8 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "1",
+     "DEMO01",
+     "Công ty mô phỏng 1",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "2",
+     "DEMO02",
+     "Công ty mô phỏng 2",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "3",
+     "DEMO03",
+     "Công ty mô phỏng 3",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "4",
+     "DEMO04",
+     "Công ty mô phỏng 4",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "5",
+     "DEMO05",
+     "Công ty mô phỏng 5",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "6",
+     "DEMO06",
+     "Công ty mô phỏng 6",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "7",
+     "DEMO07",
+     "Công ty mô phỏng 7",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "8",
+     "DEMO08",
+     "Công ty mô phỏng 8",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ]
+   ],
+   "actual": [
+    [
+     "1",
+     "DEMO01",
+     "Công ty mô phỏng 1",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "2",
+     "DEMO02",
+     "Công ty mô phỏng 2",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "3",
+     "DEMO03",
+     "Công ty mô phỏng 3",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "4",
+     "DEMO04",
+     "Công ty mô phỏng 4",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "5",
+     "DEMO05",
+     "Công ty mô phỏng 5",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "6",
+     "DEMO06",
+     "Công ty mô phỏng 6",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "7",
+     "DEMO07",
+     "Công ty mô phỏng 7",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ],
+    [
+     "8",
+     "DEMO08",
+     "Công ty mô phỏng 8",
+     "KNOWN",
+     "1",
+     "DEMO"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q01",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q02",
+   "group": "QRY",
+   "description": "Q02 [A] Giá gần nhất của từng cổ phiếu trong từng dataset (INNER JOIN): 16 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-19",
+     "25.7288",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "2025-02-19",
+     "26.5829",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO03",
+     "2025-02-19",
+     "27.8757",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO04",
+     "2025-02-19",
+     "30.2573",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO05",
+     "2025-02-19",
+     "33.3769",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO06",
+     "2025-02-19",
+     "36.2051",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO07",
+     "2025-02-19",
+     "37.9805",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO08",
+     "2025-02-19",
+     "38.9096",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-19",
+     "25728.8000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-02-19",
+     "26582.9000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO03",
+     "2025-02-19",
+     "27875.7000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "2025-02-19",
+     "30257.3000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-19",
+     "25.728800",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "2025-02-19",
+     "26.582900",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO03",
+     "2025-02-19",
+     "27.875700",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO04",
+     "2025-02-19",
+     "30.257300",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO05",
+     "2025-02-19",
+     "33.376900",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO06",
+     "2025-02-19",
+     "36.205100",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO07",
+     "2025-02-19",
+     "37.980500",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO08",
+     "2025-02-19",
+     "38.909600",
+     "Đơn vị mô phỏng",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-19",
+     "25728.800000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-02-19",
+     "26582.900000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO03",
+     "2025-02-19",
+     "27875.700000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "2025-02-19",
+     "30257.300000",
+     "Nghìn đơn vị mô phỏng (x1000)",
+     "SOURCE_CLOSE"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q02",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q03",
+   "group": "QRY",
+   "description": "Q03 [A] Cổ phiếu chưa có phân ngành (LEFT JOIN anti-join): 0 row(s) equal the independent Python result",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q03",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q04",
+   "group": "QRY",
+   "description": "Q04 [B] Đối chiếu phạm vi có giá và có dự báo theo (dataset, mã) (FULL JOIN): 16 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "2",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "3",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "5",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "6",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "7",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "8",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "2",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "3",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "4",
+     "1",
+     "1"
+    ]
+   ],
+   "actual": [
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "2",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "3",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "5",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "6",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "7",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "8",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "2",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "3",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "4",
+     "1",
+     "1"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q04",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q05",
+   "group": "QRY",
+   "description": "Q05 [B] Khối lượng trung bình theo ngành và dataset (GROUP BY, UNKNOWN không bị coi là 0): 4 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "Ngành mô phỏng 1",
+     "140",
+     "15900"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "Ngành mô phỏng 2",
+     "140",
+     "19900"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "Ngành mô phỏng 1",
+     "138",
+     "15886.95652173913043478260870"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "Ngành mô phỏng 2",
+     "116",
+     "19815.51724137931034482758621"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "Ngành mô phỏng 1",
+     "140",
+     "15900.000000"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "Ngành mô phỏng 2",
+     "140",
+     "19900.000000"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "Ngành mô phỏng 1",
+     "138",
+     "15886.956521"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "Ngành mô phỏng 2",
+     "116",
+     "19815.517241"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q05",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q06",
+   "group": "QRY",
+   "description": "Q06 [B] Mã có ít nhất N phiên giá trong dataset (GROUP BY + HAVING, tham số): 15 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO03",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO04",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO05",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO06",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO07",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO08",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "34"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO03",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "34"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO03",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO04",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO05",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO06",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO07",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO08",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "34"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO03",
+     "35"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "34"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q06",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q07",
+   "group": "QRY",
+   "description": "Q07 [B] Phiên có khối lượng vượt 1,20 lần trung bình của chính mã đó (truy vấn con tương quan): 12 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-17",
+     "17400",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-18",
+     "17600",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-19",
+     "17800",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "2025-02-18",
+     "18600",
+     "15400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "2025-02-19",
+     "18800",
+     "15400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO03",
+     "2025-02-19",
+     "19800",
+     "16400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-17",
+     "17400",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-18",
+     "17600",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-19",
+     "17800",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-02-18",
+     "18600",
+     "15417.65"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-02-19",
+     "18800",
+     "15417.65"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO03",
+     "2025-02-19",
+     "19800",
+     "16400.00"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-17",
+     "17400",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-18",
+     "17600",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-19",
+     "17800",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "2025-02-18",
+     "18600",
+     "15400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO02",
+     "2025-02-19",
+     "18800",
+     "15400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO03",
+     "2025-02-19",
+     "19800",
+     "16400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-17",
+     "17400",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-18",
+     "17600",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-02-19",
+     "17800",
+     "14400.00"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-02-18",
+     "18600",
+     "15417.65"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-02-19",
+     "18800",
+     "15417.65"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO03",
+     "2025-02-19",
+     "19800",
+     "16400.00"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q07",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q08",
+   "group": "QRY",
+   "description": "Q08 [B] UNION so với UNION ALL trên tập khóa (dataset, mã) quản lý từ giá hoặc dự báo: 2 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "UNION",
+     "16"
+    ],
+    [
+     "UNION ALL",
+     "32"
+    ]
+   ],
+   "actual": [
+    [
+     "UNION",
+     "16"
+    ],
+    [
+     "UNION ALL",
+     "32"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q08",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q09",
+   "group": "QRY",
+   "description": "Q09 [B] Hai run cùng dự báo những gì (INTERSECT, chọn run theo mã, không theo MIN/MAX): 1 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "115",
+     "109",
+     "8",
+     "109"
+    ]
+   ],
+   "actual": [
+    [
+     "115",
+     "109",
+     "8",
+     "109"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q09",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q10",
+   "group": "QRY",
+   "description": "Q10 [B] Dự báo đáng lẽ phải có nhưng chưa được lưu, theo universe tại ngày gốc (EXCEPT): 20 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO02",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO03",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO04",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO05",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO06",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO07",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO08",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO02",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO03",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO04",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO05",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO06",
+     "2025-02-17"
+    ]
+   ],
+   "actual": [
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO02",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO03",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO04",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO05",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO06",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO07",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL1_H5",
+     "DEMO08",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO02",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO03",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO04",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO05",
+     "2025-02-17"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "DEMO06",
+     "2025-02-17"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q10",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q11",
+   "group": "QRY",
+   "description": "Q11 [A] Khớp mẫu với LIKE, ký tự đại diện và ESCAPE: 4 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "%A%",
+     "0"
+    ],
+    [
+     "DEMO0[1-3]",
+     "3"
+    ],
+    [
+     "DEMO0\\_",
+     "0"
+    ],
+    [
+     "DEMO0_",
+     "8"
+    ]
+   ],
+   "actual": [
+    [
+     "%A%",
+     "0"
+    ],
+    [
+     "DEMO0[1-3]",
+     "3"
+    ],
+    [
+     "DEMO0\\_",
+     "0"
+    ],
+    [
+     "DEMO0_",
+     "8"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q11",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q12",
+   "group": "QRY",
+   "description": "Q12 [B] Cửa sổ 7 ngày lịch đầu tiên của TỪNG dataset (BETWEEN): 2 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-01-02",
+     "2025-01-08",
+     "5",
+     "40",
+     "22.0534",
+     "37.1872"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-01-02",
+     "2025-01-08",
+     "5",
+     "35",
+     "22053.4000",
+     "35308.9000"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-01-02",
+     "2025-01-08",
+     "5",
+     "40",
+     "22.053400",
+     "37.187200"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-01-02",
+     "2025-01-08",
+     "5",
+     "35",
+     "22053.400000",
+     "35308.900000"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q12",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q13",
+   "group": "QRY",
+   "description": "Q13 [B] 3 mã tăng giá nguồn mạnh nhất TRONG TỪNG dataset (ROW_NUMBER theo phân vùng): 6 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "1",
+     "DEMO05",
+     "2025-01-02",
+     "2025-02-19",
+     "15.69396831"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2",
+     "DEMO06",
+     "2025-01-02",
+     "2025-02-19",
+     "14.33899579"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "3",
+     "DEMO01",
+     "2025-01-02",
+     "2025-02-19",
+     "11.81670419"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "1",
+     "DEMO05",
+     "2025-01-02",
+     "2025-02-19",
+     "15.69396831"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2",
+     "DEMO06",
+     "2025-01-02",
+     "2025-02-19",
+     "14.33899579"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "3",
+     "DEMO01",
+     "2025-01-02",
+     "2025-02-19",
+     "11.81670419"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "1",
+     "DEMO05",
+     "2025-01-02",
+     "2025-02-19",
+     "15.69396831"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2",
+     "DEMO06",
+     "2025-01-02",
+     "2025-02-19",
+     "14.33899579"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "3",
+     "DEMO01",
+     "2025-01-02",
+     "2025-02-19",
+     "11.81670419"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "1",
+     "DEMO05",
+     "2025-01-02",
+     "2025-02-19",
+     "15.69396831"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2",
+     "DEMO06",
+     "2025-01-02",
+     "2025-02-19",
+     "14.33899579"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "3",
+     "DEMO01",
+     "2025-01-02",
+     "2025-02-19",
+     "11.81670419"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q13",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q14",
+   "group": "QRY",
+   "description": "Q14 [A] Hàm vô hướng: hướng lợi suất, NULL và tỷ lệ cực đoan: 1 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "1",
+     "1",
+     "0",
+     "None",
+     "999999999999999999800.00000000",
+     "None"
+    ]
+   ],
+   "actual": [
+    [
+     "1",
+     "1",
+     "0",
+     "None",
+     "999999999999999999800.00000000",
+     "None"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q14",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q15",
+   "group": "QRY",
+   "description": "Q15 [B] Bảng điểm mô hình từ view (không dùng đồng hồ hệ thống, có kế toán loại trừ): 4 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "DEMO_MODEL1_H5",
+     "demo_baseline",
+     "1",
+     "2025-02-19",
+     "129",
+     "128",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0.992248",
+     "0.546875",
+     "0.25",
+     "0.6931471805599462"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "demo_model_b",
+     "1",
+     "2025-02-19",
+     "129",
+     "128",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0.992248",
+     "0.21875",
+     "0.4114329520478056",
+     "1.050525059725571"
+    ],
+    [
+     "DEMO_MODEL1_H5_ALT",
+     "demo_baseline",
+     "2",
+     "2025-02-19",
+     "115",
+     "106",
+     "9",
+     "0",
+     "7",
+     "1",
+     "1",
+     "0.921739",
+     "0.52830188679245282390439797381986863911151885986328125",
+     "0.2963533837144221",
+     "1.0763007433060308"
+    ],
+    [
+     "DEMO_MODEL2_H5_ALT",
+     "demo_model_b",
+     "2",
+     "2025-02-19",
+     "109",
+     "100",
+     "9",
+     "0",
+     "7",
+     "1",
+     "1",
+     "0.917431",
+     "0.479999999999999982236431605997495353221893310546875",
+     "0.2969821208160267",
+     "0.8248644813683906"
+    ]
+   ],
+   "actual": [
+    [
+     "DEMO_MODEL1_H5",
+     "demo_baseline",
+     "1",
+     "2025-02-19",
+     "129",
+     "128",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0.992248",
+     "0.5468750000",
+     "0.25",
+     "0.6931471805599462"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "demo_model_b",
+     "1",
+     "2025-02-19",
+     "129",
+     "128",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0.992248",
+     "0.2187500000",
+     "0.41143295204780567",
+     "1.0505250597255709"
+    ],
+    [
+     "DEMO_MODEL1_H5_ALT",
+     "demo_baseline",
+     "2",
+     "2025-02-19",
+     "115",
+     "106",
+     "9",
+     "0",
+     "7",
+     "1",
+     "1",
+     "0.921739",
+     "0.5283018867",
+     "0.2963533837144221",
+     "1.0763007433060308"
+    ],
+    [
+     "DEMO_MODEL2_H5_ALT",
+     "demo_model_b",
+     "2",
+     "2025-02-19",
+     "109",
+     "100",
+     "9",
+     "0",
+     "7",
+     "1",
+     "1",
+     "0.917431",
+     "0.4800000000",
+     "0.2969821208160267",
+     "0.8248644813683906"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q15",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q16",
+   "group": "QRY",
+   "description": "Q16 [B] Phiên thiếu giá so với universe tại thời điểm (LEFT JOIN trên lịch x membership): 4 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-01-22"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "2025-02-05"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO06",
+     "2025-02-12"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO08",
+     "2025-02-10"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO02",
+     "2025-01-22"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "2025-02-05"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO06",
+     "2025-02-12"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO08",
+     "2025-02-10"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q16",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q17",
+   "group": "QRY",
+   "description": "Q17: DML with OUTPUT; deleting 129 forecasts inside the transaction is fully undone (129 -> 0 -> 129); sandbox untouched",
+   "expected": "4 OUTPUT steps; (129,0,129,0,0)",
+   "actual": [
+    [
+     "1",
+     "INSERT ImportBatch",
+     "BatchId=3 Status=OPEN"
+    ],
+    [
+     "2",
+     "INSERT DailyPrice",
+     "Stock=1 Date=2025-01-02 Close=10.000000"
+    ],
+    [
+     "3",
+     "UPDATE DailyPrice",
+     "Close 10.000000 -> 10.500000"
+    ],
+    [
+     "4",
+     "DELETE DailyPrice",
+     "Stock=1 Date=2025-01-02 Close=10.500000"
+    ],
+    [
+     "129",
+     "0",
+     "129",
+     "0",
+     "0"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q17",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q18",
+   "group": "QRY",
+   "description": "Q18 [B] NOT IN so với NOT EXISTS khi cột con chứa NULL: 2 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "NOT IN",
+     "0"
+    ],
+    [
+     "NOT EXISTS",
+     "1"
+    ]
+   ],
+   "actual": [
+    [
+     "NOT IN",
+     "0"
+    ],
+    [
+     "NOT EXISTS",
+     "1"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q18",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q19",
+   "group": "QRY",
+   "description": "Q19 [B] Bán nối (semi-join) bằng EXISTS so với JOIN làm nhân đôi dòng: 1 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "8",
+     "129",
+     "8"
+    ]
+   ],
+   "actual": [
+    [
+     "8",
+     "129",
+     "8"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q19",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q20",
+   "group": "QRY",
+   "description": "Q20 [B] Kế toán trạng thái đánh giá theo run tại một AsOfDate (tổng hợp có điều kiện): 4 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "DEMO_MODEL1_H5",
+     "129",
+     "128",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "DEMO_MODEL1_H5_ALT",
+     "115",
+     "106",
+     "7",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "129",
+     "128",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "DEMO_MODEL2_H5_ALT",
+     "109",
+     "100",
+     "7",
+     "0",
+     "1",
+     "1"
+    ]
+   ],
+   "actual": [
+    [
+     "DEMO_MODEL1_H5",
+     "129",
+     "128",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "DEMO_MODEL1_H5_ALT",
+     "115",
+     "106",
+     "7",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "DEMO_MODEL2_H5",
+     "129",
+     "128",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "DEMO_MODEL2_H5_ALT",
+     "109",
+     "100",
+     "7",
+     "0",
+     "1",
+     "1"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q20",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q21",
+   "group": "QRY",
+   "description": "Q21 [C] Xếp hạng khối lượng theo tháng: RANK, DENSE_RANK, ROW_NUMBER: 8 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-01-01",
+     "DEMO08",
+     "442200",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-01-01",
+     "DEMO07",
+     "420200",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-02-01",
+     "DEMO08",
+     "306800",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-02-01",
+     "DEMO07",
+     "293800",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-01-01",
+     "DEMO07",
+     "420200",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-01-01",
+     "DEMO06",
+     "398200",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-02-01",
+     "DEMO07",
+     "293800",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-02-01",
+     "DEMO08",
+     "283400",
+     "2",
+     "2",
+     "2"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-01-01",
+     "DEMO08",
+     "442200",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-01-01",
+     "DEMO07",
+     "420200",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-02-01",
+     "DEMO08",
+     "306800",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "2025-02-01",
+     "DEMO07",
+     "293800",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-01-01",
+     "DEMO07",
+     "420200",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-01-01",
+     "DEMO06",
+     "398200",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-02-01",
+     "DEMO07",
+     "293800",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "2025-02-01",
+     "DEMO08",
+     "283400",
+     "2",
+     "2",
+     "2"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q21",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q22",
+   "group": "QRY",
+   "description": "Q22 [C] Biến động một phiên lớn nhất bằng LAG (phiên đầu là NULL, không phải 0): 6 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "2025-02-04",
+     "2025-02-06",
+     "2",
+     "4.82441938"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-01-14",
+     "2025-01-15",
+     "1",
+     "3.55284828"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-01-14",
+     "2025-01-15",
+     "1",
+     "3.55284828"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-01-29",
+     "2025-01-30",
+     "1",
+     "3.37242092"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-01-29",
+     "2025-01-30",
+     "1",
+     "3.37242092"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-12",
+     "2025-02-13",
+     "1",
+     "3.28538514"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO04",
+     "2025-02-04",
+     "2025-02-06",
+     "2",
+     "4.82441938"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-01-14",
+     "2025-01-15",
+     "1",
+     "3.55284828"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-01-14",
+     "2025-01-15",
+     "1",
+     "3.55284828"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-01-29",
+     "2025-01-30",
+     "1",
+     "3.37242092"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "DEMO01",
+     "2025-01-29",
+     "2025-01-30",
+     "1",
+     "3.37242092"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-02-12",
+     "2025-02-13",
+     "1",
+     "3.28538514"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q22",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q23",
+   "group": "QRY",
+   "description": "Q23 [C] So sánh cặp hai mô hình CHỈ trên tập quan sát chung (common support): 2 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "DEMO_MODEL1_H5_ALT",
+     "106",
+     "100",
+     "0.53",
+     "0.2970805325234579",
+     "1.09411460622131"
+    ],
+    [
+     "DEMO_MODEL2_H5_ALT",
+     "100",
+     "100",
+     "0.48",
+     "0.2969821208160267",
+     "0.8248644813683906"
+    ]
+   ],
+   "actual": [
+    [
+     "DEMO_MODEL1_H5_ALT",
+     "106",
+     "100",
+     "0.530000",
+     "0.2970805325234579",
+     "1.09411460622131"
+    ],
+    [
+     "DEMO_MODEL2_H5_ALT",
+     "100",
+     "100",
+     "0.480000",
+     "0.2969821208160267",
+     "0.8248644813683906"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q23",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q24",
+   "group": "QRY",
+   "description": "Q24 [C] Universe tại thời điểm so với danh sách cuối kỳ áp ngược (survivorship / look-ahead): 4 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "2025-01-03",
+     "7",
+     "7",
+     "1",
+     "1"
+    ],
+    [
+     "2025-01-20",
+     "6",
+     "7",
+     "2",
+     "1"
+    ],
+    [
+     "2025-02-05",
+     "7",
+     "7",
+     "0",
+     "0"
+    ],
+    [
+     "2025-02-19",
+     "7",
+     "7",
+     "0",
+     "0"
+    ]
+   ],
+   "actual": [
+    [
+     "2025-01-03",
+     "7",
+     "7",
+     "1",
+     "1"
+    ],
+    [
+     "2025-01-20",
+     "6",
+     "7",
+     "2",
+     "1"
+    ],
+    [
+     "2025-02-05",
+     "7",
+     "7",
+     "0",
+     "0"
+    ],
+    [
+     "2025-02-19",
+     "7",
+     "7",
+     "0",
+     "0"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q24",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q25",
+   "group": "QRY",
+   "description": "Q25 [C] Truy vết nguồn gốc của một dự báo tới lô nhập giá (provenance): 1 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "DEMO_MODEL1_H5",
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-01-02",
+     "2025-01-09",
+     "0.5",
+     "23.0098",
+     "1",
+     "SYNTHETIC_GENERATOR",
+     "cdb41360f35bfad5",
+     "21.5418",
+     "1",
+     "SYNTHETIC_OWN"
+    ]
+   ],
+   "actual": [
+    [
+     "DEMO_MODEL1_H5",
+     "SYNTHETIC_DEMO_V1",
+     "DEMO01",
+     "2025-01-02",
+     "2025-01-09",
+     "0.5000000000000000",
+     "23.009800",
+     "1",
+     "SYNTHETIC_GENERATOR",
+     "cdb41360f35bfad5",
+     "21.541800",
+     "1",
+     "SYNTHETIC_OWN"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q25",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q26",
+   "group": "QRY",
+   "description": "Q26 [C] Đối soát sổ cái nhập liệu với dữ liệu (LEFT JOIN, số 0 có nghĩa): 3 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "1",
+     "280",
+     "280",
+     "280",
+     "0",
+     "0"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "1",
+     "254",
+     "254",
+     "254",
+     "0",
+     "0"
+    ],
+    [
+     "SYNTHETIC_IMPORT_SANDBOX",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "1",
+     "280",
+     "280",
+     "280",
+     "0",
+     "0"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "1",
+     "254",
+     "254",
+     "254",
+     "0",
+     "0"
+    ],
+    [
+     "SYNTHETIC_IMPORT_SANDBOX",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q26",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q27",
+   "group": "QRY",
+   "description": "Q27 [B] RIGHT JOIN với bảng tạm: lưới lịch x danh sách theo dõi (và cái bẫy bỏ qua membership): 14 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "DEMO02",
+     "2025-01-22"
+    ],
+    [
+     "DEMO04",
+     "2025-02-05"
+    ],
+    [
+     "DEMO06",
+     "2025-02-12"
+    ],
+    [
+     "DEMO08",
+     "2025-01-20"
+    ],
+    [
+     "DEMO08",
+     "2025-01-21"
+    ],
+    [
+     "DEMO08",
+     "2025-01-22"
+    ],
+    [
+     "DEMO08",
+     "2025-01-23"
+    ],
+    [
+     "DEMO08",
+     "2025-01-24"
+    ],
+    [
+     "DEMO08",
+     "2025-01-27"
+    ],
+    [
+     "DEMO08",
+     "2025-01-28"
+    ],
+    [
+     "DEMO08",
+     "2025-01-29"
+    ],
+    [
+     "DEMO08",
+     "2025-01-30"
+    ]
+   ],
+   "actual": [
+    [
+     "DEMO02",
+     "2025-01-22"
+    ],
+    [
+     "DEMO04",
+     "2025-02-05"
+    ],
+    [
+     "DEMO06",
+     "2025-02-12"
+    ],
+    [
+     "DEMO08",
+     "2025-01-20"
+    ],
+    [
+     "DEMO08",
+     "2025-01-21"
+    ],
+    [
+     "DEMO08",
+     "2025-01-22"
+    ],
+    [
+     "DEMO08",
+     "2025-01-23"
+    ],
+    [
+     "DEMO08",
+     "2025-01-24"
+    ],
+    [
+     "DEMO08",
+     "2025-01-27"
+    ],
+    [
+     "DEMO08",
+     "2025-01-28"
+    ],
+    [
+     "DEMO08",
+     "2025-01-29"
+    ],
+    [
+     "DEMO08",
+     "2025-01-30"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q27",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q28",
+   "group": "QRY",
+   "description": "Q28 [C] Ba loại thiếu dữ liệu: phân loại từng ô (mã x phiên) của lưới: 7 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "NOT_YET_OBSERVED",
+     "56"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "OBSERVED_IN_UNIVERSE",
+     "280"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "MISSING_IN_UNIVERSE",
+     "4"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "NOT_EXPECTED_NOT_MEMBER",
+     "22"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "NOT_YET_OBSERVED",
+     "56"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "OBSERVED_IN_UNIVERSE",
+     "231"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "OBSERVED_OUTSIDE_UNIVERSE",
+     "23"
+    ]
+   ],
+   "actual": [
+    [
+     "SYNTHETIC_DEMO_V1",
+     "NOT_YET_OBSERVED",
+     "56"
+    ],
+    [
+     "SYNTHETIC_DEMO_V1",
+     "OBSERVED_IN_UNIVERSE",
+     "280"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "MISSING_IN_UNIVERSE",
+     "4"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "NOT_EXPECTED_NOT_MEMBER",
+     "22"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "NOT_YET_OBSERVED",
+     "56"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "OBSERVED_IN_UNIVERSE",
+     "231"
+    ],
+    [
+     "SYNTHETIC_DEMO_V2_ALT",
+     "OBSERVED_OUTSIDE_UNIVERSE",
+     "23"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q28",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q29",
+   "group": "QRY",
+   "description": "Q29 [C] Độ trưởng thành của dự báo theo thời gian: một run, nhiều AsOfDate (CROSS APPLY): 5 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "2025-01-10",
+     "16",
+     "113",
+     "0",
+     "129"
+    ],
+    [
+     "2025-01-15",
+     "40",
+     "89",
+     "0",
+     "129"
+    ],
+    [
+     "2025-01-31",
+     "128",
+     "1",
+     "0",
+     "129"
+    ],
+    [
+     "2025-02-10",
+     "128",
+     "1",
+     "0",
+     "129"
+    ],
+    [
+     "2025-02-19",
+     "128",
+     "1",
+     "0",
+     "129"
+    ]
+   ],
+   "actual": [
+    [
+     "2025-01-10",
+     "16",
+     "113",
+     "0",
+     "129"
+    ],
+    [
+     "2025-01-15",
+     "40",
+     "89",
+     "0",
+     "129"
+    ],
+    [
+     "2025-01-31",
+     "128",
+     "1",
+     "0",
+     "129"
+    ],
+    [
+     "2025-02-10",
+     "128",
+     "1",
+     "0",
+     "129"
+    ],
+    [
+     "2025-02-19",
+     "128",
+     "1",
+     "0",
+     "129"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q29",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-Q30",
+   "group": "QRY",
+   "description": "Q30 [C] Hiệu chỉnh xác suất theo nhóm 0,2 và cờ mẫu nhỏ: 5 row(s) equal the independent Python result",
+   "expected": [
+    [
+     "0",
+     "0.0",
+     "0.2",
+     "19",
+     "0.1295403326315789473684210526",
+     "0.5263157894736842105263157895",
+     "LOW_N"
+    ],
+    [
+     "1",
+     "0.2",
+     "0.4",
+     "22",
+     "0.292588685",
+     "0.3636363636363636363636363636",
+     "OK"
+    ],
+    [
+     "2",
+     "0.4",
+     "0.6",
+     "25",
+     "0.4936040108",
+     "0.6",
+     "OK"
+    ],
+    [
+     "3",
+     "0.6",
+     "0.8",
+     "17",
+     "0.6855573005882352941176470588",
+     "0.8235294117647058823529411765",
+     "LOW_N"
+    ],
+    [
+     "4",
+     "0.8",
+     "1.0",
+     "23",
+     "0.8708570473913043478260869565",
+     "0.4782608695652173913043478261",
+     "OK"
+    ]
+   ],
+   "actual": [
+    [
+     "0",
+     "0.0",
+     "0.2",
+     "19",
+     "0.12954033263157894",
+     "0.5263157894736842",
+     "LOW_N"
+    ],
+    [
+     "1",
+     "0.2",
+     "0.4",
+     "22",
+     "0.292588685",
+     "0.36363636363636365",
+     "OK"
+    ],
+    [
+     "2",
+     "0.4",
+     "0.6",
+     "25",
+     "0.49360401079999994",
+     "0.6",
+     "OK"
+    ],
+    [
+     "3",
+     "0.6",
+     "0.8",
+     "17",
+     "0.6855573005882354",
+     "0.8235294117647058",
+     "LOW_N"
+    ],
+    [
+     "4",
+     "0.8",
+     "1.0",
+     "23",
+     "0.8708570473913043",
+     "0.4782608695652174",
+     "OK"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "query_outputs.json#Q30",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-FILE-07_",
+   "group": "QRY",
+   "description": "07_business_queries.sql runs end to end under sqlcmd (exit 0, no error)",
+   "expected": [
+    0,
+    false
+   ],
+   "actual": [
+    0,
+    false
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "07_business_queries.sql.log",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-FILE-07b",
+   "group": "QRY",
+   "description": "07b_advanced_queries.sql runs end to end under sqlcmd (exit 0, no error)",
+   "expected": [
+    0,
+    false
+   ],
+   "actual": [
+    0,
+    false
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "07b_advanced_queries.sql.log",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-GEN",
+   "group": "QRY",
+   "description": "The committed SQL files are exactly what the generator produces from the bank",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-COUNT",
+   "group": "QRY",
+   "description": "The bank holds 30 queries (5 level A, 16 level B, 9 level C)",
+   "expected": [
+    30,
+    5,
+    16,
+    9
+   ],
+   "actual": [
+    30,
+    5,
+    16,
+    9
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-COVER",
+   "group": "QRY",
+   "description": "Required constructs are all exercised by the bank",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-CTRL1",
+   "group": "QRY",
+   "description": "NEGATIVE CONTROL: a price loaded into dataset 3 (no forecast) appears as (3,1,HasPrice=1,HasForecast=0) in Q04, while the V1-style dataset-blind EXCEPT reports 0 rows (V1 defect reproduced and fixed); Q26 counts the sandbox batch",
+   "expected": [
+    true,
+    0,
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "actual": [
+    true,
+    0,
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "QRY-CTRL2",
+   "group": "QRY",
+   "description": "NEGATIVE CONTROL: deleting one price of dataset 1 makes Q16 report it (5 gaps now) and Q28 classify exactly 1 MISSING_IN_UNIVERSE cell for dataset 1",
+   "expected": [
+    true,
+    5,
+    1
+   ],
+   "actual": [
+    true,
+    5,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-00",
+   "group": "DEMO",
+   "description": "Preflight: schema 2.0/COMPLETE, 17 tables, 6 views, 5 procedures, 6 functions, 15 enabled triggers, 3 synthetic datasets, 482 forecasts",
+   "expected": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "actual": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:58+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/00_preflight.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-01",
+   "group": "DEMO",
+   "description": "Integrity demo: eight attempts fail with 51010, 51011, 51041, 51040, 51004, 51043, 2627, 547 in that order; nothing is changed (482 forecasts, 0 sandbox prices)",
+   "expected": [
+    0,
+    [
+     "51010",
+     "51011",
+     "51041",
+     "51040",
+     "51004",
+     "51043",
+     "2627",
+     "547"
+    ],
+    false,
+    true
+   ],
+   "actual": [
+    0,
+    [
+     "51010",
+     "51011",
+     "51041",
+     "51040",
+     "51004",
+     "51043",
+     "2627",
+     "547"
+    ],
+    false,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:58+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/01_integrity.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-02",
+   "group": "DEMO",
+   "description": "PIT/evaluation demo: PIT vs terminal roster (7/7/1 on 01-03, 6/7/2 on 01-20), maturity 16/113 then 128/1, NULL metrics at 01-01, common support 106 vs 100, empty token 51018",
+   "expected": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "actual": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:58+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/02_pit_evaluation.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-06",
+   "group": "DEMO",
+   "description": "SQL-complexity demo: HAVING keeps 3 of 4 (dataset, industry) groups (the 116-row group is dropped); correlated subquery lists DEMO01 17400 vs 14400.00; UNION 16 / UNION ALL 32; NOT IN 0 / NOT EXISTS 1",
+   "expected": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "actual": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/06_sql_complexity.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-03a",
+   "group": "DEMO",
+   "description": "Import demo (first run): ABORT refuses with 51053 and records a FAILED batch with 4 rejects, no price stored; SKIP stores 2 and rejects 4 (BAD_NUMBER, UNKNOWN_TICKER, NOT_TRADING_DAY, OHLC_INVALID); the same SHA is refused 51052; the ledger reconciles",
+   "expected": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "actual": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/03_import_ledger.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-03b",
+   "group": "DEMO",
+   "description": "Import demo is RE-RUNNABLE: second run exits 0; the SKIP import now reports the 2 good rows as already present (0 accepted, 2 present, 4 rejected)",
+   "expected": [
+    0,
+    true
+   ],
+   "actual": [
+    0,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/03_import_ledger_rerun.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-04a",
+   "group": "DEMO",
+   "description": "Transaction demo: procedure error leaves state 1 and work 1 survives; trigger error dooms (-1) then ROLLBACK; procedure pre-check keeps state 1; nothing persists",
+   "expected": [
+    0,
+    [
+     "51012; XACT_STATE=1",
+     "51041; XACT_STATE=-1",
+     "51041; XACT_STATE=1"
+    ],
+    true,
+    true
+   ],
+   "actual": [
+    0,
+    [
+     "51012; XACT_STATE=1",
+     "51041; XACT_STATE=-1",
+     "51041; XACT_STATE=1"
+    ],
+    true,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/04_transactions.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-04b",
+   "group": "DEMO",
+   "description": "Two-window demo (real sessions): B starts while A holds the uncommitted key; sys.dm_exec_requests shows B blocked; B WAITS (>= 3 s); after A rolls back B finishes with its own close 31.5; nothing is left behind (sandbox price count and manual-batch count unchanged)",
+   "expected": [
+    0,
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    0
+   ],
+   "actual": [
+    0,
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/04c_session_B.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-05",
+   "group": "DEMO",
+   "description": "Security demo: operator 229/229/OK/1088; analyst reads the view (4 rows) but 229/229; examiner sees 482 rows but cannot write (229/229); back to dbo; no UNEXPECTED",
+   "expected": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "actual": [
+    0,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/05_security.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-07",
+   "group": "DEMO",
+   "description": "MASTER_DEMO.sql runs in ONE session: exit 0, all six sections present, the eight refusals and the transaction/security outcomes appear, nothing UNEXPECTED, and no data or user is left behind",
+   "expected": [
+    0,
+    [
+     "==================== 0.",
+     "==================== 1.",
+     "==================== 2.",
+     "==================== 3.",
+     "==================== 4.",
+     "==================== 5."
+    ],
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "actual": [
+    0,
+    [
+     "==================== 0.",
+     "==================== 1.",
+     "==================== 2.",
+     "==================== 3.",
+     "==================== 4.",
+     "==================== 5."
+    ],
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "demo_outputs/MASTER_DEMO.txt",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-08",
+   "group": "DEMO",
+   "description": "MASTER_DEMO.sql equals the concatenation of its parts (generated file in sync)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DEMO-99",
+   "group": "DEMO",
+   "description": "Demo outputs hold no Windows login or host name",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-00",
+   "group": "COMPAT",
+   "description": "V1 test file is byte-identical to base commit c8f7c39 (SHA-256 579a37f8f9cda0fd...)",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:08+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-01",
+   "group": "COMPAT",
+   "description": "All 44 V1 tests were executed and reported by the unmodified harness",
+   "expected": 44,
+   "actual": 44,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-02",
+   "group": "COMPAT",
+   "description": "V1 test 'AsOf prevents future actuals' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-03",
+   "group": "COMPAT",
+   "description": "V1 test 'CHECK negative volume' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-04",
+   "group": "COMPAT",
+   "description": "V1 test 'CHECK OHLC range' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-05",
+   "group": "COMPAT",
+   "description": "V1 test 'CHECK positive price' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-06",
+   "group": "COMPAT",
+   "description": "V1 test 'CHECK probability' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-07",
+   "group": "COMPAT",
+   "description": "V1 test 'CHECK target ordering' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-08",
+   "group": "COMPAT",
+   "description": "V1 test 'COMMIT then ROLLBACK' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-09",
+   "group": "COMPAT",
+   "description": "V1 test 'Constraints enabled and trusted' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-10",
+   "group": "COMPAT",
+   "description": "V1 test 'DEFAULT load timestamp' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-11",
+   "group": "COMPAT",
+   "description": "V1 test 'DEFAULT stock flag' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-12",
+   "group": "COMPAT",
+   "description": "V1 test 'FK rejects date outside calendar': assertion superseded by V2 - V2 DailyPrice.BatchId is NOT NULL (provenance): a price with no import batch is refused earlier (515) than the calendar FK (547). Replacement: INT-12, INT-17",
+   "expected": "fails with 515",
+   "actual": "515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_261218233908_v1c.dbo.DailyPrice'; column does not allow nulls. INSERT fails.",
+   "status": "NOT APPLICABLE",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-13",
+   "group": "COMPAT",
+   "description": "V1 test 'FK rejects unknown industry' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-14",
+   "group": "COMPAT",
+   "description": "V1 test 'Functions return/zero/null' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-15",
+   "group": "COMPAT",
+   "description": "V1 test 'Missing endpoint excluded' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-16",
+   "group": "COMPAT",
+   "description": "V1 test 'NOT NULL rejects missing name' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-17",
+   "group": "COMPAT",
+   "description": "V1 test 'PK rejects duplicate' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-18",
+   "group": "COMPAT",
+   "description": "V1 test 'Schema thirteen tables': assertion superseded by V2 - V2 has 16 entity tables + 1 staging table (ImportBatch, ImportReject, PriceCorrectionLog added): the V1 literal 13 is obsolete. Replacement: DEP-02",
+   "expected": "fails with 51900",
+   "actual": "51900: Table count",
+   "status": "NOT APPLICABLE",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-19",
+   "group": "COMPAT",
+   "description": "V1 test 'SP compare incompatible targets' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-20",
+   "group": "COMPAT",
+   "description": "V1 test 'SP compare invalid id' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-21",
+   "group": "COMPAT",
+   "description": "V1 test 'SP compare missing run' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-22",
+   "group": "COMPAT",
+   "description": "V1 test 'SP compare no mature overlap' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-23",
+   "group": "COMPAT",
+   "description": "V1 test 'SP comparison uses common observations': assertion superseded by V2 - usp_CompareModels result set widened (RunCode, EvaluableOwn, CommonObservations, NaturalLogLoss): V1 INSERT..EXEC into a 6-column table no longer matches. Replacement: EVAL-21, EVAL-22",
+   "expected": "fails with 213",
+   "actual": "213: Column name or number of supplied values does not match table definition.",
+   "status": "NOT APPLICABLE",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-24",
+   "group": "COMPAT",
+   "description": "V1 test 'SP performance invalid filter' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-25",
+   "group": "COMPAT",
+   "description": "V1 test 'SP performance returns evaluated rows': assertion superseded by V2 - usp_GetModelPerformance result set widened (coverage and exclusion accounting): V1 INSERT..EXEC into a narrow table no longer matches. Replacement: EVAL-01..EVAL-05, EVAL-28",
+   "expected": "fails with 213",
+   "actual": "213: Column name or number of supplied values does not match table definition.",
+   "status": "NOT APPLICABLE",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-26",
+   "group": "COMPAT",
+   "description": "V1 test 'SP performance unknown model' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-27",
+   "group": "COMPAT",
+   "description": "V1 test 'SP prediction conflicting duplicate' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-28",
+   "group": "COMPAT",
+   "description": "V1 test 'SP prediction insert then replay': assertion superseded by V2 - V2 enforces the point-in-time universe: a brand-new stock outside the dataset's universe index cannot be forecast (51041). Replacement: PROC-15, PROC-17",
+   "expected": "fails with 51041",
+   "actual": "51041: Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).",
+   "status": "NOT APPLICABLE",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-29",
+   "group": "COMPAT",
+   "description": "V1 test 'SP prediction invalid probability' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-30",
+   "group": "COMPAT",
+   "description": "V1 test 'SP prediction unknown run' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-31",
+   "group": "COMPAT",
+   "description": "V1 test 'SP price conflicting duplicate' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-32",
+   "group": "COMPAT",
+   "description": "V1 test 'SP price explicit update': assertion superseded by V2 - V2 requires a written @Reason for any price correction and logs old/new values (51055). Replacement: PROC-04, PROC-05",
+   "expected": "fails with 51055",
+   "actual": "51055: Hieu chinh gia can ly do (@Reason).",
+   "status": "NOT APPLICABLE",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-33",
+   "group": "COMPAT",
+   "description": "V1 test 'SP price idempotent' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-34",
+   "group": "COMPAT",
+   "description": "V1 test 'SP price invalid' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-35",
+   "group": "COMPAT",
+   "description": "V1 test 'SP price invalid calendar' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-36",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER calendar preserves endpoint' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-37",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER immutable dataset' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-38",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER immutable run' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-39",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER immutable stock' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-40",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER immutable target' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-41",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER native horizon' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-42",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER out of sample' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-43",
+   "group": "COMPAT",
+   "description": "V1 test 'TRIGGER overlap membership' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-44",
+   "group": "COMPAT",
+   "description": "V1 test 'UNIQUE rejects duplicate code' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-45",
+   "group": "COMPAT",
+   "description": "V1 test 'Views execute' passes unchanged on V2",
+   "expected": "PASS",
+   "actual": "PASS",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_tests_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-99",
+   "group": "COMPAT",
+   "description": "Matrix totals: 38 V1 tests pass unchanged, 6 superseded by documented contract changes, 0 unexplained",
+   "expected": [
+    38,
+    6,
+    44
+   ],
+   "actual": [
+    38,
+    6,
+    44
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "COMPAT-98",
+   "group": "COMPAT",
+   "description": "The V1 business-query pack (Q01-Q16) still executes against V2 without error",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "v1_queries_on_v2.log",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-01",
+   "group": "DOCS",
+   "description": "Every required document and figure exists (v2/docs)",
+   "expected": [],
+   "actual": [
+    "QUERY_HANDBOOK.md",
+    "GATES.md"
+   ],
+   "status": "FAIL",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-02",
+   "group": "DOCS",
+   "description": "README.md, START_HERE.md, CHANGELOG.md exist at v2/",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-04",
+   "group": "DOCS",
+   "description": "ERD metadata equals the live schema: same tables, same columns per table, same foreign keys; every FK appears in logical.mmd",
+   "expected": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "actual": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-05",
+   "group": "DOCS",
+   "description": "Every 5xxxx error code used in the programmable SQL is documented in ERROR_CODES.md",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-06",
+   "group": "DOCS",
+   "description": "Object counts quoted in the docs (17 tables, 21 FKs, 15 triggers, 6 views, 5 procedures) equal the live database",
+   "expected": [
+    17,
+    21,
+    15,
+    6,
+    5
+   ],
+   "actual": [
+    17,
+    21,
+    15,
+    6,
+    5
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-07",
+   "group": "DOCS",
+   "description": "No document makes a blanket BCNF claim, an investment claim, or an unqualified 'all gates pass'",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-03",
+   "group": "DOCS",
+   "description": "Every test ID quoted in a document exists in this run's results (no doc cites a test that does not exist)",
+   "expected": {},
+   "actual": {},
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "3b9d886943a5+dirty",
+   "evidence_file": "",
+   "error": ""
+  }
+ ]
+}
