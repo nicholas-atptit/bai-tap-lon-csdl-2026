@@ -208,20 +208,20 @@ def run_all(rec: Recorder, ctx: dict):
             try:
                 sets = run_sets(c, q["sql"]); captured[qid] = sets
             except Exception as e:                                                       # noqa: BLE001
-                rec.add(f"{qid}", G, f"{qid} executes", "no error", "error", "FAIL", error=str(e)[:300]); continue
+                rec.add(f"QRY-{qid}", G, f"{qid} executes", "no error", "error", "FAIL", error=str(e)[:300]); continue
             if qid == "Q17":
                 s0, s1 = sets[0], sets[1]
                 ok = (len(s0["rows"]) == 4 and [r[0] for r in s0["rows"]] == [1, 2, 3, 4] and re.fullmatch(r"BatchId=\d+ Status=OPEN", s0["rows"][0][2]) is not None
                       and s0["rows"][2][2] == "Close 10.000000 -> 10.500000" and tuple(s1["rows"][0]) == (129, 0, 129, 0, 0))
-                rec.add(qid, G, f"{qid}: DML with OUTPUT; deleting 129 forecasts inside the transaction is fully undone (129 -> 0 -> 129); sandbox untouched",
+                rec.add(f"QRY-{qid}", G, f"{qid}: DML with OUTPUT; deleting 129 forecasts inside the transaction is fully undone (129 -> 0 -> 129); sandbox untouched",
                         "4 OUTPUT steps; (129,0,129,0,0)", [list(map(str, r)) for r in s0["rows"]] + [list(map(str, s1["rows"][0]))], "PASS" if ok else "FAIL", f"query_outputs.json#{qid}")
                 continue
             exp = O.get(qid)
             if exp is None:
-                rec.add(qid, G, f"{qid} has an independent oracle", "oracle", "missing", "FAIL"); continue
+                rec.add(f"QRY-{qid}", G, f"{qid} has an independent oracle", "oracle", "missing", "FAIL"); continue
             act = sets[-1]["rows"]
             ok = same(exp, act, tol.get(qid, D("1e-9")))
-            rec.add(qid, G, f"{qid} [{q['level']}] {q['title']}: {len(act)} row(s) equal the independent Python result", [list(map(str, r)) for r in exp][:12], [list(map(str, map(norm, r))) for r in act][:12],
+            rec.add(f"QRY-{qid}", G, f"{qid} [{q['level']}] {q['title']}: {len(act)} row(s) equal the independent Python result", [list(map(str, r)) for r in exp][:12], [list(map(str, map(norm, r))) for r in act][:12],
                     "PASS" if ok else "FAIL", f"query_outputs.json#{qid}", "" if ok else "oracle mismatch")
         (ctx["outdir"] / "query_outputs.json").write_text(json.dumps({k: [dict(columns=s["columns"], rows=[[None if v is None else (v.isoformat() if isinstance(v, (dt.date, dt.datetime)) else str(v)) for v in r] for r in s["rows"]]) for s in v] for k, v in captured.items()},
                                                                       ensure_ascii=False, indent=1), encoding="utf-8")

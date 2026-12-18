@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import *
 
-SUITES = ["t_integrity", "t_eval", "t_proc", "t_import", "t_security", "t_conc", "t_migration", "t_queries", "t_legacy_v1", "t_docs"]
+SUITES = ["t_integrity", "t_eval", "t_proc", "t_import", "t_security", "t_conc", "t_migration", "t_queries", "t_demo", "t_legacy_v1", "t_docs"]
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--only", default=""); ap.add_argument("--keep", action="store_true")

@@ -20,7 +20,9 @@ DRIVER = "ODBC Driver 18 for SQL Server"
 
 def git_sha() -> str:
     try:
-        return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip()
+        sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "v2", "sql", "tests", "scripts", "data"], capture_output=True, text=True).stdout.strip()
+        return sha + ("+dirty" if dirty else "")   # a SHA is only evidence for the code it names: say so when the tree has uncommitted changes
     except Exception:
         return "unknown"
 

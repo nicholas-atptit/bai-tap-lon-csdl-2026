@@ -11,7 +11,9 @@ G = "CONC"
 
 class Sess:
     def __init__(self, db, lock_timeout=30000):
-        self.c = connect(db); run(self.c, f"SET LOCK_TIMEOUT {lock_timeout}"); self.spid = scalar(self.c, "SELECT @@SPID")
+        # Connections may come from the ODBC pool with the previous user's isolation level still set (seen once: a SNAPSHOT leftover gave error 3952
+        # to an innocent writer in CONC-16). Every session therefore starts from the documented default explicitly.
+        self.c = connect(db); run(self.c, "SET TRANSACTION ISOLATION LEVEL READ COMMITTED"); run(self.c, f"SET LOCK_TIMEOUT {lock_timeout}"); self.spid = scalar(self.c, "SELECT @@SPID")
     def x(self, sql, *a): return attempt(self.c, sql, *a)
     def q(self, sql, *a): return scalar(self.c, sql, *a)
     def close(self):
