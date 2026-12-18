@@ -1,18 +1,19 @@
 # RELEASE_MANIFEST — danh sách tệp của bản V2 kèm SHA-256
 
-* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `1f6a740ff541`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
+* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `52cdcc2c4a0f`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
 * Danh sách gồm mọi tệp theo dõi + chưa theo dõi nhưng không bị bỏ qua dưới `v2/`, trừ chính tệp này; sinh bằng `scripts/build_release_manifest.py` (`--check` so sánh với tệp hiện có).
 * Mã băm cho phép kiểm tra tệp đã nhận có đúng như đã phát hành; **không** chứng minh tác giả (không có chữ ký số).
 * Tệp V1 ở thư mục gốc repo **không** thuộc danh sách vì không bị sửa (byte-identical với `main`; test `COMPAT-00`).
 
-Tổng: **172** tệp.
+Tổng: **174** tệp.
 
-## (gốc v2) — tệp gốc của v2 (4 tệp)
+## (gốc v2) — tệp gốc của v2 (5 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
 | `.gitignore` | 60 | `536c26bfab5e78a660db12129a8ed4b8eb0eaadd740dfe860f83b3a35d345074` |
 | `CHANGELOG.md` | 3351 | `651f77d91b838b15c85429073617ecf12e8044114f8303f7840ef310557ae47b` |
+| `FINAL_RELEASE_AUDIT.md` | 7805 | `70fe3dbdf4aa7eb0a1fc00299115b8f160360fef1e0a5a40068689886afa9a92` |
 | `README.md` | 4659 | `80a3631f0e5bca3544c9c93b1466f9f50529980edd38939726b13c5fa1b270e5` |
 | `START_HERE.md` | 3662 | `3f746103ef6de031fd19c8efbe7228a412db2eaa641b6d41933ab4a8fc628827` |
 
@@ -123,7 +124,7 @@ Tổng: **172** tệp.
 | `docs/erd/physical_erd.png` | 622564 | `0e1a33afcc244794ccbcaafa12421995f1ba835f6bc54b4f8e9df972d2a8e222` |
 | `docs/erd/physical_erd.svg` | 367559 | `028c9880530c2542b4cf2066567087da38f862b9937717527f5b21c46472dd9c` |
 
-## evidence — bằng chứng (kết quả thật) (24 tệp)
+## evidence — bằng chứng (kết quả thật) (25 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
@@ -151,6 +152,7 @@ Tổng: **172** tệp.
 | `evidence/final/summary.txt` | 33876 | `0136b34578efeda2d03b3821b4a6deae1538fbe97704a21602166a8316e2f8b8` |
 | `evidence/final/v1_queries_on_v2.log` | 11389 | `5473cc587fa4ab941cbd3b9dc7aa7da443c5746da4c1a5522350756d7f4c6531` |
 | `evidence/final/v1_tests_on_v2.log` | 5080 | `607b5eacf14929f97591bc3553ec8690064b0f60969586571c5d2e87ef16ef99` |
+| `evidence/integration_clone.json` | 1554 | `a3b76dd82bc99eaececc0f29edf587c5abf798ea852135f91783311f4ac02f32` |
 
 ## migrations — V1 → V2 (4 tệp)
 
