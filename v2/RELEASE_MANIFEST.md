@@ -1,6 +1,6 @@
 # RELEASE_MANIFEST — danh sách tệp của bản V2 kèm SHA-256
 
-* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `b2d02b8134d2`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
+* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `363fb82f853e`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
 * Danh sách gồm mọi tệp theo dõi + chưa theo dõi nhưng không bị bỏ qua dưới `v2/`, trừ chính tệp này; sinh bằng `scripts/build_release_manifest.py` (`--check` so sánh với tệp hiện có).
 * Mã băm cho phép kiểm tra tệp đã nhận có đúng như đã phát hành; **không** chứng minh tác giả (không có chữ ký số).
 * Tệp V1 ở thư mục gốc repo **không** thuộc danh sách vì không bị sửa (byte-identical với `main`; test `COMPAT-00`).
@@ -236,7 +236,7 @@ Tổng: **178** tệp.
 | `tests/common.py` | 10802 | `ead8372ff3505b0e613bf755d5adb8f5917359d81f7e14401e77bf90ae10eeec` |
 | `tests/independent_eval.py` | 4232 | `d9ea98cb18ab16690ae7ccfceaf2bfac92f292ab32200a7022df4b3831d8668d` |
 | `tests/run_suite.py` | 3181 | `f00de3f614aed5912569337ed2afc16e79a246d68516acc9898957d1f530fdb5` |
-| `tests/t_app.py` | 37498 | `4fcf3ca3891088470444295ea2becda68b09b6b4f6c114d4fe493f502ea259c5` |
+| `tests/t_app.py` | 38358 | `b87d06e5b1aa9a2057d3e8e47579ac92ca0c8e425ce87499807c1e7dbacc2349` |
 | `tests/t_app_e2e.py` | 23679 | `3cd18568ea4dcc7a0daff93bb34ea3a551e780435a2c74ffde0d8a224ad816db` |
 | `tests/t_conc.py` | 20361 | `565d4bc75cae57daa9dd8deea28ed7e06edb15a8ca0caf51db2aa001a03bc1dd` |
 | `tests/t_demo.py` | 11447 | `f149fc8a68155d9525892668337dc65d29150d4ba786c6d36b0afad6dd305ab3` |
