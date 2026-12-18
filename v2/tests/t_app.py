@@ -51,6 +51,14 @@ def run_all(rec: Recorder, ctx: dict):
             from unittest.mock import patch
             original = pyodbc.connect
             observations = []
+            def state(c):
+                # @@TRANCOUNT and sys.dm_exec_sessions.open_transaction_count are the authoritative "is a user transaction
+                # open" signals. XACT_STATE() is deliberately not used here: on SQL Server 2025 (17.0.1165.4) it reports 1
+                # whenever the same batch also references a metadata function (measured: SELECT XACT_STATE() = 0, but
+                # SELECT XACT_STATE(), DB_NAME() = 1 with open_transaction_count = 0), so it cannot distinguish a leaked
+                # transaction from a clean session on that build.
+                r = rows(c, "SELECT USER_NAME(),@@TRANCOUNT,(SELECT open_transaction_count FROM sys.dm_exec_sessions WHERE session_id=@@SPID)")
+                return r[0] if r else None
             class Observed:
                 def __init__(self, *args, **kwargs):
                     self.sql = original(*args, **kwargs)
@@ -59,14 +67,17 @@ def run_all(rec: Recorder, ctx: dict):
                     return self.sql.cursor()
                 def close(self):
                     try:
-                        observations.append(rows(self.sql,"SELECT USER_NAME(),XACT_STATE(),@@TRANCOUNT") == [(self.initial,0,0)])
+                        observations.append(state(self.sql) == (self.initial,0,0))
                     finally:
                         self.sql.close()
             for role in ("reader", "operator") * 5:
                 with patch.object(pyodbc,"connect",Observed), db.session(role) as conn:
-                    if rows(conn, "SELECT USER_NAME(),XACT_STATE(),@@TRANCOUNT") != [("ml_app_"+role,0,0)]:
+                    if state(conn) != ("ml_app_"+role,0,0):
                         return False
                     conn.cursor().execute("BEGIN TRANSACTION")
+                    mid = state(conn)
+                    if mid is None or mid[1] != 1:   # the explicit transaction is real, so the counter must see it
+                        return False
             return not pyodbc.pooling and observations == [True]*10
         rec.check("APP-41", G, "Alternating impersonated sessions start clean after open transactions", True, sessions)
         G_ = lambda u: cl.get(u)
