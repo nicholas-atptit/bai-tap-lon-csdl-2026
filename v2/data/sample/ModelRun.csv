@@ -1,0 +1,5 @@
+RunId,RunCode,ModelId,DatasetId,TargetId,TrainStart,TrainEnd,ValidationEnd,SelectedC,Threshold,EvaluationClass,SourceRun,CompletedAt
+1,DEMO_MODEL1_H5,1,1,1,2022-01-01,2023-12-31,2024-12-31,,0.5,SYNTHETIC_TEST,generated deterministic synthetic fixture,
+2,DEMO_MODEL2_H5,2,1,1,2022-01-01,2023-12-31,2024-12-31,,0.5,SYNTHETIC_TEST,generated deterministic synthetic fixture,
+3,DEMO_MODEL1_H5_ALT,1,2,1,2022-01-01,2023-12-31,2024-12-31,,0.5,SYNTHETIC_TEST,generated deterministic synthetic fixture (V2),
+4,DEMO_MODEL2_H5_ALT,2,2,1,2022-01-01,2023-12-31,2024-12-31,,0.5,SYNTHETIC_TEST,generated deterministic synthetic fixture (V2),
