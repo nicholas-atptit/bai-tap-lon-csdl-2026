@@ -1,0 +1,5505 @@
+{
+ "engine": {
+  "version": "17.0.1165.4",
+  "edition": "Standard Developer Edition (64-bit)",
+  "level": "RTM",
+  "master_compat": 170,
+  "auth": "Windows integrated (trusted connection)",
+  "os": "nt/Windows-11-10.0.26300-SP0",
+  "tool": "pyodbc 5.x + sqlcmd (ODBC Driver 18)"
+ },
+ "reps": 5,
+ "commit": "efd3b1f6f6e9",
+ "results": {
+  "10k": {
+   "info": {
+    "scale": "10k",
+    "stocks": 100,
+    "sessions": 100,
+    "price_rows": 10000,
+    "prediction_rows": 2800,
+    "membership_rows": 500,
+    "generate_load_seconds": 1.8,
+    "index_sizes_mb": {
+     "DailyPrice.IX_DailyPrice_Batch": 0.24,
+     "DailyPrice.IX_DailyPrice_Date": 0.49,
+     "IndexMembership.IX_IndexMembership_Stock": 0.03,
+     "ModelRun.IX_ModelRun_Model": 0.02,
+     "Prediction.IX_Prediction_Date": 0.12,
+     "DailyPrice.PK_DailyPrice": 0.79,
+     "IndexMembership.PK_IndexMembership": 0.04,
+     "ModelRun.PK_ModelRun": 0.02,
+     "Prediction.PK_Prediction": 0.16,
+     "ModelRun.UQ_ModelRun_Code": 0.02
+    },
+    "constraints_trusted": true
+   },
+   "configs": {
+    "ALL_INDEXES": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 8,
+       "elapsed_median_ms": 0
+      },
+      "B5": {
+       "reads": [
+        31,
+        31,
+        31,
+        31,
+        31
+       ],
+       "elapsed_ms": [
+        3,
+        2,
+        2,
+        2,
+        3
+       ],
+       "reads_median": 31,
+       "elapsed_median_ms": 2
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        11337,
+        11337,
+        11337,
+        11337,
+        11337
+       ],
+       "elapsed_ms": [
+        28,
+        28,
+        29,
+        28,
+        28
+       ],
+       "reads_median": 11337,
+       "elapsed_median_ms": 28
+      },
+      "B10": {
+       "reads": [
+        11329,
+        11329,
+        11329,
+        11329,
+        11329
+       ],
+       "elapsed_ms": [
+        19,
+        16,
+        20,
+        17,
+        20
+       ],
+       "reads_median": 11329,
+       "elapsed_median_ms": 19
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_DailyPrice_Date": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        96,
+        96,
+        96,
+        96,
+        96
+       ],
+       "elapsed_ms": [
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       "reads_median": 96,
+       "elapsed_median_ms": 1
+      },
+      "B4": {
+       "reads": [
+        96,
+        96,
+        96,
+        96,
+        96
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 96,
+       "elapsed_median_ms": 1
+      },
+      "B5": {
+       "reads": [
+        31,
+        31,
+        31,
+        31,
+        31
+       ],
+       "elapsed_ms": [
+        3,
+        3,
+        3,
+        4,
+        3
+       ],
+       "reads_median": 31,
+       "elapsed_median_ms": 3
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        11337,
+        11337,
+        11337,
+        11337,
+        11337
+       ],
+       "elapsed_ms": [
+        32,
+        29,
+        16,
+        24,
+        15
+       ],
+       "reads_median": 11337,
+       "elapsed_median_ms": 24
+      },
+      "B10": {
+       "reads": [
+        11329,
+        11329,
+        11329,
+        11329,
+        11329
+       ],
+       "elapsed_ms": [
+        16,
+        17,
+        10,
+        19,
+        11
+       ],
+       "reads_median": 11329,
+       "elapsed_median_ms": 16
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date",
+        "PK_DailyPrice",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date",
+        "PK_DailyPrice",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_DailyPrice_Batch": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        7,
+        7,
+        7,
+        7,
+        7
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 7,
+       "elapsed_median_ms": 0
+      },
+      "B5": {
+       "reads": [
+        98,
+        98,
+        98,
+        98,
+        98
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 98,
+       "elapsed_median_ms": 1
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        11337,
+        11337,
+        11337,
+        11337,
+        11337
+       ],
+       "elapsed_ms": [
+        28,
+        29,
+        30,
+        29,
+        27
+       ],
+       "reads_median": 11337,
+       "elapsed_median_ms": 29
+      },
+      "B10": {
+       "reads": [
+        11329,
+        11329,
+        11329,
+        11329,
+        11329
+       ],
+       "elapsed_ms": [
+        18,
+        19,
+        17,
+        16,
+        16
+       ],
+       "reads_median": 11329,
+       "elapsed_median_ms": 17
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_IndexMembership_Stock": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        7,
+        7,
+        7,
+        7,
+        7
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 7,
+       "elapsed_median_ms": 0
+      },
+      "B5": {
+       "reads": [
+        31,
+        31,
+        31,
+        31,
+        31
+       ],
+       "elapsed_ms": [
+        3,
+        2,
+        2,
+        2,
+        2
+       ],
+       "reads_median": 31,
+       "elapsed_median_ms": 2
+      },
+      "B6": {
+       "reads": [
+        5,
+        5,
+        5,
+        5,
+        5
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 5,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        11337,
+        11337,
+        11337,
+        11337,
+        11337
+       ],
+       "elapsed_ms": [
+        27,
+        29,
+        25,
+        15,
+        29
+       ],
+       "reads_median": 11337,
+       "elapsed_median_ms": 27
+      },
+      "B10": {
+       "reads": [
+        11329,
+        11329,
+        11329,
+        11329,
+        11329
+       ],
+       "elapsed_ms": [
+        14,
+        14,
+        11,
+        12,
+        20
+       ],
+       "reads_median": 11329,
+       "elapsed_median_ms": 14
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Clustered Index Scan",
+        "Sort"
+       ],
+       "indexes_used": [
+        "PK_IndexMembership"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_ModelRun_Model": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        7,
+        7,
+        7,
+        7,
+        7
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "reads_median": 7,
+       "elapsed_median_ms": 0
+      },
+      "B5": {
+       "reads": [
+        31,
+        31,
+        31,
+        31,
+        31
+       ],
+       "elapsed_ms": [
+        3,
+        3,
+        3,
+        2,
+        3
+       ],
+       "reads_median": 31,
+       "elapsed_median_ms": 3
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        11337,
+        11337,
+        11337,
+        11337,
+        11337
+       ],
+       "elapsed_ms": [
+        28,
+        28,
+        29,
+        28,
+        27
+       ],
+       "reads_median": 11337,
+       "elapsed_median_ms": 28
+      },
+      "B10": {
+       "reads": [
+        11329,
+        11329,
+        11329,
+        11329,
+        11329
+       ],
+       "elapsed_ms": [
+        19,
+        20,
+        18,
+        18,
+        17
+       ],
+       "reads_median": 11329,
+       "elapsed_median_ms": 18
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_Prediction_Date": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        7,
+        7,
+        7,
+        7,
+        7
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 7,
+       "elapsed_median_ms": 0
+      },
+      "B5": {
+       "reads": [
+        31,
+        31,
+        31,
+        31,
+        31
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 31,
+       "elapsed_median_ms": 0
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        20,
+        20,
+        20,
+        20,
+        20
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 20,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        11550,
+        11550,
+        11550,
+        11550,
+        11550
+       ],
+       "elapsed_ms": [
+        29,
+        15,
+        27,
+        26,
+        18
+       ],
+       "reads_median": 11550,
+       "elapsed_median_ms": 26
+      },
+      "B10": {
+       "reads": [
+        11542,
+        11542,
+        11542,
+        11542,
+        11542
+       ],
+       "elapsed_ms": [
+        30,
+        17,
+        17,
+        29,
+        29
+       ],
+       "reads_median": 11542,
+       "elapsed_median_ms": 29
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_Prediction"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    }
+   },
+   "write_cost": {
+    "indexes_enabled": {
+     "rows": 10000,
+     "seconds": 0.219
+    },
+    "two_dailyprice_indexes_disabled": {
+     "rows": 10000,
+     "seconds": 0.189
+    }
+   }
+  },
+  "100k": {
+   "info": {
+    "scale": "100k",
+    "stocks": 500,
+    "sessions": 200,
+    "price_rows": 100000,
+    "prediction_rows": 34000,
+    "membership_rows": 2500,
+    "generate_load_seconds": 4.6,
+    "index_sizes_mb": {
+     "DailyPrice.IX_DailyPrice_Batch": 2.07,
+     "DailyPrice.IX_DailyPrice_Date": 5.59,
+     "IndexMembership.IX_IndexMembership_Stock": 0.07,
+     "ModelRun.IX_ModelRun_Model": 0.02,
+     "Prediction.IX_Prediction_Date": 1.6,
+     "DailyPrice.PK_DailyPrice": 7.39,
+     "IndexMembership.PK_IndexMembership": 0.13,
+     "ModelRun.PK_ModelRun": 0.02,
+     "Prediction.PK_Prediction": 1.21,
+     "ModelRun.UQ_ModelRun_Code": 0.02
+    },
+    "constraints_trusted": true
+   },
+   "configs": {
+    "ALL_INDEXES": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        9,
+        9,
+        9,
+        9,
+        9
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 9,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        43,
+        43,
+        43,
+        43,
+        43
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        2,
+        1,
+        5
+       ],
+       "reads_median": 43,
+       "elapsed_median_ms": 1
+      },
+      "B5": {
+       "reads": [
+        265,
+        265,
+        265,
+        265,
+        265
+       ],
+       "elapsed_ms": [
+        6,
+        6,
+        7,
+        6,
+        6
+       ],
+       "reads_median": 265,
+       "elapsed_median_ms": 6
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        10,
+        10,
+        10,
+        10,
+        10
+       ],
+       "elapsed_ms": [
+        4,
+        1,
+        3,
+        1,
+        1
+       ],
+       "reads_median": 10,
+       "elapsed_median_ms": 1
+      },
+      "B9": {
+       "reads": [
+        209288,
+        209288,
+        209288,
+        209288,
+        209288
+       ],
+       "elapsed_ms": [
+        371,
+        345,
+        322,
+        336,
+        312
+       ],
+       "reads_median": 209288,
+       "elapsed_median_ms": 336
+      },
+      "B10": {
+       "reads": [
+        209280,
+        209280,
+        209280,
+        209280,
+        209280
+       ],
+       "elapsed_ms": [
+        564,
+        560,
+        566,
+        500,
+        559
+       ],
+       "reads_median": 209280,
+       "elapsed_median_ms": 560
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_DailyPrice_Date": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        941,
+        941,
+        941,
+        941,
+        941
+       ],
+       "elapsed_ms": [
+        7,
+        8,
+        9,
+        7,
+        9
+       ],
+       "reads_median": 941,
+       "elapsed_median_ms": 8
+      },
+      "B4": {
+       "reads": [
+        941,
+        941,
+        941,
+        941,
+        941
+       ],
+       "elapsed_ms": [
+        11,
+        11,
+        10,
+        12,
+        10
+       ],
+       "reads_median": 941,
+       "elapsed_median_ms": 11
+      },
+      "B5": {
+       "reads": [
+        265,
+        265,
+        265,
+        265,
+        265
+       ],
+       "elapsed_ms": [
+        6,
+        7,
+        7,
+        6,
+        6
+       ],
+       "reads_median": 265,
+       "elapsed_median_ms": 6
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        10,
+        10,
+        10,
+        10,
+        10
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 10,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        209288,
+        209288,
+        209288,
+        209288,
+        209288
+       ],
+       "elapsed_ms": [
+        390,
+        387,
+        449,
+        402,
+        403
+       ],
+       "reads_median": 209288,
+       "elapsed_median_ms": 402
+      },
+      "B10": {
+       "reads": [
+        209280,
+        209280,
+        209280,
+        209280,
+        209280
+       ],
+       "elapsed_ms": [
+        639,
+        649,
+        688,
+        652,
+        637
+       ],
+       "reads_median": 209280,
+       "elapsed_median_ms": 649
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_DailyPrice_Batch": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 6,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        25,
+        25,
+        25,
+        25,
+        25
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "reads_median": 25,
+       "elapsed_median_ms": 1
+      },
+      "B5": {
+       "reads": [
+        943,
+        943,
+        943,
+        943,
+        943
+       ],
+       "elapsed_ms": [
+        12,
+        14,
+        9,
+        8,
+        12
+       ],
+       "reads_median": 943,
+       "elapsed_median_ms": 12
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        10,
+        10,
+        10,
+        10,
+        10
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 10,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        209288,
+        209288,
+        209288,
+        209288,
+        209288
+       ],
+       "elapsed_ms": [
+        330,
+        313,
+        330,
+        333,
+        329
+       ],
+       "reads_median": 209288,
+       "elapsed_median_ms": 330
+      },
+      "B10": {
+       "reads": [
+        209280,
+        209280,
+        209280,
+        209280,
+        209280
+       ],
+       "elapsed_ms": [
+        569,
+        593,
+        590,
+        591,
+        575
+       ],
+       "reads_median": 209280,
+       "elapsed_median_ms": 590
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_IndexMembership_Stock": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 6,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        25,
+        25,
+        25,
+        25,
+        25
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        2,
+        1
+       ],
+       "reads_median": 25,
+       "elapsed_median_ms": 1
+      },
+      "B5": {
+       "reads": [
+        265,
+        265,
+        265,
+        265,
+        265
+       ],
+       "elapsed_ms": [
+        7,
+        6,
+        7,
+        6,
+        6
+       ],
+       "reads_median": 265,
+       "elapsed_median_ms": 6
+      },
+      "B6": {
+       "reads": [
+        17,
+        17,
+        17,
+        17,
+        17
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 17,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        10,
+        10,
+        10,
+        10,
+        10
+       ],
+       "elapsed_ms": [
+        1,
+        7,
+        5,
+        2,
+        0
+       ],
+       "reads_median": 10,
+       "elapsed_median_ms": 2
+      },
+      "B9": {
+       "reads": [
+        209288,
+        209288,
+        209288,
+        209288,
+        209288
+       ],
+       "elapsed_ms": [
+        305,
+        351,
+        350,
+        282,
+        344
+       ],
+       "reads_median": 209288,
+       "elapsed_median_ms": 344
+      },
+      "B10": {
+       "reads": [
+        209280,
+        209280,
+        209280,
+        209280,
+        209280
+       ],
+       "elapsed_ms": [
+        608,
+        546,
+        546,
+        612,
+        553
+       ],
+       "reads_median": 209280,
+       "elapsed_median_ms": 553
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Clustered Index Scan",
+        "Sort"
+       ],
+       "indexes_used": [
+        "PK_IndexMembership"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_ModelRun_Model": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        2
+       ],
+       "reads_median": 6,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        25,
+        25,
+        25,
+        25,
+        25
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "reads_median": 25,
+       "elapsed_median_ms": 1
+      },
+      "B5": {
+       "reads": [
+        265,
+        265,
+        265,
+        265,
+        265
+       ],
+       "elapsed_ms": [
+        7,
+        8,
+        4,
+        4,
+        8
+       ],
+       "reads_median": 265,
+       "elapsed_median_ms": 7
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        10,
+        10,
+        10,
+        10,
+        10
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "reads_median": 10,
+       "elapsed_median_ms": 0
+      },
+      "B9": {
+       "reads": [
+        209288,
+        209288,
+        209288,
+        209288,
+        209288
+       ],
+       "elapsed_ms": [
+        317,
+        298,
+        280,
+        306,
+        330
+       ],
+       "reads_median": 209288,
+       "elapsed_median_ms": 306
+      },
+      "B10": {
+       "reads": [
+        209280,
+        209280,
+        209280,
+        209280,
+        209280
+       ],
+       "elapsed_ms": [
+        527,
+        446,
+        547,
+        582,
+        509
+       ],
+       "reads_median": 209280,
+       "elapsed_median_ms": 527
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_Prediction_Date": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 6,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        25,
+        25,
+        25,
+        25,
+        25
+       ],
+       "elapsed_ms": [
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 25,
+       "elapsed_median_ms": 1
+      },
+      "B5": {
+       "reads": [
+        265,
+        265,
+        265,
+        265,
+        265
+       ],
+       "elapsed_ms": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "reads_median": 265,
+       "elapsed_median_ms": 3
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        155,
+        155,
+        155,
+        155,
+        155
+       ],
+       "elapsed_ms": [
+        3,
+        2,
+        2,
+        2,
+        3
+       ],
+       "reads_median": 155,
+       "elapsed_median_ms": 2
+      },
+      "B9": {
+       "reads": [
+        209288,
+        209288,
+        209288,
+        209288,
+        209288
+       ],
+       "elapsed_ms": [
+        314,
+        284,
+        372,
+        254,
+        324
+       ],
+       "reads_median": 209288,
+       "elapsed_median_ms": 314
+      },
+      "B10": {
+       "reads": [
+        209280,
+        209280,
+        209280,
+        209280,
+        209280
+       ],
+       "elapsed_ms": [
+        521,
+        520,
+        526,
+        575,
+        593
+       ],
+       "reads_median": 209280,
+       "elapsed_median_ms": 526
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_Prediction"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    }
+   },
+   "write_cost": {
+    "indexes_enabled": {
+     "rows": 10100,
+     "seconds": 0.171
+    },
+    "two_dailyprice_indexes_disabled": {
+     "rows": 10100,
+     "seconds": 0.301
+    }
+   }
+  },
+  "1m": {
+   "info": {
+    "scale": "1m",
+    "stocks": 1000,
+    "sessions": 1000,
+    "price_rows": 1000000,
+    "prediction_rows": 388000,
+    "membership_rows": 5000,
+    "generate_load_seconds": 28.2,
+    "index_sizes_mb": {
+     "DailyPrice.IX_DailyPrice_Batch": 20.45,
+     "DailyPrice.IX_DailyPrice_Date": 45.73,
+     "IndexMembership.IX_IndexMembership_Stock": 0.12,
+     "ModelRun.IX_ModelRun_Model": 0.02,
+     "Prediction.IX_Prediction_Date": 14.84,
+     "DailyPrice.PK_DailyPrice": 73.46,
+     "IndexMembership.PK_IndexMembership": 0.24,
+     "ModelRun.PK_ModelRun": 0.02,
+     "Prediction.PK_Prediction": 13.24,
+     "ModelRun.UQ_ModelRun_Code": 0.02
+    },
+    "constraints_trusted": true
+   },
+   "configs": {
+    "ALL_INDEXES": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 4,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        11,
+        11,
+        11,
+        11,
+        11
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 11,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        65,
+        65,
+        65,
+        65,
+        65
+       ],
+       "elapsed_ms": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "reads_median": 65,
+       "elapsed_median_ms": 3
+      },
+      "B5": {
+       "reads": [
+        2618,
+        2618,
+        2618,
+        2618,
+        2618
+       ],
+       "elapsed_ms": [
+        79,
+        79,
+        75,
+        74,
+        82
+       ],
+       "reads_median": 2618,
+       "elapsed_median_ms": 79
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        15,
+        15,
+        15,
+        15,
+        15
+       ],
+       "elapsed_ms": [
+        1,
+        8,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 15,
+       "elapsed_median_ms": 1
+      },
+      "B9": {
+       "reads": [
+        2331856,
+        2331856,
+        2331856,
+        2331856,
+        2331856
+       ],
+       "elapsed_ms": [
+        3578,
+        3028,
+        3007,
+        3176,
+        3115
+       ],
+       "reads_median": 2331856,
+       "elapsed_median_ms": 3115
+      },
+      "B10": {
+       "reads": [
+        2331848,
+        2331848,
+        2331848,
+        2331848,
+        2331848
+       ],
+       "elapsed_ms": [
+        2250,
+        2219,
+        2240,
+        2372,
+        2320
+       ],
+       "reads_median": 2331848,
+       "elapsed_median_ms": 2250
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_DailyPrice_Date": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 4,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        5828,
+        5828,
+        5828,
+        5828,
+        5828
+       ],
+       "elapsed_ms": [
+        31,
+        15,
+        18,
+        20,
+        31
+       ],
+       "reads_median": 5828,
+       "elapsed_median_ms": 20
+      },
+      "B4": {
+       "reads": [
+        9596,
+        9596,
+        9596,
+        9596,
+        9596
+       ],
+       "elapsed_ms": [
+        29,
+        33,
+        31,
+        23,
+        21
+       ],
+       "reads_median": 9596,
+       "elapsed_median_ms": 29
+      },
+      "B5": {
+       "reads": [
+        2618,
+        2618,
+        2618,
+        2618,
+        2618
+       ],
+       "elapsed_ms": [
+        40,
+        62,
+        69,
+        79,
+        56
+       ],
+       "reads_median": 2618,
+       "elapsed_median_ms": 62
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        15,
+        15,
+        15,
+        15,
+        15
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 15,
+       "elapsed_median_ms": 1
+      },
+      "B9": {
+       "reads": [
+        2331856,
+        2331856,
+        2331856,
+        2331856,
+        2331856
+       ],
+       "elapsed_ms": [
+        4051,
+        4072,
+        4179,
+        4236,
+        4176
+       ],
+       "reads_median": 2331856,
+       "elapsed_median_ms": 4176
+      },
+      "B10": {
+       "reads": [
+        2331848,
+        2331848,
+        2331848,
+        2331848,
+        2331848
+       ],
+       "elapsed_ms": [
+        2942,
+        2511,
+        2447,
+        3019,
+        2927
+       ],
+       "reads_median": 2331848,
+       "elapsed_median_ms": 2927
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Index Seek",
+        "Nested Loops",
+        "Parallelism"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "PK_DailyPrice"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Hash Match",
+        "Parallelism",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date",
+        "PK_DailyPrice",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date",
+        "PK_DailyPrice",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_DailyPrice_Batch": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 4,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 8,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        46,
+        46,
+        46,
+        46,
+        46
+       ],
+       "elapsed_ms": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "reads_median": 46,
+       "elapsed_median_ms": 2
+      },
+      "B5": {
+       "reads": [
+        9598,
+        9598,
+        9598,
+        9598,
+        9598
+       ],
+       "elapsed_ms": [
+        62,
+        56,
+        62,
+        61,
+        62
+       ],
+       "reads_median": 9598,
+       "elapsed_median_ms": 62
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        15,
+        15,
+        15,
+        15,
+        15
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 15,
+       "elapsed_median_ms": 1
+      },
+      "B9": {
+       "reads": [
+        2331856,
+        2331856,
+        2331856,
+        2331856,
+        2331856
+       ],
+       "elapsed_ms": [
+        3680,
+        3395,
+        2945,
+        2961,
+        3422
+       ],
+       "reads_median": 2331856,
+       "elapsed_median_ms": 3395
+      },
+      "B10": {
+       "reads": [
+        2331848,
+        2331848,
+        2331848,
+        2331848,
+        2331848
+       ],
+       "elapsed_ms": [
+        2394,
+        2332,
+        2385,
+        2522,
+        2380
+       ],
+       "reads_median": 2331848,
+       "elapsed_median_ms": 2385
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Hash Match",
+        "Index Seek",
+        "Nested Loops",
+        "Parallelism",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_IndexMembership_Stock": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 4,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 8,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        46,
+        46,
+        46,
+        46,
+        46
+       ],
+       "elapsed_ms": [
+        3,
+        4,
+        3,
+        3,
+        3
+       ],
+       "reads_median": 46,
+       "elapsed_median_ms": 3
+      },
+      "B5": {
+       "reads": [
+        2610,
+        2610,
+        2610,
+        2610,
+        2610
+       ],
+       "elapsed_ms": [
+        77,
+        71,
+        88,
+        78,
+        72
+       ],
+       "reads_median": 2610,
+       "elapsed_median_ms": 77
+      },
+      "B6": {
+       "reads": [
+        31,
+        31,
+        31,
+        31,
+        31
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 31,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        15,
+        15,
+        15,
+        15,
+        15
+       ],
+       "elapsed_ms": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 15,
+       "elapsed_median_ms": 1
+      },
+      "B9": {
+       "reads": [
+        2331856,
+        2331856,
+        2331856,
+        2331856,
+        2331856
+       ],
+       "elapsed_ms": [
+        3931,
+        3962,
+        3163,
+        2954,
+        3261
+       ],
+       "reads_median": 2331856,
+       "elapsed_median_ms": 3261
+      },
+      "B10": {
+       "reads": [
+        2331848,
+        2331848,
+        2331848,
+        2331848,
+        2331848
+       ],
+       "elapsed_ms": [
+        2138,
+        2375,
+        2217,
+        2199,
+        2057
+       ],
+       "reads_median": 2331848,
+       "elapsed_median_ms": 2199
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Clustered Index Scan",
+        "Sort"
+       ],
+       "indexes_used": [
+        "PK_IndexMembership"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_ModelRun_Model": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 4,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 8,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        46,
+        46,
+        46,
+        46,
+        46
+       ],
+       "elapsed_ms": [
+        4,
+        2,
+        2,
+        1,
+        2
+       ],
+       "reads_median": 46,
+       "elapsed_median_ms": 2
+      },
+      "B5": {
+       "reads": [
+        2610,
+        2610,
+        2610,
+        2610,
+        2610
+       ],
+       "elapsed_ms": [
+        64,
+        68,
+        69,
+        40,
+        69
+       ],
+       "reads_median": 2610,
+       "elapsed_median_ms": 68
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        15,
+        15,
+        15,
+        15,
+        15
+       ],
+       "elapsed_ms": [
+        2,
+        1,
+        1,
+        1,
+        1
+       ],
+       "reads_median": 15,
+       "elapsed_median_ms": 1
+      },
+      "B9": {
+       "reads": [
+        2331856,
+        2331856,
+        2331856,
+        2331856,
+        2331856
+       ],
+       "elapsed_ms": [
+        2724,
+        2924,
+        3259,
+        3108,
+        3273
+       ],
+       "reads_median": 2331856,
+       "elapsed_median_ms": 3108
+      },
+      "B10": {
+       "reads": [
+        2331848,
+        2331848,
+        2331848,
+        2331848,
+        2331848
+       ],
+       "elapsed_ms": [
+        2336,
+        2181,
+        2269,
+        2367,
+        2518
+       ],
+       "reads_median": 2331848,
+       "elapsed_median_ms": 2336
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_Prediction_Date"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "IX_Prediction_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun"
+       ]
+      }
+     }
+    },
+    "WITHOUT_IX_Prediction_Date": {
+     "metrics": {
+      "B1": {
+       "reads": [
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 3,
+       "elapsed_median_ms": 0
+      },
+      "B2": {
+       "reads": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 4,
+       "elapsed_median_ms": 0
+      },
+      "B3": {
+       "reads": [
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 8,
+       "elapsed_median_ms": 0
+      },
+      "B4": {
+       "reads": [
+        46,
+        46,
+        46,
+        46,
+        46
+       ],
+       "elapsed_ms": [
+        3,
+        4,
+        4,
+        3,
+        3
+       ],
+       "reads_median": 46,
+       "elapsed_median_ms": 3
+      },
+      "B5": {
+       "reads": [
+        2610,
+        2610,
+        2610,
+        2610,
+        2610
+       ],
+       "elapsed_ms": [
+        79,
+        71,
+        76,
+        75,
+        74
+       ],
+       "reads_median": 2610,
+       "elapsed_median_ms": 75
+      },
+      "B6": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B7": {
+       "reads": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "elapsed_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "reads_median": 2,
+       "elapsed_median_ms": 0
+      },
+      "B8": {
+       "reads": [
+        1695,
+        1695,
+        1695,
+        1695,
+        1695
+       ],
+       "elapsed_ms": [
+        37,
+        33,
+        37,
+        38,
+        33
+       ],
+       "reads_median": 1695,
+       "elapsed_median_ms": 37
+      },
+      "B9": {
+       "reads": [
+        2657237,
+        2657237,
+        2657237,
+        2657237,
+        2657237
+       ],
+       "elapsed_ms": [
+        6811,
+        6569,
+        6780,
+        7096,
+        7946
+       ],
+       "reads_median": 2657237,
+       "elapsed_median_ms": 6811
+      },
+      "B10": {
+       "reads": [
+        2657229,
+        2657229,
+        2657229,
+        2657229,
+        2657229
+       ],
+       "elapsed_ms": [
+        27139,
+        28710,
+        26916,
+        30390,
+        27204
+       ],
+       "reads_median": 2657229,
+       "elapsed_median_ms": 27204
+      }
+     },
+     "plans": {
+      "B1": {
+       "physical_ops": [
+        "Clustered Index Seek"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B2": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "PK_DailyPrice"
+       ]
+      },
+      "B3": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B4": {
+       "physical_ops": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Hash Match",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date"
+       ]
+      },
+      "B5": {
+       "physical_ops": [
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Batch",
+        "UQ_ImportBatch_DatasetBatch"
+       ]
+      },
+      "B6": {
+       "physical_ops": [
+        "Index Seek"
+       ],
+       "indexes_used": [
+        "IX_IndexMembership_Stock"
+       ]
+      },
+      "B7": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_ModelRun"
+       ]
+      },
+      "B8": {
+       "physical_ops": [
+        "Clustered Index Scan"
+       ],
+       "indexes_used": [
+        "PK_Prediction"
+       ]
+      },
+      "B9": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate",
+        "Table Spool"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction",
+        "PK_TargetDefinition"
+       ]
+      },
+      "B10": {
+       "physical_ops": [
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Index Seek",
+        "Nested Loops",
+        "Stream Aggregate"
+       ],
+       "indexes_used": [
+        "IX_DailyPrice_Date",
+        "PK_Dataset",
+        "PK_ForecastOrigin",
+        "PK_ModelRun",
+        "PK_Prediction"
+       ]
+      }
+     }
+    }
+   },
+   "write_cost": {
+    "indexes_enabled": {
+     "rows": 10100,
+     "seconds": 0.162
+    },
+    "two_dailyprice_indexes_disabled": {
+     "rows": 10100,
+     "seconds": 0.085
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1552 @@
+{
+ "tables": {
+  "dbo.DailyPrice": {
+   "columns": [
+    {
+     "name": "DatasetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "StockId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TradeDate",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OpenPrice",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "HighPrice",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "LowPrice",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ClosePrice",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "Volume",
+     "type": "bigint",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "LoadedAt",
+     "type": "datetime2(0)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "BatchId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "DatasetId",
+    "StockId",
+    "TradeDate"
+   ],
+   "unique": [],
+   "indexes": [
+    {
+     "name": "IX_DailyPrice_Batch",
+     "unique": false,
+     "keys": [
+      "DatasetId",
+      "BatchId"
+     ],
+     "include": [],
+     "filter": null
+    },
+    {
+     "name": "IX_DailyPrice_Date",
+     "unique": false,
+     "keys": [
+      "DatasetId",
+      "TradeDate",
+      "StockId"
+     ],
+     "include": [
+      "ClosePrice",
+      "Volume"
+     ],
+     "filter": null
+    }
+   ],
+   "checks": [
+    {
+     "name": "CK_DailyPrice_OHLC",
+     "definition": "([HighPrice]>=[OpenPrice] AND [HighPrice]>=[ClosePrice] AND [HighPrice]>=[LowPrice] AND [LowPrice]<=[OpenPrice] AND [LowPrice]<=[ClosePrice])"
+    },
+    {
+     "name": "CK_DailyPrice_Positive",
+     "definition": "([OpenPrice]>(0) AND [HighPrice]>(0) AND [LowPrice]>(0) AND [ClosePrice]>(0))"
+    },
+    {
+     "name": "CK_DailyPrice_Volume",
+     "definition": "([Volume]>=(0))"
+    }
+   ],
+   "triggers": [
+    "tr_DailyPrice_Scope"
+   ]
+  },
+  "dbo.Dataset": {
+   "columns": [
+    {
+     "name": "DatasetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "DatasetCode",
+     "type": "varchar(80)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "MarketId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "DataKind",
+     "type": "varchar(20)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "PriceBasis",
+     "type": "varchar(40)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "PriceUnit",
+     "type": "nvarchar(100)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ObservedThrough",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ManifestPath",
+     "type": "nvarchar(400)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ProvenanceNote",
+     "type": "nvarchar(1000)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "AdjustmentBasis",
+     "type": "varchar(12)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "RightsStatus",
+     "type": "varchar(40)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "UniverseIndexId",
+     "type": "int",
+     "nullable": true,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "DatasetId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_Dataset_Code",
+     "columns": [
+      "DatasetCode"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [],
+   "checks": [
+    {
+     "name": "CK_Dataset_Adjustment",
+     "definition": "([AdjustmentBasis]='ADJUSTED' OR [AdjustmentBasis]='UNADJUSTED' OR [AdjustmentBasis]='UNKNOWN')"
+    },
+    {
+     "name": "CK_Dataset_Basis",
+     "definition": "([PriceBasis]='SOURCE_CLOSE')"
+    },
+    {
+     "name": "CK_Dataset_Kind",
+     "definition": "([DataKind]='REAL_PRIVATE' OR [DataKind]='SYNTHETIC')"
+    },
+    {
+     "name": "CK_Dataset_Rights",
+     "definition": "([DataKind]='SYNTHETIC' AND [RightsStatus]='SYNTHETIC_OWN' OR [DataKind]='REAL_PRIVATE' AND ([RightsStatus]='AUTHORIZED_PRIVATE_USE' OR [RightsStatus]='WITHHELD_RIGHTS_UNESTABLISHED'))"
+    }
+   ],
+   "triggers": [
+    "tr_Dataset_Guard"
+   ]
+  },
+  "dbo.ForecastModel": {
+   "columns": [
+    {
+     "name": "ModelId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ModelCode",
+     "type": "varchar(70)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ModelName",
+     "type": "nvarchar(160)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "MethodNote",
+     "type": "nvarchar(500)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "ModelId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_ForecastModel_Code",
+     "columns": [
+      "ModelCode"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [],
+   "checks": [],
+   "triggers": []
+  },
+  "dbo.ForecastOrigin": {
+   "columns": [
+    {
+     "name": "RunId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OriginDate",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TargetDate",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "RunId",
+    "OriginDate"
+   ],
+   "unique": [],
+   "indexes": [],
+   "checks": [
+    {
+     "name": "CK_ForecastOrigin_Dates",
+     "definition": "([TargetDate]>[OriginDate])"
+    }
+   ],
+   "triggers": [
+    "tr_ForecastOrigin_Eligibility"
+   ]
+  },
+  "dbo.ImportBatch": {
+   "columns": [
+    {
+     "name": "BatchId",
+     "type": "int",
+     "nullable": false,
+     "identity": true
+    },
+    {
+     "name": "DatasetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "SourceKind",
+     "type": "varchar(24)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "SourceLabel",
+     "type": "nvarchar(200)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "SourceSha256",
+     "type": "char(64)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "RowsReceived",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "RowsAccepted",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "RowsAlreadyPresent",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "RowsRejected",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "Status",
+     "type": "varchar(6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "FailureReason",
+     "type": "nvarchar(400)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "StartedAt",
+     "type": "datetime2(0)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "FinishedAt",
+     "type": "datetime2(0)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "ImportedBy",
+     "type": "sysname",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "BatchId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_ImportBatch_DatasetBatch",
+     "columns": [
+      "DatasetId",
+      "BatchId"
+     ],
+     "filtered": false
+    },
+    {
+     "name": "UX_ImportBatch_OpenManual",
+     "columns": [
+      "DatasetId"
+     ],
+     "filtered": true
+    },
+    {
+     "name": "UX_ImportBatch_Source",
+     "columns": [
+      "DatasetId",
+      "SourceSha256"
+     ],
+     "filtered": true
+    }
+   ],
+   "indexes": [
+    {
+     "name": "UX_ImportBatch_OpenManual",
+     "unique": true,
+     "keys": [
+      "DatasetId"
+     ],
+     "include": [],
+     "filter": "([SourceKind]='MANUAL_ENTRY' AND [Status]='OPEN')"
+    },
+    {
+     "name": "UX_ImportBatch_Source",
+     "unique": true,
+     "keys": [
+      "DatasetId",
+      "SourceSha256"
+     ],
+     "include": [],
+     "filter": "([SourceSha256] IS NOT NULL AND [Status]<>'FAILED')"
+    }
+   ],
+   "checks": [
+    {
+     "name": "CK_ImportBatch_Acc",
+     "definition": "([RowsAccepted]>=(0))"
+    },
+    {
+     "name": "CK_ImportBatch_Counts",
+     "definition": "([Status]<>'CLOSED' OR [RowsReceived]=(([RowsAccepted]+[RowsAlreadyPresent])+[RowsRejected]))"
+    },
+    {
+     "name": "CK_ImportBatch_CsvNeedsHash",
+     "definition": "([SourceKind]<>'CSV_STAGING' OR [SourceSha256] IS NOT NULL)"
+    },
+    {
+     "name": "CK_ImportBatch_Failure",
+     "definition": "([Status]='FAILED' AND [FailureReason] IS NOT NULL OR [Status]<>'FAILED' AND [FailureReason] IS NULL)"
+    },
+    {
+     "name": "CK_ImportBatch_Finish",
+     "definition": "([Status]='OPEN' AND [FinishedAt] IS NULL OR [Status]<>'OPEN' AND [FinishedAt] IS NOT NULL AND [FinishedAt]>=[StartedAt])"
+    },
+    {
+     "name": "CK_ImportBatch_Kind",
+     "definition": "([SourceKind]='LEGACY_MIGRATION' OR [SourceKind]='MANUAL_ENTRY' OR [SourceKind]='CSV_STAGING' OR [SourceKind]='SYNTHETIC_GENERATOR')"
+    },
+    {
+     "name": "CK_ImportBatch_Pres",
+     "definition": "([RowsAlreadyPresent]>=(0))"
+    },
+    {
+     "name": "CK_ImportBatch_Recv",
+     "definition": "([RowsReceived]>=(0))"
+    },
+    {
+     "name": "CK_ImportBatch_Rej",
+     "definition": "([RowsRejected]>=(0))"
+    },
+    {
+     "name": "CK_ImportBatch_Sha",
+     "definition": "([SourceSha256] IS NULL OR len([SourceSha256])=(64) AND NOT [SourceSha256] like '%[^0-9a-f]%')"
+    },
+    {
+     "name": "CK_ImportBatch_Status",
+     "definition": "([Status]='FAILED' OR [Status]='CLOSED' OR [Status]='OPEN')"
+    }
+   ],
+   "triggers": [
+    "tr_ImportBatch_NoDelete",
+    "tr_ImportBatch_Seal"
+   ]
+  },
+  "dbo.ImportReject": {
+   "columns": [
+    {
+     "name": "BatchId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "RowNumber",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ReasonCode",
+     "type": "varchar(24)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ReasonDetail",
+     "type": "nvarchar(400)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "RawRecord",
+     "type": "nvarchar(1000)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "BatchId",
+    "RowNumber"
+   ],
+   "unique": [],
+   "indexes": [],
+   "checks": [
+    {
+     "name": "CK_ImportReject_Reason",
+     "definition": "([ReasonCode]='CONFLICT_EXISTING' OR [ReasonCode]='CONFLICT_IN_FILE' OR [ReasonCode]='BEYOND_OBSERVED' OR [ReasonCode]='NEGATIVE_VOLUME' OR [ReasonCode]='OHLC_INVALID' OR [ReasonCode]='NOT_TRADING_DAY' OR [ReasonCode]='UNKNOWN_TICKER' OR [ReasonCode]='BAD_DATE' OR [ReasonCode]='BAD_NUMBER')"
+    }
+   ],
+   "triggers": []
+  },
+  "dbo.IndexMembership": {
+   "columns": [
+    {
+     "name": "IndexId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "StockId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ValidFrom",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ValidTo",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "EvidenceNote",
+     "type": "nvarchar(500)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "IndexId",
+    "StockId",
+    "ValidFrom"
+   ],
+   "unique": [],
+   "indexes": [
+    {
+     "name": "IX_IndexMembership_Stock",
+     "unique": false,
+     "keys": [
+      "StockId",
+      "ValidFrom"
+     ],
+     "include": [
+      "IndexId",
+      "ValidTo"
+     ],
+     "filter": null
+    }
+   ],
+   "checks": [
+    {
+     "name": "CK_IndexMembership_Dates",
+     "definition": "([ValidTo]>=[ValidFrom])"
+    }
+   ],
+   "triggers": [
+    "tr_IndexMembership_Dependents",
+    "tr_IndexMembership_Overlap"
+   ]
+  },
+  "dbo.Industry": {
+   "columns": [
+    {
+     "name": "IndustryId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "IndustryCode",
+     "type": "varchar(30)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "IndustryName",
+     "type": "nvarchar(120)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "EvidenceNote",
+     "type": "nvarchar(400)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "IndustryId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_Industry_Code",
+     "columns": [
+      "IndustryCode"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [],
+   "checks": [],
+   "triggers": []
+  },
+  "dbo.Market": {
+   "columns": [
+    {
+     "name": "MarketId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "MarketCode",
+     "type": "varchar(12)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "MarketName",
+     "type": "nvarchar(120)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "CurrencyCode",
+     "type": "char(3)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "MarketId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_Market_Code",
+     "columns": [
+      "MarketCode"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [],
+   "checks": [],
+   "triggers": []
+  },
+  "dbo.ModelRun": {
+   "columns": [
+    {
+     "name": "RunId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "RunCode",
+     "type": "varchar(100)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ModelId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "DatasetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TargetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TrainStart",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TrainEnd",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ValidationEnd",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "SelectedC",
+     "type": "decimal(12,6)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "Threshold",
+     "type": "decimal(9,8)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "EvaluationClass",
+     "type": "varchar(40)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "SourceRun",
+     "type": "nvarchar(200)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "CompletedAt",
+     "type": "datetime2(0)",
+     "nullable": true,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "RunId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_ModelRun_Code",
+     "columns": [
+      "RunCode"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [
+    {
+     "name": "IX_ModelRun_Model",
+     "unique": false,
+     "keys": [
+      "ModelId",
+      "DatasetId",
+      "TargetId"
+     ],
+     "include": [],
+     "filter": null
+    }
+   ],
+   "checks": [
+    {
+     "name": "CK_ModelRun_C",
+     "definition": "([SelectedC] IS NULL OR [SelectedC]>(0))"
+    },
+    {
+     "name": "CK_ModelRun_Class",
+     "definition": "([EvaluationClass]='RETROSPECTIVE_OOS' OR [EvaluationClass]='SYNTHETIC_TEST')"
+    },
+    {
+     "name": "CK_ModelRun_Dates",
+     "definition": "([TrainStart]<=[TrainEnd] AND [TrainEnd]<[ValidationEnd])"
+    },
+    {
+     "name": "CK_ModelRun_Threshold",
+     "definition": "([Threshold]>(0) AND [Threshold]<(1))"
+    }
+   ],
+   "triggers": [
+    "tr_ModelRun_Guard"
+   ]
+  },
+  "dbo.Prediction": {
+   "columns": [
+    {
+     "name": "RunId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "StockId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OriginDate",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "ProbabilityPositive",
+     "type": "decimal(19,16)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "LoadedAt",
+     "type": "datetime2(0)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "RunId",
+    "StockId",
+    "OriginDate"
+   ],
+   "unique": [],
+   "indexes": [
+    {
+     "name": "IX_Prediction_Date",
+     "unique": false,
+     "keys": [
+      "OriginDate",
+      "RunId",
+      "StockId"
+     ],
+     "include": [
+      "ProbabilityPositive"
+     ],
+     "filter": null
+    }
+   ],
+   "checks": [
+    {
+     "name": "CK_Prediction_Probability",
+     "definition": "([ProbabilityPositive]>=(0) AND [ProbabilityPositive]<=(1))"
+    }
+   ],
+   "triggers": [
+    "tr_Prediction_Eligibility",
+    "tr_Prediction_Immutable"
+   ]
+  },
+  "dbo.PriceCorrectionLog": {
+   "columns": [
+    {
+     "name": "CorrectionId",
+     "type": "int",
+     "nullable": false,
+     "identity": true
+    },
+    {
+     "name": "DatasetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "StockId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TradeDate",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OldOpen",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OldHigh",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OldLow",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OldClose",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OldVolume",
+     "type": "bigint",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "NewOpen",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "NewHigh",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "NewLow",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "NewClose",
+     "type": "decimal(19,6)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "NewVolume",
+     "type": "bigint",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "Reason",
+     "type": "nvarchar(400)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "CorrectedBy",
+     "type": "sysname",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "CorrectedAt",
+     "type": "datetime2(0)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "CorrectionId"
+   ],
+   "unique": [],
+   "indexes": [],
+   "checks": [
+    {
+     "name": "CK_PriceCorrection_Changed",
+     "definition": "([OldOpen]<>[NewOpen] OR [OldHigh]<>[NewHigh] OR [OldLow]<>[NewLow] OR [OldClose]<>[NewClose] OR [OldVolume]<>[NewVolume])"
+    },
+    {
+     "name": "CK_PriceCorrection_Reason",
+     "definition": "(len(ltrim(rtrim([Reason])))>(0))"
+    }
+   ],
+   "triggers": [
+    "tr_PriceCorrectionLog_AppendOnly"
+   ]
+  },
+  "dbo.Stock": {
+   "columns": [
+    {
+     "name": "StockId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "MarketId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "Ticker",
+     "type": "varchar(20)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "CompanyName",
+     "type": "nvarchar(200)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "IndustryId",
+     "type": "int",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "IsSynthetic",
+     "type": "bit",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "StockId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_Stock_MarketTicker",
+     "columns": [
+      "MarketId",
+      "Ticker"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [],
+   "checks": [],
+   "triggers": [
+    "tr_Stock_Guard"
+   ]
+  },
+  "dbo.StockIndex": {
+   "columns": [
+    {
+     "name": "IndexId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "MarketId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "IndexCode",
+     "type": "varchar(20)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "IndexName",
+     "type": "nvarchar(150)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "IndexId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_StockIndex_Code",
+     "columns": [
+      "MarketId",
+      "IndexCode"
+     ],
+     "filtered": false
+    },
+    {
+     "name": "UQ_StockIndex_IdMarket",
+     "columns": [
+      "IndexId",
+      "MarketId"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [],
+   "checks": [],
+   "triggers": [
+    "tr_StockIndex_Guard"
+   ]
+  },
+  "dbo.TargetDefinition": {
+   "columns": [
+    {
+     "name": "TargetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TargetCode",
+     "type": "varchar(50)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "HorizonSessions",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "OutputType",
+     "type": "varchar(40)",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "LabelRule",
+     "type": "varchar(80)",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "TargetId"
+   ],
+   "unique": [
+    {
+     "name": "UQ_Target_Definition",
+     "columns": [
+      "HorizonSessions",
+      "OutputType",
+      "LabelRule"
+     ],
+     "filtered": false
+    },
+    {
+     "name": "UQ_TargetDefinition_Code",
+     "columns": [
+      "TargetCode"
+     ],
+     "filtered": false
+    }
+   ],
+   "indexes": [],
+   "checks": [
+    {
+     "name": "CK_Target_Horizon",
+     "definition": "([HorizonSessions]>(0))"
+    },
+    {
+     "name": "CK_Target_Output",
+     "definition": "([OutputType]='PROBABILITY_CLOSE_UP')"
+    },
+    {
+     "name": "CK_Target_Rule",
+     "definition": "([LabelRule]='CLOSE_TARGET_GT_CLOSE_ORIGIN_ELSE_ZERO')"
+    }
+   ],
+   "triggers": [
+    "tr_TargetDefinition_Guard"
+   ]
+  },
+  "dbo.TradingDay": {
+   "columns": [
+    {
+     "name": "DatasetId",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "TradeDate",
+     "type": "date",
+     "nullable": false,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "DatasetId",
+    "TradeDate"
+   ],
+   "unique": [],
+   "indexes": [],
+   "checks": [],
+   "triggers": [
+    "tr_TradingDay_Guard"
+   ]
+  },
+  "stg.DailyPriceImport": {
+   "columns": [
+    {
+     "name": "StageKey",
+     "type": "uniqueidentifier",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "RowNumber",
+     "type": "int",
+     "nullable": false,
+     "identity": false
+    },
+    {
+     "name": "Ticker",
+     "type": "varchar(40)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "TradeDate",
+     "type": "varchar(30)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "OpenPrice",
+     "type": "varchar(40)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "HighPrice",
+     "type": "varchar(40)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "LowPrice",
+     "type": "varchar(40)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "ClosePrice",
+     "type": "varchar(40)",
+     "nullable": true,
+     "identity": false
+    },
+    {
+     "name": "Volume",
+     "type": "varchar(40)",
+     "nullable": true,
+     "identity": false
+    }
+   ],
+   "pk": [
+    "StageKey",
+    "RowNumber"
+   ],
+   "unique": [],
+   "indexes": [],
+   "checks": [],
+   "triggers": []
+  }
+ },
+ "fks": [
+  {
+   "name": "FK_DailyPrice_Batch",
+   "child": "dbo.DailyPrice",
+   "parent": "dbo.ImportBatch",
+   "cols": [
+    "DatasetId",
+    "BatchId"
+   ],
+   "ref": [
+    "DatasetId",
+    "BatchId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_DailyPrice_Stock",
+   "child": "dbo.DailyPrice",
+   "parent": "dbo.Stock",
+   "cols": [
+    "StockId"
+   ],
+   "ref": [
+    "StockId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_DailyPrice_TradingDay",
+   "child": "dbo.DailyPrice",
+   "parent": "dbo.TradingDay",
+   "cols": [
+    "DatasetId",
+    "TradeDate"
+   ],
+   "ref": [
+    "DatasetId",
+    "TradeDate"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_Dataset_Market",
+   "child": "dbo.Dataset",
+   "parent": "dbo.Market",
+   "cols": [
+    "MarketId"
+   ],
+   "ref": [
+    "MarketId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_Dataset_UniverseIndex",
+   "child": "dbo.Dataset",
+   "parent": "dbo.StockIndex",
+   "cols": [
+    "UniverseIndexId",
+    "MarketId"
+   ],
+   "ref": [
+    "IndexId",
+    "MarketId"
+   ],
+   "nullable": true
+  },
+  {
+   "name": "FK_ForecastOrigin_Run",
+   "child": "dbo.ForecastOrigin",
+   "parent": "dbo.ModelRun",
+   "cols": [
+    "RunId"
+   ],
+   "ref": [
+    "RunId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_ImportBatch_Dataset",
+   "child": "dbo.ImportBatch",
+   "parent": "dbo.Dataset",
+   "cols": [
+    "DatasetId"
+   ],
+   "ref": [
+    "DatasetId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_ImportReject_Batch",
+   "child": "dbo.ImportReject",
+   "parent": "dbo.ImportBatch",
+   "cols": [
+    "BatchId"
+   ],
+   "ref": [
+    "BatchId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_IndexMembership_Index",
+   "child": "dbo.IndexMembership",
+   "parent": "dbo.StockIndex",
+   "cols": [
+    "IndexId"
+   ],
+   "ref": [
+    "IndexId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_IndexMembership_Stock",
+   "child": "dbo.IndexMembership",
+   "parent": "dbo.Stock",
+   "cols": [
+    "StockId"
+   ],
+   "ref": [
+    "StockId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_ModelRun_Dataset",
+   "child": "dbo.ModelRun",
+   "parent": "dbo.Dataset",
+   "cols": [
+    "DatasetId"
+   ],
+   "ref": [
+    "DatasetId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_ModelRun_Model",
+   "child": "dbo.ModelRun",
+   "parent": "dbo.ForecastModel",
+   "cols": [
+    "ModelId"
+   ],
+   "ref": [
+    "ModelId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_ModelRun_Target",
+   "child": "dbo.ModelRun",
+   "parent": "dbo.TargetDefinition",
+   "cols": [
+    "TargetId"
+   ],
+   "ref": [
+    "TargetId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_Prediction_ForecastOrigin",
+   "child": "dbo.Prediction",
+   "parent": "dbo.ForecastOrigin",
+   "cols": [
+    "RunId",
+    "OriginDate"
+   ],
+   "ref": [
+    "RunId",
+    "OriginDate"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_Prediction_Run",
+   "child": "dbo.Prediction",
+   "parent": "dbo.ModelRun",
+   "cols": [
+    "RunId"
+   ],
+   "ref": [
+    "RunId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_Prediction_Stock",
+   "child": "dbo.Prediction",
+   "parent": "dbo.Stock",
+   "cols": [
+    "StockId"
+   ],
+   "ref": [
+    "StockId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_PriceCorrection_Price",
+   "child": "dbo.PriceCorrectionLog",
+   "parent": "dbo.DailyPrice",
+   "cols": [
+    "DatasetId",
+    "StockId",
+    "TradeDate"
+   ],
+   "ref": [
+    "DatasetId",
+    "StockId",
+    "TradeDate"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_StockIndex_Market",
+   "child": "dbo.StockIndex",
+   "parent": "dbo.Market",
+   "cols": [
+    "MarketId"
+   ],
+   "ref": [
+    "MarketId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_Stock_Industry",
+   "child": "dbo.Stock",
+   "parent": "dbo.Industry",
+   "cols": [
+    "IndustryId"
+   ],
+   "ref": [
+    "IndustryId"
+   ],
+   "nullable": true
+  },
+  {
+   "name": "FK_Stock_Market",
+   "child": "dbo.Stock",
+   "parent": "dbo.Market",
+   "cols": [
+    "MarketId"
+   ],
+   "ref": [
+    "MarketId"
+   ],
+   "nullable": false
+  },
+  {
+   "name": "FK_TradingDay_Dataset",
+   "child": "dbo.TradingDay",
+   "parent": "dbo.Dataset",
+   "cols": [
+    "DatasetId"
+   ],
+   "ref": [
+    "DatasetId"
+   ],
+   "nullable": false
+  }
+ ]
+}

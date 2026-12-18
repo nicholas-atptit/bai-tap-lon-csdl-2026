@@ -1,0 +1,21 @@
+erDiagram
+  MARKET ||--o{ STOCK : lists
+  MARKET ||--o{ STOCK_INDEX : "is benchmarked by"
+  INDUSTRY |o--o{ STOCK : classifies
+  STOCK_INDEX ||--o{ INDEX_MEMBERSHIP : "has members over intervals"
+  STOCK ||--o{ INDEX_MEMBERSHIP : "belongs during"
+  MARKET ||--o{ DATASET : "is observed in"
+  STOCK_INDEX |o--o{ DATASET : "defines expected universe of"
+  DATASET ||--o{ TRADING_DAY : "has a calendar of"
+  DATASET ||--o{ IMPORT_BATCH : "is loaded by"
+  IMPORT_BATCH ||--o{ IMPORT_REJECT : "records refused rows of"
+  IMPORT_BATCH ||--o{ DAILY_PRICE : "is provenance of"
+  STOCK ||--o{ DAILY_PRICE : "is priced by"
+  TRADING_DAY ||--o{ DAILY_PRICE : "dates"
+  DAILY_PRICE ||--o{ PRICE_CORRECTION_LOG : "is corrected in"
+  FORECAST_MODEL ||--o{ MODEL_RUN : "is run as"
+  DATASET ||--o{ MODEL_RUN : "is used by"
+  TARGET_DEFINITION ||--o{ MODEL_RUN : "labels"
+  MODEL_RUN ||--o{ FORECAST_ORIGIN : "forecasts on"
+  FORECAST_ORIGIN ||--o{ PREDICTION : "holds"
+  STOCK ||--o{ PREDICTION : "is forecast by"

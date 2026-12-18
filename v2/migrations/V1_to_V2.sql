@@ -674,7 +674,8 @@ GO
 --     transaction, earlier caller work included. The procedures therefore re-check every trigger rule BEFORE their first write, so
 --     rule violations surface as clean, recoverable errors.
 --   * SET XACT_ABORT is OFF on purpose: XACT_ABORT ON dooms the transaction on ANY error and makes savepoints useless (measured on
---     SQL Server 17.0, see v2/docs/TRANSACTIONS_CONCURRENCY.md and tests PROC-17..PROC-22).USE [CHANGE_ME_V1_DATABASE];
+--     SQL Server 17.0, see v2/docs/TRANSACTIONS_CONCURRENCY.md and tests PROC-12, PROC-14, PROC-17..PROC-20).
+USE [CHANGE_ME_V1_DATABASE];
 GO
 -- Insert one OHLCV observation. Idempotent for an identical repeat, error for a conflicting repeat.
 -- Correcting an existing value needs @AllowUpdate=1 AND a @Reason; the old and new values are written to PriceCorrectionLog.
