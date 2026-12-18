@@ -6,7 +6,7 @@ Sinh viên: Lương Minh Quân (B24DCKD070) — Cơ sở dữ liệu, PTIT. Hệ
 
 **Ba câu mở đầu nên thuộc.**
 1. *Đề tài là gì?* Một CSDL quan hệ T-SQL lưu giá, vũ trụ chỉ số theo thời điểm, các lần chạy mô hình và dự báo xác suất; trọng tâm là *đánh giá đúng thời điểm* và *toàn vẹn bằng ràng buộc, trigger, giao dịch*.
-2. *Cải tiến so với V1?* Kiểm toán 22 vấn đề V1 (9 tái hiện được, 10 xác nhận qua đọc mã, 3 chỉ phân tích mã); sửa 8 truy vấn sai; thêm sổ cái nhập liệu, bất biến dự báo, universe theo thời điểm, một định nghĩa đánh giá duy nhất, bộ test có oracle độc lập.
+2. *Cải tiến so với V1?* Kiểm toán 22 vấn đề V1 (9 tái hiện được, 10 xác nhận qua đọc mã, 3 chỉ phân tích mã); sửa 8 truy vấn sai; thêm sổ cái nhập liệu, chặn UPDATE dự báo đã lưu, universe theo thời điểm, một định nghĩa đánh giá duy nhất, bộ test có oracle độc lập.
 3. *Giới hạn lớn nhất?* Một instance/phiên bản SQL Server; dữ liệu mô phỏng; chưa kiểm thử point-in-time restore, tải đồng thời cao.
 
 ---
@@ -102,7 +102,7 @@ Sinh viên: Lương Minh Quân (B24DCKD070) — Cơ sở dữ liệu, PTIT. Hệ
 *Ngắn:* Có: `DailyPrice` có `BatchId → DatasetId` mà `BatchId` không phải siêu khoá. Vẫn 3NF vì `DatasetId` là thuộc tính khoá. Giữ có chủ ý: khoá ngoại ghép `(DatasetId, BatchId)` buộc giá và lô cùng dataset bằng khai báo. Em **không** tuyên bố BCNF cho toàn lược đồ.
 
 **26. Khi nào trigger thực sự cần thiết?**
-*Ngắn:* Khi luật liên quan nhiều dòng hoặc nhiều bảng theo thời gian: khoảng thành viên không chồng lấn (51004), mã phải thuộc universe tại ngày gốc (51041), dự báo bất biến (51040), không thu hẹp thành viên làm mồ côi dự báo (51043).
+*Ngắn:* Khi luật liên quan nhiều dòng hoặc nhiều bảng theo thời gian: khoảng thành viên không chồng lấn (51004), mã phải thuộc universe tại ngày gốc (51041), dự báo không UPDATE được (51040), không thu hẹp thành viên làm mồ côi dự báo (51043).
 *Tệp:* `sql/02_constraints_indexes.sql`, `NORMALIZATION_DESIGN.md` §5.
 
 **27. Trigger có xử lý nhiều dòng được không?**
@@ -130,7 +130,7 @@ Sinh viên: Lương Minh Quân (B24DCKD070) — Cơ sở dữ liệu, PTIT. Hệ
 *Tệp:* `evidence/benchmark/RESULTS.md`, `scripts/benchmark.py`.
 
 **34. Chống rò rỉ dữ liệu (data leakage) bằng cách nào?**
-*Ngắn:* (1) Chỉ chấm khi mục tiêu đã quan sát (`IMMATURE`, `BEYOND_OBSERVED` không được chấm); (2) dự báo có ngày gốc trong mẫu huấn luyện/kiểm định (`OriginDate <= ValidationEnd`) bị trigger chặn khi lưu, và trạng thái `NOT_OUT_OF_SAMPLE` loại chúng khỏi điểm như một lớp phòng thủ thứ hai; (3) universe theo thời điểm thay vì danh sách cuối kỳ; (4) không dùng đồng hồ hệ thống; (5) dự báo bất biến sau khi lưu. *Tệp:* `EVALUATION_DEFINITION.md`.
+*Ngắn:* (1) Chỉ chấm khi mục tiêu đã quan sát (`IMMATURE`, `BEYOND_OBSERVED` không được chấm); (2) dự báo có ngày gốc trong mẫu huấn luyện/kiểm định (`OriginDate <= ValidationEnd`) bị trigger chặn khi lưu, và trạng thái `NOT_OUT_OF_SAMPLE` loại chúng khỏi điểm như một lớp phòng thủ thứ hai; (3) universe theo thời điểm thay vì danh sách cuối kỳ; (4) không dùng đồng hồ hệ thống; (5) dự báo không UPDATE được sau khi lưu (51040); sửa phải qua DELETE + INSERT có thẩm quyền — DELETE bị chặn bằng phân quyền chứ không bằng trigger. *Tệp:* `EVALUATION_DEFINITION.md`.
 
 **35. Vì sao so sánh mô hình phải dùng chung quan sát?**
 *Ngắn:* Nếu mỗi mô hình được chấm trên tập khác nhau, chênh lệch có thể chỉ do tập mẫu. Q23: run 3 chấm 106, run 4 chấm 100; so trên 100 chung.

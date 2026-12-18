@@ -1,20 +1,58 @@
 # RELEASE_MANIFEST — danh sách tệp của bản V2 kèm SHA-256
 
-* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `7725433855f4`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
+* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `cd58af355d49`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
 * Danh sách gồm mọi tệp theo dõi + chưa theo dõi nhưng không bị bỏ qua dưới `v2/`, trừ chính tệp này; sinh bằng `scripts/build_release_manifest.py` (`--check` so sánh với tệp hiện có).
 * Mã băm cho phép kiểm tra tệp đã nhận có đúng như đã phát hành; **không** chứng minh tác giả (không có chữ ký số).
 * Tệp V1 ở thư mục gốc repo **không** thuộc danh sách vì không bị sửa (byte-identical với `main`; test `COMPAT-00`).
 
-Tổng: **134** tệp.
+Tổng: **172** tệp.
 
 ## (gốc v2) — tệp gốc của v2 (4 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
 | `.gitignore` | 60 | `536c26bfab5e78a660db12129a8ed4b8eb0eaadd740dfe860f83b3a35d345074` |
-| `CHANGELOG.md` | 2765 | `b4f1f911f3189df2bcd72b89abfc5bfebb57c6fdce879ba59f247dce11b4c9d3` |
-| `README.md` | 4093 | `387f8ae8cea7cf3057f40c2842f54c28484261c30325955034873d20da7adcc2` |
-| `START_HERE.md` | 3096 | `d9bbbdfd70014d590d3c121de478b5033ce818588646c92dbc727b7b22e25724` |
+| `CHANGELOG.md` | 3351 | `651f77d91b838b15c85429073617ecf12e8044114f8303f7840ef310557ae47b` |
+| `README.md` | 4659 | `80a3631f0e5bca3544c9c93b1466f9f50529980edd38939726b13c5fa1b270e5` |
+| `START_HERE.md` | 3662 | `3f746103ef6de031fd19c8efbe7228a412db2eaa641b6d41933ab4a8fc628827` |
+
+## app — SQL API, FastAPI và React (33 tệp)
+
+| Tệp | Byte | SHA-256 |
+|---|---|---|
+| `app/README.md` | 2687 | `f817cd847ef21c1498326b2647d2f79ff9e3598f0002160e002c6b66567b058a` |
+| `app/Start-MarketLab.ps1` | 1349 | `06053e69758413f236b2b3a4914499af318aa322a1c625135f2fa253d0f7def5` |
+| `app/backend/.gitignore` | 35 | `4409b253ac33acb862192f9cad8583ed3fe0bac938082a6cfa784d7cf0d185ef` |
+| `app/backend/marketlab_api/__init__.py` | 145 | `465ecd05ee8868e7955049a8b0809068c1737b982520378d4178be5b2c480db4` |
+| `app/backend/marketlab_api/config.py` | 1106 | `53408e64cc96fd474ad684db192a0d40f851c5617dbb07e34a1484491940debf` |
+| `app/backend/marketlab_api/db.py` | 3486 | `842727b95937f85d6fd674055c92eb6cba4639335ccecbeaa0668c2df3bfd745` |
+| `app/backend/marketlab_api/errors.py` | 1461 | `a72c33a8f196efcc8258231d781d417bbfb61868778e00e1b8ed6f739223e720` |
+| `app/backend/marketlab_api/importer.py` | 6054 | `66a0bc96b28f53fc1e9791cef511fcc66fd625ab797d009a277bcf71203fcaba` |
+| `app/backend/marketlab_api/main.py` | 15362 | `7a0fa9084840d4b5a9e2c5430671b9b12a1f737c9b3a4abe299fd0d33c122310` |
+| `app/backend/marketlab_api/sqlmap.py` | 5865 | `1f45d26e251035e7ac35f44e65f5bfd28e84865d68d6ceb215363510028f8a9c` |
+| `app/backend/pyproject.toml` | 442 | `95df5d08d45ecc4affb7ebb052dfd2b1559d3ab1e7756198b46a17dfabee4090` |
+| `app/backend/requirements.lock` | 29209 | `48a95c4ff020330efe7e19bdf5f32ac3de90714ab73731dadeda211941bd7357` |
+| `app/frontend/.gitignore` | 44 | `32dc6c42e34b0e1b8c9a5780abe9f951874d9082690a6e035e064f96dfd06ee6` |
+| `app/frontend/index.html` | 400 | `4dd0c1036fb36a5d51a920aab25b360a654e9e727bcd4a7d9e123facec435a57` |
+| `app/frontend/package-lock.json` | 87256 | `050616447beac2b729cbbe29874a1584f4f18ede82281ff6399cb8fc29ba98f2` |
+| `app/frontend/package.json` | 738 | `ae21c40f6d6e02e80cc61619d9cb74732d4418fc6407a6c187bf6a2af6974a47` |
+| `app/frontend/src/App.test.tsx` | 7268 | `6104a1ac1ae3a5a06de59a6ea016f3c784ebd88bd528d3cfd3fd351d8a7a247a` |
+| `app/frontend/src/App.tsx` | 3975 | `186b35f626e951dd8f5cfa88feb066036d4a0fde445f0504e10f7a67b991d308` |
+| `app/frontend/src/MarketCharts.test.tsx` | 2155 | `b2e9e7556d4e2e6dcaa95562c33a51566d5f65e8ef051526036066e52154b1d4` |
+| `app/frontend/src/MarketCharts.tsx` | 4542 | `aacea644b129408bef0f4fb9ccc710dbd71fb39861cb237a712da347db6e4b3a` |
+| `app/frontend/src/api.test.ts` | 2397 | `e0a08ca70cf7d59c238dcff6b04251fbf4d838b33616eb841ed6de7fe629ce8e` |
+| `app/frontend/src/api.ts` | 2262 | `3f76b1c720d8e6e4315deb9fb6b17a9c0bd02244167c11f1d1fd8c9324a3b6fe` |
+| `app/frontend/src/components.tsx` | 4452 | `62ef9fc470e504f788c2ba259fae0c6216d6494b197cf62897cf72037559f135` |
+| `app/frontend/src/context.tsx` | 505 | `c76483eb1c7ee1cb7925a4ad64cca884059c2116b802b73be0fb3253bd261961` |
+| `app/frontend/src/main.tsx` | 236 | `a6bcae9c4f04d6ff36406b2966379834342b41b08b83ba7bd0334712d6cf87f0` |
+| `app/frontend/src/pages.tsx` | 30444 | `ae2eaa6ffb22105b5e8f6882ffbe536dcb85d07b86a5eee03916b8a794379ce5` |
+| `app/frontend/src/styles.css` | 4430 | `59fb60138680fe029190d7cb310683fa8f2ea0970ce9f2b3c80de74a7c3d7873` |
+| `app/frontend/src/test-setup.ts` | 43 | `9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409` |
+| `app/frontend/src/types.ts` | 5255 | `4ab2698525532b53a834c2f168374a8d3dbd59a89564c086130ba2daf902f93b` |
+| `app/frontend/src/useApi.ts` | 1462 | `63e1f2f7ac8dfc5a563c5c3801ff8af27bc8d52fda53b2593b957c4430ca2fed` |
+| `app/frontend/tsconfig.json` | 455 | `1ca1e62bd6ab5be9dd0bb5b965db713b23079c06732fd7e93569690cf85dda0e` |
+| `app/frontend/vite.config.ts` | 545 | `02c0c46435d8e68247ba9ed7264515f95f98031b9e7d07c6621ab611ecd9612f` |
+| `app/sql/10_api_layer.sql` | 18593 | `ec471413d86359e2e66b2ca8da39b31f26a5e8e38c6c429b7d2cedbd6a771764` |
 
 ## data — dữ liệu MÔ PHỎNG (15 tệp)
 
@@ -51,27 +89,28 @@ Tổng: **134** tệp.
 | `demo/06_sql_complexity.sql` | 3266 | `39c5d48e6e5438440d326c26ecca60134820505130dced58f41a1f2228a50dd8` |
 | `demo/MASTER_DEMO.sql` | 18682 | `3086043cfe57bb09982ecdd26dd8d5531acfc298941cdb15aebcbd9294a95da1` |
 
-## docs — tài liệu (28 tệp)
+## docs — tài liệu (29 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
 | `docs/BACKUP_RESTORE.md` | 2856 | `e92dd73b9b1db8f7d942a5d79458698dd04dcebe3fa6e821181f734cf8327c0a` |
 | `docs/BASELINE_AUDIT.md` | 13944 | `092eb6eb446e0a8ac739f988c6dda3189db741dff25b4890cdb8fabc93eef17e` |
 | `docs/DATA_DICTIONARY.md` | 15301 | `4e938041eb9d0145b9872f5482092eecc0c6c6bd1507b20268a1b76035abaed2` |
-| `docs/DEFENSE_HANDBOOK.md` | 25768 | `dfde50419057bbc22d10f20406183de3021ec5dcec8a16f8977b82211dbd05a8` |
-| `docs/DEMO_GUIDE.md` | 10853 | `fa933657963ef03ee687a785702daf12eefc4215538cb857472c37003df1ccf9` |
-| `docs/ERROR_CODES.md` | 5778 | `9717fca640c98badb89a4a8e8aacb1652e9baed1267d71fa0822fc305937c081` |
+| `docs/DEFENSE_HANDBOOK.md` | 25932 | `ff1939a73bd7bf2c1ef94f9417b68395b4066c770d3ff16396082dd8ca0379c9` |
+| `docs/DEMO_GUIDE.md` | 12796 | `cba0fc528462d163b1878fa45cb02b2eff36335bf6201dc07da3264f3eab9dc4` |
+| `docs/ERROR_CODES.md` | 6642 | `2de239ea01e93414434da467055412a4206122d6d054064c5c27f5b1ec148e36` |
 | `docs/EVALUATION_DEFINITION.md` | 4527 | `d9d12432b4070a13278dfd79d9e3a92d0d5f693780510d71515497a4823a759f` |
-| `docs/GATES.md` | 8453 | `e7d8168b7b4e70bb97de8a894f2e537393f1f0ac3a34ed8b90a94a20bab6773c` |
+| `docs/GATES.md` | 9025 | `e5b7a35aff27c585f0b15c3a18cbb30ceb69ca9e553c3429d7675e413667b037` |
 | `docs/INDEXING_PERFORMANCE.md` | 7110 | `833dc26febfffc5698e203d8037697dd5f19519cfa04123e47783210ea557b24` |
 | `docs/LIMITATIONS.md` | 3874 | `c49a3157043f2ade31fe91f36debccca10ef62fcd2f5c019b1b641dafe738a75` |
 | `docs/MIGRATION_GUIDE.md` | 3749 | `80aab99e65697081b302d94f4a1b17cc1787f3b878e7282116d2277e6327822b` |
 | `docs/NORMALIZATION_DESIGN.md` | 9408 | `0d481842bd87389bda6a477806079f2530e8615193514dcd3efda206d7952c6e` |
-| `docs/QUERY_HANDBOOK.md` | 80441 | `777c87904cb3bc2a71fd8d0413b77d04fdb42f4ace8337a3ec1283e1304cbe5c` |
+| `docs/QUERY_HANDBOOK.md` | 81084 | `9cbdf44ad4dc6b78cb7f06d9447790f8346d7d7cc61ea919b921fa853b8f307f` |
 | `docs/RESEARCH_INTEGRATION_MATRIX.md` | 9223 | `eba0b8d2a01e3a534ab535edc0ac19084499c2770b5e5553fd912b66ff1f5d0b` |
 | `docs/SECURITY_GUIDE.md` | 6392 | `1538523dd0fceb50e1b147207d9201fd0488dfd193a52169cf168760e8af7358` |
 | `docs/TESTING.md` | 4198 | `70d35976c085800d6f8a41af0726c830b0b94d141e640549778d74d6bd4105cd` |
 | `docs/TRANSACTIONS_CONCURRENCY.md` | 9864 | `db4d81bf8e8466b9507a516cd57d0cdfdd2df6e8598e66df186227e2bf5220bf` |
+| `docs/UI_TO_SQL_MAP.md` | 3639 | `495e733c0e1ab85e9e65a66d3e016fd0dad33de988d5c6873bf391d1a99e27eb` |
 | `docs/V1_COMPATIBILITY.md` | 2672 | `cd1e2914332b10fed5ff7a470e393b6739a148137bd5aa9e1237c0a89f751f68` |
 | `docs/erd/PHYSICAL_SCHEMA.md` | 10640 | `d028f2a09aae27609b73acbdaec214592c2be5c4a264892ef4ffe638eb7a86cb` |
 | `docs/erd/conceptual.mmd` | 1020 | `fa56f48fc6cc0c6c674d656e975c25dabe345081c99a929cc889cc3903fc0b85` |
@@ -111,7 +150,7 @@ Tổng: **134** tệp.
 | `evidence/final/results.json` | 180310 | `748659408bd2814d87e703eb3b76a7a547a6dfe9886ec6166673d13086d2559b` |
 | `evidence/final/summary.txt` | 33876 | `0136b34578efeda2d03b3821b4a6deae1538fbe97704a21602166a8316e2f8b8` |
 | `evidence/final/v1_queries_on_v2.log` | 11389 | `5473cc587fa4ab941cbd3b9dc7aa7da443c5746da4c1a5522350756d7f4c6531` |
-| `evidence/final/v1_tests_on_v2.log` | 5080 | `65704843bf472d49c0eb44d6d0608ca900837a315d6d658799d5683eca4b6373` |
+| `evidence/final/v1_tests_on_v2.log` | 5080 | `607b5eacf14929f97591bc3553ec8690064b0f60969586571c5d2e87ef16ef99` |
 
 ## migrations — V1 → V2 (4 tệp)
 
@@ -126,7 +165,7 @@ Tổng: **134** tệp.
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
-| `queries/query_bank_sql.py` | 23156 | `0eba7b64142fed2745f90ab5d7559fe5d85ec41a964fa9ddf04d4725f79d833c` |
+| `queries/query_bank_sql.py` | 23639 | `160944004028ec329b82763029b7bcb1490b2ebad572d041d988008ebb29f39e` |
 | `queries/query_notes.py` | 28897 | `692974f5c43dcb7170775d5668b512952d878cafdaf1c0ff3b9d178737ba4fbe` |
 
 ## report — báo cáo học thuật (3 tệp)
@@ -137,7 +176,7 @@ Tổng: **134** tệp.
 | `report/BAO_CAO_MarketLab_V2.docx` | 848823 | `e7108d381bcfa10966908afc9b326fcc05940a59ff9f20d33fbe8571a088fda6` |
 | `report/BAO_CAO_MarketLab_V2.pdf` | 934361 | `f9baec71f1ca4f8d4a6fd15e429ddf95f18d4e10c334f328cdda54ecfe0a28b2` |
 
-## scripts — bộ sinh/benchmark/kiểm tra (16 tệp)
+## scripts — bộ sinh/benchmark/kiểm tra (17 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
@@ -145,16 +184,17 @@ Tổng: **134** tệp.
 | `scripts/benchmark.py` | 15894 | `9526d90c06551f2f3d216853be47187faaedccac4c06a415510a286d34bb8ae4` |
 | `scripts/build_data_dictionary.py` | 6366 | `c9c333cade113a02ca9484f604146f4555745a9e66982f6fd82a249c8a6f81bc` |
 | `scripts/build_erd.py` | 18982 | `3b0304b5811652b6fffc1e7a38c9cf631b2ed08461e43f07c9da488bb168dbfd` |
-| `scripts/build_final_evidence.py` | 4287 | `a7cdf88e76a78a164e39d5a0a573a40ab82a2af1841d707aaf8b99a63023da9d` |
+| `scripts/build_final_evidence.py` | 4601 | `ceef3e5ed269988e94f6187764cc93aa6a26205a37bf3ab9031e81b10038901a` |
 | `scripts/build_master_demo.py` | 2240 | `6112884f82af0cb53d97e06d417463af91028792f0004af8f08d01fe701532ab` |
 | `scripts/build_queries.py` | 2216 | `bc9de061ed16e5195acde5c6a0eae48d4cb6e89c97fce3b5f4e6b289d0b6f461` |
-| `scripts/build_query_handbook.py` | 4382 | `dbc5b2a3aa713df44f6b0c5486f6915f97187ce07305a7e931e3cbc29749a3f2` |
-| `scripts/build_release_manifest.py` | 3524 | `aa4ecfaffbbc1d65cf07329610d15db8a88eac2f4312df69be4e8b54743855b2` |
-| `scripts/build_report.py` | 32766 | `5ab506deb7c58ecf2bdca2e5e875394b5416c5df0a3c32bf7db23be1f486cc78` |
-| `scripts/build_slides.py` | 20797 | `4f4487af1335f48df56aa0abc2a5d1102f23c3f44c66a6a25bd6600fad6b8b13` |
+| `scripts/build_query_handbook.py` | 4582 | `0ea672422691ecf7aa25a0a39efe2e077b8fbd60390f7eca9c2ce0aaf1e11543` |
+| `scripts/build_release_manifest.py` | 3562 | `ec38bb228b09aed3e425fe2c2d5b3f535035b5fd998fe72e5769538c76950d05` |
+| `scripts/build_report.py` | 34350 | `741ae498765a6ee7db403d6a228ed7b5d5934e71a70936ab4ea1e86ac689395d` |
+| `scripts/build_slides.py` | 21729 | `26c9d47b3a0488fa365488c4fc5710ba05521d3132bff057e8e96b1f5612b26c` |
+| `scripts/build_sql_map.py` | 2244 | `08bc84d7e0986386e31ff2880a4795aff34f3ce5e3c5af9d8043333b23646803` |
 | `scripts/build_v2.py` | 17042 | `8a89d1b45118ea1e5787af87fa64300b8c7aef4cf1a84e4188d3afbfec642654` |
-| `scripts/check_v2_publication.py` | 5414 | `e1bafc4f3b606fe6c9a82bcd2e5f2c45681d1e826cffc1faba9e35c2480e527e` |
-| `scripts/clone_repro.py` | 4222 | `2b93c9df3479c0df55aa5dfd3c210c78dd58d4bf2eec0980827aa3dd6733fa92` |
+| `scripts/check_v2_publication.py` | 7723 | `1d0b38737859c9fa7ca66a1156069c5c26e8ccf1a9e3b71560bd99a1d1449ea4` |
+| `scripts/clone_repro.py` | 5376 | `301c2e395650c3fbcf319a6f5b78cea9777eccfb9bf140629b01239905f46075` |
 | `scripts/deploy_scratch.ps1` | 1509 | `6b5f201ea1f30a4bbd1072621c6b705f48066ccfff0660b5e5ec6355f7ca6a1a` |
 | `scripts/object_inventory.py` | 2691 | `e9dc0a60c14f9cf4498025fefc5ad3b13a8866cdd55b8834297fd35e559b0187` |
 
@@ -176,21 +216,24 @@ Tổng: **134** tệp.
 | `sql/04_functions.sql` | 6725 | `bce3ea518b602a42970c1025d16fe01ca30e78d013c7883edcef8db1244f99cf` |
 | `sql/05_views.sql` | 5499 | `0b0d17638480b6a74a28323351a131df638d395fd3b0cac978782d8b5b1b3c01` |
 | `sql/06_stored_procedures.sql` | 22655 | `036b4a3658715fe42cf623c7657bdcca0093831a01c6c639acf6a37a2e922c23` |
-| `sql/07_business_queries.sql` | 13491 | `678737476678dd8815836278322340a706fab258c3ee2adbd4b5c17e7c21be75` |
+| `sql/07_business_queries.sql` | 13974 | `8ce942155f417a047ce8dec0f074ef7d3ae4d6e53a5ac96b149bd2dc6394de8a` |
 | `sql/07_security.sql` | 3237 | `85643c497de7434a5ba3b0fe69875b360d9d3478bf6ff3bfb1ecf064fed868e3` |
 | `sql/07b_advanced_queries.sql` | 8537 | `8a9d56807fb2f7e32d24c475cc559262da84223636f4da6f85874a64f045e56b` |
 | `sql/08_finalize.sql` | 796 | `5c80407fb9be3cb036f8b93eda109314c8aeb2cc0130d05f2fe1e0aaa603ba6b` |
 | `sql/all_in_one.sql` | 204831 | `1add8c470f7a698b7188a58e98eaa2130f118deb314ac4980bc617f3c96f9394` |
 
-## tests — bộ kiểm thử (14 tệp)
+## tests — bộ kiểm thử (17 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
-| `tests/common.py` | 8686 | `acc2b98420b5833c4ad447a58ec25420b70cb60b1d353129b429b81b3e5494f6` |
+| `tests/app_contract.py` | 2377 | `13bae599edcfa700d3710fa476c60ca6cc4464a45d3f02035a62bd1b9c47bddf` |
+| `tests/common.py` | 8750 | `49e3a186a82621c669fdd7ef66ddc75625c2faea69fd6d68fba97bb35faeadf5` |
 | `tests/independent_eval.py` | 4232 | `d9ea98cb18ab16690ae7ccfceaf2bfac92f292ab32200a7022df4b3831d8668d` |
-| `tests/run_suite.py` | 2788 | `13af1eccc6282cec58cf9edd89d3e9a34f63afd21c9821ab17e52bf51373df12` |
+| `tests/run_suite.py` | 3054 | `eda11ec2bfab69a433dd9224b331beefd9be7c6a10fa59af7d3d546657cb0936` |
+| `tests/t_app.py` | 34655 | `08b625c381b6661be379141df35bb87caf7782b7a369ad8bd0f5ac3b6ab74286` |
+| `tests/t_app_e2e.py` | 23679 | `3cd18568ea4dcc7a0daff93bb34ea3a551e780435a2c74ffde0d8a224ad816db` |
 | `tests/t_conc.py` | 20361 | `565d4bc75cae57daa9dd8deea28ed7e06edb15a8ca0caf51db2aa001a03bc1dd` |
-| `tests/t_demo.py` | 10535 | `503def5755edb84d500fae152b00db17bd80581c197f90843af5553041a316cf` |
+| `tests/t_demo.py` | 11447 | `f149fc8a68155d9525892668337dc65d29150d4ba786c6d36b0afad6dd305ab3` |
 | `tests/t_docs.py` | 6493 | `d4b54badec13d5c3ea9f59866ef8249dd4dd5228eaba41207248a1fe8000fe9a` |
 | `tests/t_eval.py` | 16996 | `85d73671fc958e439e207a4a910650e0958f3b74d170b0637fa60e2473da125c` |
 | `tests/t_import.py` | 13620 | `2f5a2c8180e0f227f8607dde84791940d537582c9de8b3123ad98f73ed0a0e99` |

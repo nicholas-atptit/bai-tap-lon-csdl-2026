@@ -1,3 +1,9 @@
+## Ứng viên tích hợp V2.1 · chưa phát hành
+
+Lõi V2 giữ 17 bảng, 21 FK, 31 CHECK, 15 trigger và 3 role. Số view / thủ tục / hàm lần lượt là 4 / 4 / 3 ở V1, 6 / 5 / 6 ở lõi V2 và 13 / 6 / 14 sau khi cài schema api. Hai user WITHOUT LOGIN thuộc các role hiện có. Có 11 màn hình, nhập CSV qua staging và kiểm tra Q17 sau demo 03.
+
+Xem [cách chạy](../app/README.md) và [quyết định phát hành](../FINAL_RELEASE_AUDIT.md). Các số liệu và cổng kiểm thử bên dưới thuộc bản lõi trước tích hợp.
+
 # GATES — cổng chấp nhận G1–G14, đánh giá trung thực
 
 Mỗi cổng ghi trạng thái, **bằng chứng** (test/tệp có thể chạy lại) và **điều chưa được chứng minh**. Không cổng nào được ghi PASS khi có chặn; chặn được nêu chính xác. Số liệu tổng hợp lấy từ `evidence/final/SUMMARY.md` (sinh tự động từ `results.json`), không nhập tay ở đây.

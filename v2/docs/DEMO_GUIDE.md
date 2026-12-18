@@ -1,3 +1,30 @@
+## Bảo vệ trong 8 phút
+
+1. Phút 0–1. Kiểm tra MSSQLSERVER, chạy .\v2\app\Start-MarketLab.ps1 sau khi chuẩn bị theo [hướng dẫn](../app/README.md). Trong SSMS mở demo/00_preflight.sql. Sau cài api, tổng view / procedure / function là 13 / 6 / 14.
+2. Phút 1–2. Mở erd/physical_erd.pdf, giải thích 16 bảng dbo và bảng staging. Chỉ khóa ghép của DailyPrice. Chạy SELECT COUNT_BIG(*) FROM dbo.DailyPrice so với Tổng quan. Đối chiếu SELECT TradeDate,ClosePrice,Volume FROM dbo.DailyPrice WHERE DatasetId=1 AND StockId=1 ORDER BY TradeDate với DEMO01.
+3. Phút 2–4. Chạy 01_integrity.sql và 04_transactions.sql trước khi nhập. Cho xem lỗi 547, 51040 và XACT_STATE. Trong Quản lý dữ liệu chọn sandbox 3, ABORT, nhập hai file UTF-8 riêng bên dưới. Kiểm tra CLOSED, FAILED và giá không tăng khi lỗi. Gửi lại file đầu để kiểm tra 51052.
+4. Phút 4–6. Xem lịch sử, chạy Q17 riêng từ sql/07_business_queries.sql và so sánh số dòng trước và sau rollback. Chạy 02_pit_evaluation.sql, so sánh ELIGIBLE và IMMATURE với Dự báo cùng run và AsOfDate.
+5. Phút 6–8. Bật Ctrl+M và chạy đoạn SQL dưới đây. Chỉ operator và logical reads thực tế, so với B3 trong evidence/benchmark/RESULTS.md. Mẫu nhỏ có thể chọn scan. Dừng ứng dụng bằng Ctrl+C.
+
+~~~sql
+SET STATISTICS IO ON;
+SELECT StockId,ClosePrice FROM dbo.DailyPrice WHERE DatasetId=1 AND TradeDate='20250102';
+SET STATISTICS IO OFF;
+~~~
+
+~~~csv
+Ticker,TradeDate,Open,High,Low,Close,Volume
+DEMO03,2025-01-03,10,11,9,10.5,500
+~~~
+
+~~~csv
+Ticker,TradeDate,Open,High,Low,Close,Volume
+DEMO04,2025-01-03,10,11,9,10,100
+DEMO05,2025-01-03,10,9,11,10,100
+~~~
+
+Nếu UI lỗi, dùng SSMS với demo/MASTER_DEMO.sql rồi 03_import_ledger.sql và Q17. Nếu SQL Server không kết nối được, cả hai đường demo đều bị chặn.
+
 # DEMO_GUIDE — kịch bản trình diễn 8–10 phút trong SSMS
 
 Mọi file ở `v2/demo/`. Mỗi file được `t_demo.py` chạy thật trên CSDL tạm với khẳng định chính xác (`DEMO-00 … DEMO-08`, `DEMO-99`); lời thoại chỉ nói điều test đã kiểm chứng. Kết quả thật đã ghi ở `v2/evidence/final/demo_outputs/` (đã ẩn tên đăng nhập Windows/tên máy).

@@ -1,3 +1,9 @@
+## Ứng viên tích hợp V2.1 · chưa phát hành
+
+Lõi V2 giữ 17 bảng, 21 FK, 31 CHECK, 15 trigger và 3 role. Số view / thủ tục / hàm lần lượt là 4 / 4 / 3 ở V1, 6 / 5 / 6 ở lõi V2 và 13 / 6 / 14 sau khi cài schema api. Hai user WITHOUT LOGIN thuộc các role hiện có. Có 11 màn hình, nhập CSV qua staging và kiểm tra Q17 sau demo 03.
+
+Xem [cách chạy](app/README.md) và [quyết định phát hành](FINAL_RELEASE_AUDIT.md). Các số liệu và cổng kiểm thử bên dưới thuộc bản lõi trước tích hợp.
+
 # MarketLab VN30 V2 — cơ sở dữ liệu quan hệ cho dữ liệu thị trường và đánh giá dự báo
 
 Bài tập lớn **Cơ sở dữ liệu** (PTIT) — Lương Minh Quân, B24DCKD070. SQL Server / T-SQL. Nhánh: `improvement/marketlab-v2-database-hardening`. Bản V1 nằm nguyên vẹn ở thư mục gốc của repo (không sửa); toàn bộ V2 nằm trong thư mục `v2/`.

@@ -1,3 +1,9 @@
+## Ứng viên tích hợp V2.1 · chưa phát hành
+
+Lõi V2 giữ 17 bảng, 21 FK, 31 CHECK, 15 trigger và 3 role. Số view / thủ tục / hàm lần lượt là 4 / 4 / 3 ở V1, 6 / 5 / 6 ở lõi V2 và 13 / 6 / 14 sau khi cài schema api. Hai user WITHOUT LOGIN thuộc các role hiện có. Có 11 màn hình, nhập CSV qua staging và kiểm tra Q17 sau demo 03.
+
+Xem [cách chạy](app/README.md) và [quyết định phát hành](FINAL_RELEASE_AUDIT.md). Các số liệu và cổng kiểm thử bên dưới thuộc bản lõi trước tích hợp.
+
 # START_HERE — năm việc cần làm
 
 Yêu cầu: SQL Server (đã kiểm chứng trên 17.0 Developer; phiên bản khác **chưa** kiểm chứng), SSMS hoặc `sqlcmd`, quyền tạo CSDL. Để chạy test: [`uv`](https://docs.astral.sh/uv/) và ODBC Driver 18 for SQL Server. Không cần cài gói Python vào hệ thống.

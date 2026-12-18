@@ -799,24 +799,31 @@ ORDER BY d.DatasetCode,s.Ticker,t.TradeDate;
 
 ```sql
 -- OUTPUT ... INTO is required here: tables that have triggers do not allow a bare OUTPUT clause (error 334).
+IF @@TRANCOUNT <> 0 THROW 53017,N'Run Q17 outside an existing transaction.',1;
+BEGIN TRY
 DECLARE @L1 TABLE(BatchId int,Status varchar(6),SourceKind varchar(24));
 DECLARE @L2 TABLE(StockId int,TradeDate date,InsertedClose decimal(19,6));
 DECLARE @L3 TABLE(OldClose decimal(19,6),NewClose decimal(19,6));
 DECLARE @L4 TABLE(StockId int,TradeDate date,DeletedClose decimal(19,6));
 DECLARE @B int;
 BEGIN TRANSACTION;
+  DECLARE @DemoDate date=(
+    SELECT MIN(t.TradeDate) FROM dbo.TradingDay t WHERE t.DatasetId=3
+      AND NOT EXISTS(SELECT 1 FROM dbo.DailyPrice p WITH(UPDLOCK,HOLDLOCK)
+                     WHERE p.DatasetId=3 AND p.StockId=1 AND p.TradeDate=t.TradeDate));
+  IF @DemoDate IS NULL THROW 53017,N'No free sandbox session.',1;
   INSERT dbo.ImportBatch(DatasetId,SourceKind,SourceLabel)
     OUTPUT inserted.BatchId,inserted.Status,inserted.SourceKind INTO @L1
     VALUES(3,'MANUAL_ENTRY',N'Demo DML trong giao dich');
   SET @B=(SELECT BatchId FROM @L1);
   INSERT dbo.DailyPrice(DatasetId,StockId,TradeDate,OpenPrice,HighPrice,LowPrice,ClosePrice,Volume,BatchId)
     OUTPUT inserted.StockId,inserted.TradeDate,inserted.ClosePrice INTO @L2
-    VALUES(3,1,'20250102',10,11,9,10,100,@B);
+    VALUES(3,1,@DemoDate,10,11,9,10,100,@B);
   UPDATE dbo.DailyPrice SET ClosePrice=10.5
     OUTPUT deleted.ClosePrice,inserted.ClosePrice INTO @L3
-    WHERE DatasetId=3 AND StockId=1 AND TradeDate='20250102';
+    WHERE DatasetId=3 AND StockId=1 AND TradeDate=@DemoDate;
   DELETE dbo.DailyPrice OUTPUT deleted.StockId,deleted.TradeDate,deleted.ClosePrice INTO @L4
-    WHERE DatasetId=3 AND StockId=1 AND TradeDate='20250102';
+    WHERE DatasetId=3 AND StockId=1 AND TradeDate=@DemoDate;
   SELECT 1 AS Step,'INSERT ImportBatch' AS Statement,CONCAT('BatchId=',BatchId,' Status=',Status) AS OutputClause FROM @L1
   UNION ALL SELECT 2,'INSERT DailyPrice',CONCAT('Stock=',StockId,' Date=',TradeDate,' Close=',InsertedClose) FROM @L2
   UNION ALL SELECT 3,'UPDATE DailyPrice',CONCAT('Close ',OldClose,' -> ',NewClose) FROM @L3
@@ -830,6 +837,11 @@ SELECT @Before AS Run1ForecastsBefore,@During AS Run1ForecastsInsideTransactionA
        (SELECT COUNT(*) FROM dbo.Prediction WHERE RunId=1) AS Run1ForecastsAfterRollback,
        (SELECT COUNT(*) FROM dbo.ImportBatch WHERE DatasetId=3) AS SandboxBatchesAfterRollback,
        (SELECT COUNT(*) FROM dbo.DailyPrice WHERE DatasetId=3) AS SandboxPricesAfterRollback;
+END TRY
+BEGIN CATCH
+  IF XACT_STATE()<>0 ROLLBACK;
+  THROW;
+END CATCH;
 ```
 
 **5. Giải thích JOIN / cấu trúc.** Không JOIN; mỗi lệnh DML dùng `OUTPUT … INTO @bảng` (bảng có trigger không cho `OUTPUT` trần — lỗi 334).
@@ -838,6 +850,7 @@ SELECT @Before AS Run1ForecastsBefore,@During AS Run1ForecastsInsideTransactionA
 
 **7. Kết quả thực tế.**
 
+Kết quả lịch sử trước khi sửa Q17, sandbox trống. Sau demo 03, Q17 chọn phiên trống và giữ nguyên dữ liệu đã nhập.
 *Tập kết quả 1:*
 
 | Step | Statement | OutputClause |
