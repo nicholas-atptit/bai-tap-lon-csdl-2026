@@ -49,5 +49,5 @@ Status|Tests
 ------|-----
 FAIL|6
 PASS|38
-Msg 51999, Level 16, State 1, Server homematepc, Line 4
+Msg 51999, Level 16, State 1, Server <redacted>, Line 4
 Validation failed; inspect TestResults

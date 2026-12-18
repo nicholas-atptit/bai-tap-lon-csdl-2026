@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt, json, os, re, subprocess, tempfile, time, traceback
 from pathlib import Path
 import pyodbc
+pyodbc.pooling = False  # before the very first test connection
 
 ROOT = Path(__file__).resolve().parents[2]
 SERVER = os.environ.get("MARKETLAB_SQL_SERVER", "localhost")

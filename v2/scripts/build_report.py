@@ -76,7 +76,7 @@ Bài toán cơ sở dữ liệu của đề tài là: **làm thế nào để m�
 Đóng góp về quản trị CSDL của bản V2 (so với bản V1 đã nộp, được giữ nguyên trong repo):
 
 1. **Kiểm toán bản V1** và sửa các lỗi đã tái hiện: 22 vấn đề, trong đó 9 được tái hiện trên một CSDL V1 cách ly, 10 xác nhận qua đọc mã, 3 chỉ phân tích mã (không được gọi là "đã xác nhận").
-2. **Toàn vẹn dữ liệu nhiều tầng:** khoá, khoá ngoại ghép, {V2I['check constraints']} ràng buộc CHECK, {V2I['triggers']} trigger set-based, mã lỗi riêng 51xxx; dự báo bất biến, universe theo thời điểm, sổ cái nhập liệu.
+2. **Toàn vẹn dữ liệu nhiều tầng:** khoá, khoá ngoại ghép, {V2I['check constraints']} ràng buộc CHECK, {V2I['triggers']} trigger set-based, mã lỗi riêng 51xxx; dự báo đã lưu không UPDATE được, universe theo thời điểm, sổ cái nhập liệu.
 3. **Một định nghĩa đánh giá duy nhất** (`fn_PredictionEvaluation(@AsOfDate)`), không dùng đồng hồ hệ thống, điểm NULL (không phải 0) cho dự báo chưa đủ điều kiện.
 4. **Lập trình CSDL có hợp đồng giao dịch** đã được đo trên engine (savepoint, trạng thái giao dịch hỏng, race condition, deadlock).
 5. **Kiểm thử có bằng chứng:** {len(TESTS)} bản ghi kiểm thử máy-đọc-được, oracle độc lập bằng Python, không có con số nhập tay.
@@ -263,7 +263,7 @@ Năm thủ tục: `usp_InsertDailyPrice`, `usp_AddPrediction`, `usp_GetModelPerf
 
 # 16. Trigger
 
-{V2I['triggers']} trigger, tất cả set-based (đọc toàn bộ `inserted`/`deleted`). Ví dụ — `tr_Prediction_Eligibility` chặn dự báo sai loại thị trường (51002) và mã không thuộc universe tại ngày gốc (51041); `tr_IndexMembership_Overlap` chặn hai khoảng hiệu lực chồng lấn của cùng một mã (51004). (Tính bất biến của dự báo — 51040 — nằm ở `tr_Prediction_Immutable`.)
+{V2I['triggers']} trigger, tất cả set-based (đọc toàn bộ `inserted`/`deleted`). Ví dụ — `tr_Prediction_Eligibility` chặn dự báo sai loại thị trường (51002) và mã không thuộc universe tại ngày gốc (51041); `tr_IndexMembership_Overlap` chặn hai khoảng hiệu lực chồng lấn của cùng một mã (51004). (Việc chặn UPDATE dự báo đã lưu — 51040 — nằm ở `tr_Prediction_Immutable`. Trigger này **chỉ chặn UPDATE**: DELETE không bị trigger chặn mà bị chặn bằng phân quyền — vai trò vận hành/phân tích/giám khảo không có quyền DELETE; chủ sở hữu thì xoá được. Đây là hạn chế đã nêu ở Mục 23.)
 
 ```sql
 {sql_block('02_constraints_indexes.sql', r'CREATE OR ALTER TRIGGER dbo\.tr_Prediction_Eligibility', 13)}
@@ -315,9 +315,17 @@ Phép đo: 1 000 000 dòng giá, 388 000 dự báo; `SET STATISTICS IO, TIME`; t
 * **Ba loại thiếu** (Q28): chưa quan sát, không kỳ vọng (không thuộc universe), thiếu thật — chỉ loại cuối là lỗ hổng dữ liệu.
 * **Hiệu chỉnh giá** cần lý do và được ghi `PriceCorrectionLog` (chỉ thêm).
 
+## Giao diện đối chiếu với SQL Server
+
+React gửi yêu cầu tới FastAPI cục bộ. GET /v1/overview đọc api.vw_Overview. Đối chiếu tổng số giá với COUNT_BIG(*) trên dbo.DailyPrice. Dự báo và hiệu năng dùng chung dbo.fn_PredictionEvaluation qua api.fn_Forecasts và dbo.fn_ModelPerformance. Giữ nguyên ngày đánh giá và dataset khi so sánh. Xem docs/UI_TO_SQL_MAP.md.
+
+Schema api thêm 7 view, 8 hàm trả bảng và 1 thủ tục trên 17 bảng lõi. Hai user WITHOUT LOGIN kế thừa quyền đọc và vận hành. FastAPI dùng EXECUTE AS rồi REVERT. HTTP chưa xác thực, chỉ dùng trên loopback.
+
+POST /v1/imports kiểm tra CSV, tính SHA-256 và ghi staging theo UUID. dbo.usp_ImportDailyPrices quản lý giao dịch. ABORT hoàn tác giá khi lỗi và ghi đợt FAILED riêng. SKIP giữ dòng hợp lệ. Xác minh qua sổ cái và đếm lại giá.
+
 # 21. Kiểm thử
 
-Một lần chạy đầy đủ trên SQL Server {ENG} {ED}, commit `{SHA}`: **{len(TESTS)} bản ghi** — """ + ", ".join(f"{TOT[s]} {s}" for s in ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"] if TOT[s]) + """.
+Kết quả lưu trữ, chỉ đại diện commit ghi ở đây. Xem FINAL_RELEASE_AUDIT.md cho bản tích hợp. Lần chạy trên SQL Server {ENG} {ED}, commit `{SHA}`: **{len(TESTS)} bản ghi** — """ + ", ".join(f"{TOT[s]} {s}" for s in ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"] if TOT[s]) + """.
 
 """ + md_table(["Nhóm", "Nội dung", "PASS", "Khác"], [
         (g, d, GRP[g]["PASS"], ", ".join(f"{GRP[g][s]} {s}" for s in GRP[g] if s != "PASS") or "—") for g, d in [
@@ -350,7 +358,7 @@ Hướng dẫn: `docs/DEMO_GUIDE.md`; tệp tổng hợp `demo/MASTER_DEMO.sql`.
 * Đồng thời: các cuộc đua lặp 8 lần chứng minh *bất biến*, không đo thông lượng; leo thang khoá dưới tải: NOT VERIFIED.
 * Benchmark cache ấm, một lần chạy mỗi cấu hình; chi phí ghi của chỉ mục không kết luận.
 * Sao lưu: chỉ full backup vào CSDL cô lập; point-in-time restore NOT VERIFIED; tệp `.bak` của lần chạy mẫu còn trong thư mục sao lưu của instance (cần dọn tay).
-* Bảo mật mức CSDL, chưa có TDE/RLS/Audit.
+* Bảo mật mức CSDL, chưa có TDE/RLS/Audit. Dự báo đã lưu chỉ được bảo vệ khỏi UPDATE bằng trigger; chống DELETE dựa vào phân quyền, nên chủ sở hữu CSDL (`db_owner`) vẫn xoá được.
 * Chuẩn hoá phân tích bằng tay; `DailyPrice` là ngoại lệ BCNF có chủ ý.
 * Nâng cấp từ lược đồ 12 bảng cũ chưa kiểm thử; không có downgrade.
 
@@ -421,11 +429,12 @@ def postprocess(docx: Path):
                 for p in c.paragraphs:
                     for r in p.runs:
                         r.font.size = Pt(9); r.font.bold = True if ri == 0 else r.font.bold
+    d.core_properties.last_modified_by = "Lương Minh Quân"
     d.save(str(docx))
 
 def pdf_via_word(docx: Path) -> Path:
     pdf = docx.with_suffix(".pdf")
-    ps = f"""$w=New-Object -ComObject Word.Application; $w.Visible=$false; $w.DisplayAlerts=0
+    ps = f"""$ErrorActionPreference='Stop'; $w=New-Object -ComObject Word.Application; $w.Visible=$false; $w.DisplayAlerts=0
 try {{ $d=$w.Documents.Open('{docx}'); foreach($t in $d.TablesOfContents){{ $t.Update() }}; $d.Fields.Update() | Out-Null; $d.SaveAs2('{pdf}',17); $d.Close(0) }} finally {{ $w.Quit() }}"""
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
     return pdf

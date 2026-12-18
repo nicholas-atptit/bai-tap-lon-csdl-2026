@@ -1,0 +1,43 @@
+:root { --bg:#f5f7fa; --card:#fff; --ink:#1b2430; --muted:#5b6778; --line:#d9dee7; --accent:#1f4e9c; --ok:#1d7a3a; --warn:#b26a00; --bad:#b3261e; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+.app { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; }
+.topbar { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding:18px 0 10px; flex-wrap:wrap; }
+.topbar h1 { margin:0; font-size:1.5rem; }
+.topbar small, .muted { color: var(--muted); }
+.dataset-pick { display:flex; gap:8px; align-items:center; }
+.tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:2px solid var(--line); margin-bottom:14px; }
+.tabs a { padding:8px 12px; text-decoration:none; color:var(--ink); border-radius:6px 6px 0 0; font-size:.93rem; }
+.tabs a[aria-current="page"] { background:var(--accent); color:#fff; }
+.tabs a:hover:not([aria-current]) { background:#e8edf5; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+.card-head { display:flex; justify-content:space-between; align-items:center; }
+h2 { margin:0 0 10px; font-size:1.1rem; } h3 { margin:14px 0 6px; font-size:1rem; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; margin:8px 0 12px; }
+.kpi { border:1px solid var(--line); border-radius:6px; padding:8px 10px; display:flex; flex-direction:column; }
+.kpi-label { font-size:.8rem; color:var(--muted); } .kpi strong { font-size:1.25rem; } .kpi small { color:var(--muted); }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th, td { border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+th { background:#eef2f8; position:sticky; top:0; } td.r { text-align:right; font-variant-numeric:tabular-nums; }
+.form-row { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; margin-bottom:10px; }
+.form-row label, fieldset label { display:flex; flex-direction:column; gap:3px; font-size:.85rem; }
+fieldset { border:1px solid var(--line); border-radius:6px; } fieldset label { flex-direction:row; align-items:center; gap:5px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+input, select, button { font:inherit; padding:5px 8px; border:1px solid #b5bfce; border-radius:5px; background:#fff; }
+button { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; } button:disabled { opacity:.5; cursor:not-allowed; }
+.pager { display:flex; gap:12px; align-items:center; margin-top:8px; }
+.pill { display:inline-block; padding:1px 8px; border-radius:10px; background:#e8edf5; font-size:.78rem; }
+.pill-eligible, .pill-ok, .pill-closed { background:#dcf3e3; color:var(--ok); } .pill-immature, .pill-beyondobserved, .pill-beyond, .pill-open { background:#fdf0d5; color:var(--warn); }
+.pill-gap, .pill-failed, .pill-missingoriginprice, .pill-missingtargetprice, .pill-notoutofsample { background:#fbe0de; color:var(--bad); }
+.error-box { border:1px solid var(--bad); background:#fdeceb; color:#611a15; border-radius:6px; padding:8px 12px; margin:8px 0; } .error-box p { margin:4px 0; }
+.ok-box { border:1px solid var(--ok); background:#edf8f0; border-radius:6px; padding:8px 12px; margin:8px 0; }
+.sql-source { border-left:4px solid var(--accent); background:#fff; padding:6px 12px; margin:0 0 14px; font-size:.84rem; }
+.sql-source p { margin:4px 0; } code { background:#eef2f8; padding:0 4px; border-radius:3px; margin-right:4px; font-size:.82rem; } code.obj { display:inline-block; margin:1px 4px 1px 0; } code.core { background:#f3f3f3; color:#555; }
+.chart { margin:12px 0; } .chart figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; } .chart h3 { margin:0; }
+.chart svg { width:100%; height:auto; background:#fbfcfe; border:1px solid var(--line); border-radius:6px; }
+.chart-legend { display:flex; gap:12px; font-size:.82rem; } .chart-legend i { display:inline-block; width:12px; height:3px; margin-right:4px; vertical-align:middle; }
+.chart-slider { display:flex; flex-direction:column; font-size:.85rem; } .chart-slider input { width:100%; }
+.chart-tooltip { display:flex; flex-wrap:wrap; gap:14px; font-size:.85rem; }
+footer { color:var(--muted); margin-top:20px; }
+@media (max-width: 700px) { .topbar { align-items:flex-start; } }

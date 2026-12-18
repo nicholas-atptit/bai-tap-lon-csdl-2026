@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import *
 
-SUITES = ["t_integrity", "t_eval", "t_proc", "t_import", "t_security", "t_conc", "t_migration", "t_queries", "t_demo", "t_legacy_v1", "t_docs"]
+SUITES = ["t_integrity", "t_eval", "t_proc", "t_import", "t_security", "t_conc", "t_migration", "t_queries", "t_demo", "t_legacy_v1", "t_app", "t_app_e2e", "t_docs"]
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--only", default=""); ap.add_argument("--keep", action="store_true")
@@ -15,7 +15,12 @@ def main():
     chosen = [s for s in SUITES if not a.only or s in a.only.split(",")]
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     outdir = ROOT / "v2" / "evidence" / "runs" / stamp
-    rec = Recorder("marketlab-v2", outdir)
+    if not chosen:
+        ap.error("No matching suite")
+    try:
+        rec = Recorder("marketlab-v2", outdir)
+    except pyodbc.Error as e:
+        sys.exit(f"BLOCKED SQL Server preflight SQLSTATE {e.args[0]}")
     t0 = time.time()
     db, rc, out = deploy_v2("main")
     (outdir).mkdir(parents=True, exist_ok=True)
@@ -48,7 +53,7 @@ def main():
     for r in rec.results:
         if r["status"] != "PASS":
             print(f"  {r['status']} {r['test_id']}: expected={str(r['expected'])[:90]} actual={str(r['actual'])[:90]} {r['error'][:200]}")
-    sys.exit(1 if any(r["status"] == "FAIL" for r in rec.results) else 0)
+    sys.exit(1 if any(r["status"] in ("FAIL", "BLOCKED") or (r["status"] == "NOT RUN" and r["test_id"] != "CONC-20") for r in rec.results) else 0)
 
 if __name__ == "__main__":
     main()

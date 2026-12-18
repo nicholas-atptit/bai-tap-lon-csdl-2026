@@ -54,6 +54,20 @@ def run_all(rec: Recorder, ctx: dict):
         r2, o2 = run_demo("03_import_ledger.sql", label="03_import_ledger_rerun.sql")
         rec.check("DEMO-03b", G, "Import demo is RE-RUNNABLE: second run exits 0; the SKIP import now reports the 2 good rows as already present (0 accepted, 2 present, 4 rejected)",
                   (0, True), lambda: (r2, re.search(r"\|CLOSED\|6\|0\|2\|4", o2) is not None), "demo_outputs/03_import_ledger_rerun.txt")
+        from t_queries import QUERIES, run_sets
+        def after_import():
+            db = connect(name)
+            try:
+                snapshot = lambda: (rows(db, "SELECT * FROM dbo.DailyPrice WHERE DatasetId=3 ORDER BY StockId,TradeDate"),
+                                    scalar(db, "SELECT COUNT(*) FROM dbo.ImportBatch WHERE DatasetId=3"))
+                before = snapshot()
+                result = run_sets(db, next(q["sql"] for q in QUERIES if q["id"] == "Q17"))
+                return (len(before[0]) > 0, [r[0] for r in result[0]["rows"]],
+                        tuple(result[1]["rows"][0]) == (129, 0, 129, before[1], len(before[0])),
+                        before == snapshot(), scalar(db, "SELECT @@TRANCOUNT"))
+            finally:
+                db.close()
+        rec.check("DEMO-03c", G, "Q17 preserves imported prices after demo 03", (True, [1,2,3,4], True, True, 0), after_import)
         r, o = run_demo("04_transactions.sql")
         rec.check("DEMO-04a", G, "Transaction demo: procedure error leaves state 1 and work 1 survives; trigger error dooms (-1) then ROLLBACK; procedure pre-check keeps state 1; nothing persists",
                   (0, ["51012; XACT_STATE=1", "51041; XACT_STATE=-1", "51041; XACT_STATE=1"], True, True), lambda: (r, re.findall(r"error (\d+; XACT_STATE=-?\d)", o), "Work1StillThere|Close_\n---------------|------\n1|20.500000" in o.replace("\r", ""), "AfterRollback\n-------------\n0" in o.replace("\r", "")), "demo_outputs/04_transactions.txt")

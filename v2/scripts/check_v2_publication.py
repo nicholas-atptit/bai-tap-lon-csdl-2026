@@ -2,7 +2,7 @@
 Checks: (1) V1 files byte-identical to the baseline commit; (2) no secrets / private absolute paths / credentials in tracked V2 text;
 (3) no forbidden binary/db/env files; (4) the public sample is synthetic only; (5) no oversized file; (6) generated files are in sync."""
 from __future__ import annotations
-import argparse, json, re, subprocess, sys
+import argparse, os, json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,12 +20,12 @@ SECRET = [
 ]
 PRIVATE_PATH = [r"[A-Za-z]:\\Users\\", r"/home/[a-z]+/", r"O:\\btl csdl", r"\\\\[A-Za-z0-9_-]+\\[A-Za-z0-9$_-]+"]
 FORBIDDEN_EXT = {".bak", ".mdf", ".ldf", ".ndf", ".env", ".pfx", ".pem", ".key", ".db", ".sqlite", ".mlflow"}
-TEXT_EXT = {".sql", ".py", ".md", ".json", ".csv", ".txt", ".ps1", ".mmd", ".svg", ".yml", ".yaml", ".html"}
+TEXT_EXT = {".sql", ".py", ".md", ".json", ".csv", ".txt", ".ps1", ".mmd", ".svg", ".yml", ".yaml", ".html", ".tsx", ".ts", ".css", ".lock", ".log", ".js", ".toml"}
 MAX_BYTES = 25 * 1024 * 1024
 SELF = Path(__file__).resolve()
 
 def sh(*args):
-    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, check=True)
 
 def tracked_v2():
     r = sh("git", "ls-files", "v2")
@@ -42,24 +42,50 @@ def main():
     (bad if changed else ok).append(f"V1 files byte-identical to {a.base[:8]}" + (": CHANGED -> " + "; ".join(changed[:5]) if changed else ""))
     dirty = [l for l in sh("git", "status", "--porcelain", "--", ".", ":(exclude)v2").stdout.splitlines() if l]
     (bad if dirty else ok).append("no uncommitted change outside v2/" + (": " + "; ".join(dirty[:5]) if dirty else ""))
-    files = [f for f in tracked_v2() if f.is_file()]
+    files = [ROOT / p for p in sh("git","ls-files","-co","--exclude-standard").stdout.splitlines()]
+    if not files or not all(f.is_file() and not f.is_symlink() for f in files):
+        raise SystemExit("Missing or linked release file")
     # 2/3/5 -- content scan
     findings = []; ext_bad = []; big = []
     for f in files:
         rel = f.relative_to(ROOT).as_posix()
-        if f.suffix.lower() in FORBIDDEN_EXT or f.name.lower() in (".env", "credentials.json"):
+        if any(x in f.parts for x in ("node_modules",".venv","__pycache__","dist")) or f.name.lower().startswith(".env") or f.suffix.lower() in FORBIDDEN_EXT or f.name.lower() in (".env", "credentials.json"):
             ext_bad.append(rel)
         if f.stat().st_size > MAX_BYTES:
             big.append(rel)
         if f.suffix.lower() in TEXT_EXT and f.resolve() != SELF:
             try: txt = f.read_text(encoding="utf-8-sig", errors="replace")
-            except OSError: continue
+            except OSError: raise
             for pat, what in SECRET:
                 if re.search(pat, txt): findings.append(f"{rel}: {what}")
             if not rel.startswith("v2/evidence/") and not rel.startswith("v2/tests/") and not rel.startswith("v2/scripts/"):
                 for pat in PRIVATE_PATH:
                     m = re.search(pat, txt)
                     if m: findings.append(f"{rel}: private path ({m.group(0)[:30]})")
+    # 2b -- machine/account identifiers of whoever runs the gate (evidence included; Office containers unzipped). Natural-language words are not flagged:
+    #       the account name only counts in path/e-mail/domain form; the host/domain name counts anywhere (case-insensitive).
+    ident = []
+    host_like = [v for v in {os.environ.get("COMPUTERNAME", ""), os.environ.get("USERDOMAIN", "")} if len(v) > 2]
+    user = os.environ.get("USERNAME", "")
+    pats_id = [re.compile(r"\b" + re.escape(h) + r"\b", re.I) for h in host_like]
+    if len(user) > 2: pats_id.append(re.compile(r"(?:[\\/]|@)" + re.escape(user) + r"\b|\b" + re.escape(user) + r"@", re.I))
+    pats_id.append(re.compile(r"\bServer ([A-Za-z0-9_-]+), Line \d+", re.I))   # SQL Server error text names the host; evidence must show <redacted>
+    for f in files:
+        rel = f.relative_to(ROOT).as_posix(); suf = f.suffix.lower()
+        if f.resolve() == SELF: continue
+        blobs = []
+        if suf in TEXT_EXT or suf == ".log": blobs = [f.read_text(encoding="utf-8-sig", errors="replace")]
+        elif suf in (".docx", ".pptx"):
+            import zipfile
+            with zipfile.ZipFile(f) as z: blobs = [z.read(n).decode("utf-8", "replace") for n in z.namelist() if n.endswith((".xml", ".rels"))]
+        for b in blobs:
+            if suf in (".docx", ".pptx"):
+                for pat, what in SECRET:
+                    if re.search(pat, b): findings.append(f"{rel}: {what} in Office XML")
+            for p in pats_id:
+                m = p.search(b)
+                if m and not (p.pattern.startswith(r"\bServer") and m.group(1).lower() in ("<redacted>", "redacted")): ident.append(f"{rel}: host/account identifier"); break
+    (bad if ident else ok).append("no host/account identifiers of the build machine in any repository file (evidence and Office XML included)" + (": " + "; ".join(sorted(set(ident))[:8]) if ident else ""))
     (bad if findings else ok).append("no secrets / private paths in deliverables" + (": " + "; ".join(findings[:8]) if findings else ""))
     (bad if ext_bad else ok).append("no forbidden file types" + (": " + "; ".join(ext_bad[:8]) if ext_bad else ""))
     (bad if big else ok).append(f"no file over {MAX_BYTES // 1048576} MB" + (": " + "; ".join(big) if big else ""))
@@ -76,12 +102,12 @@ def main():
     realish = [p.name for p in csvs if not (p.parent.name == "sample")]
     (bad if realish else ok).append("only sample CSVs are published under v2/data" + (f": {realish}" if realish else ""))
     # 6 -- generated files in sync
-    for script in ("build_v2.py", "build_queries.py"):
+    for script in ("build_v2.py", "build_queries.py", "build_sql_map.py"):
         r = subprocess.run([sys.executable, str(V2 / "scripts" / script), "--check"], capture_output=True, text=True)
         (ok if r.returncode == 0 else bad).append(f"{script} --check" + ("" if r.returncode == 0 else ": " + (r.stdout + r.stderr)[-200:]))
     for l in ok: print("PASS ", l)
     for l in bad: print("FAIL ", l)
-    print(f"\n{len(ok)} passed, {len(bad)} failed ({len(files)} V2 files scanned)")
+    print(f"\n{len(ok)} passed, {len(bad)} failed ({len(files)} repository files scanned)")
     return 1 if bad else 0
 
 if __name__ == "__main__":

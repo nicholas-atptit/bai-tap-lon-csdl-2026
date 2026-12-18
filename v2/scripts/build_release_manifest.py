@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; V2 = ROOT / "v2"; OUT = V2 / "RELEASE_MANIFEST.md"
-PURPOSE = {"sql": "SQL triển khai (đánh số, + all_in_one.sql sinh tự động)", "migrations": "V1 → V2", "data": "dữ liệu MÔ PHỎNG", "queries": "ngân hàng truy vấn",
+PURPOSE = {"app": "SQL API, FastAPI và React", "sql": "SQL triển khai (đánh số, + all_in_one.sql sinh tự động)", "migrations": "V1 → V2", "data": "dữ liệu MÔ PHỎNG", "queries": "ngân hàng truy vấn",
            "demo": "kịch bản demo SSMS", "tests": "bộ kiểm thử", "scripts": "bộ sinh/benchmark/kiểm tra", "docs": "tài liệu", "report": "báo cáo học thuật",
            "slides": "bài trình bày", "evidence": "bằng chứng (kết quả thật)", "diagrams": "sơ đồ", "": "tệp gốc của v2"}
 
@@ -16,7 +16,7 @@ def git(*a):
 
 def files():
     names = set(git("ls-files", "--cached", "--others", "--exclude-standard", "--", "v2").splitlines())
-    return sorted(n for n in names if n != "v2/RELEASE_MANIFEST.md" and (ROOT / n).is_file())
+    return sorted(n for n in names if n != "v2/RELEASE_MANIFEST.md")
 
 def build() -> str:
     head = git("rev-parse", "HEAD").strip(); branch = git("branch", "--show-current").strip(); base = "c8f7c3924594e8b135e4f02a7548a9bdddcd8a38"
@@ -37,7 +37,7 @@ def build() -> str:
 
 if __name__ == "__main__":
     text = build()
-    if "--check" in sys.argv:
+    if "--check" in sys.argv or "--verify" in sys.argv:
         cur = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
         # compare the file table only (the header line names HEAD, which legitimately moves at commit time)
         body = lambda s: [l for l in s.splitlines() if l.startswith("| `")]

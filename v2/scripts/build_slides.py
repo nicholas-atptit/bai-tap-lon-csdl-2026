@@ -96,12 +96,12 @@ def build():
                 "Kiểm toán V1: 22 vấn đề — 9 tái hiện, 10 xác nhận qua đọc mã, 3 chỉ phân tích mã",
                 f"Toàn vẹn nhiều tầng: {R.V2I['foreign keys']} khoá ngoại, {R.V2I['check constraints']} CHECK, {R.V2I['triggers']} trigger set-based, mã lỗi riêng 51xxx",
                 "Một định nghĩa đánh giá duy nhất: fn_PredictionEvaluation(@AsOfDate) — không dùng đồng hồ hệ thống; NULL, không phải 0",
-                f"{len(R.TESTS)} bản ghi kiểm thử có bằng chứng, oracle độc lập bằng Python"], size=24, gap=14)
+                f"{len(R.TESTS)} bản ghi kiểm thử lưu trữ, oracle độc lập bằng Python"], size=24, gap=14)
     s = new("Yêu cầu chức năng, phạm vi và nguồn dữ liệu", n); n += 1
     table(s, ["Nhu cầu", "Cách đáp ứng"], [
         ("Giá của nhiều dataset không trộn lẫn", "Dataset (đơn vị, cơ sở điều chỉnh, quyền) + khoá (DatasetId, StockId, TradeDate)"),
         ("Mã thuộc chỉ số tại ngày D", "IndexMembership theo khoảng hiệu lực + fn_IndexMembersAsOf"),
-        ("Dự báo không đổi, chấm đúng thời điểm", "Trigger bất biến 51040; fn_PredictionEvaluation"),
+        ("Dự báo không đổi, chấm đúng thời điểm", "Trigger chặn UPDATE dự báo (51040); fn_PredictionEvaluation"),
         ("Nhập liệu truy vết được", "ImportBatch (SHA-256), ImportReject, PriceCorrectionLog"),
         ("Phân quyền", "3 vai trò; thử bằng EXECUTE AS")], 1.5, 3.4, 30.8, [11, 19], 15, 1.5)
     tb(s, 1.5, 13.4, 30.8, 3.5, "Nguồn dữ liệu: chỉ dữ liệu MÔ PHỎNG (DEMO01–DEMO08). Dữ liệu nghiên cứu thật bị giữ lại: quyền phân phối chưa xác lập. Mười kho nghiên cứu chỉ được đọc ở mức khái niệm — không chép mã hay dữ liệu.", 17, False, RED)
@@ -164,10 +164,16 @@ def build():
     rows28 = [r for r in R.QOUT["Q28"][-1]["rows"] if r[0] == "SYNTHETIC_DEMO_V2_ALT"]
     table(s, ["Loại ô (dataset 2)", "Số ô"], [(r[1], r[2]) for r in rows28], 1.5, 3.4, 15, [9, 3], 14, 1.2)
     bullets(s, ["Q28: ba loại thiếu — chưa quan sát, không kỳ vọng, thiếu thật", "Chỉ MISSING_IN_UNIVERSE là lỗ hổng dữ liệu", "Thiếu ≠ 0; NULL ba giá trị; NOT IN với NULL (Q18)", "Mỗi giá truy được nguồn: Q25 → ImportBatch (SHA-256)", "9 lý do loại khi nhập; ABORT hoặc SKIP"], x=17.2, y=3.4, w=15, h=12, size=16, gap=8)
-    s = new("Kết quả kiểm thử và trình diễn", n); n += 1
+    s = new("Đối chiếu giao diện với SQL Server", n); n += 1
+    bullets(s, ["React → FastAPI → schema api → 17 bảng lõi",
+                "Lớp api thêm 7 view, 8 hàm trả bảng và 1 thủ tục",
+                "Tổng quan gọi /v1/overview. Đối chiếu api.vw_Overview với COUNT_BIG(*) trên dbo.DailyPrice.",
+                "CSV → SHA-256 → staging → usp_ImportDailyPrices. ABORT hoàn tác giá và lưu đợt FAILED.",
+                "Hai user WITHOUT LOGIN, EXECUTE AS và REVERT. HTTP chưa xác thực, chỉ demo cục bộ."], size=22, gap=12)
+    s = new("Kiểm thử theo bằng chứng lưu trữ", n); n += 1
     grp = [(g, R.GRP[g]["PASS"], ", ".join(f"{R.GRP[g][st]} {st}" for st in R.GRP[g] if st != "PASS") or "—") for g in ["DEP", "INT", "EVAL", "PROC", "IMP", "SEC", "CONC", "MIG", "QRY", "DEMO", "COMPAT", "DOCS"] if g in R.GRP]
     table(s, ["Nhóm", "PASS", "Khác"], grp, 1.5, 3.2, 17, [4, 3, 8], 12, 0.85)
-    bullets(s, [f"Tổng {len(R.TESTS)} bản ghi: " + ", ".join(f"{R.TOT[k]} {k}" for k in ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"] if R.TOT[k]),
+    bullets(s, [f"Commit {R.SHA} • {len(R.TESTS)} bản ghi: " + ", ".join(f"{R.TOT[k]} {k}" for k in ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"] if R.TOT[k]),
                 f"44 test V1 chạy nguyên văn: {R.COMPAT_UNCHANGED} PASS, {R.COMPAT_NA} NOT APPLICABLE có giải thích",
                 f"SQL Server {R.ENG}; commit {R.SHA}", "Demo SSMS: integrity · SQL phức tạp · giao dịch · đúng thời điểm · hai cửa sổ"], x=19.2, y=3.2, w=13.2, h=13, size=15, gap=8)
     s = new("Hạn chế — nói trước khi được hỏi", n); n += 1
@@ -180,10 +186,12 @@ def build():
                 f"Mọi con số có bằng chứng: {len(R.TESTS)} bản ghi kiểm thử, benchmark, kết quả truy vấn thực", "Giới hạn được công khai; những gì chưa kiểm chứng được ghi NOT VERIFIED", "Cảm ơn thầy/cô và các bạn đã lắng nghe — xin mời đặt câu hỏi"], size=25, gap=16)
 
 def main():
-    SLD = R.V2 / "slides"; SLD.mkdir(exist_ok=True); build(); pptx = SLD / "TRINH_BAY_MarketLab_V2.pptx"; prs.save(str(pptx)); print("pptx", pptx.stat().st_size, "slides", len(SLIDES))
+    SLD = R.V2 / "slides"; SLD.mkdir(exist_ok=True); build()
+    cp = prs.core_properties; cp.author = "Lương Minh Quân — B24DCKD070"; cp.last_modified_by = cp.author; cp.title = "MarketLab VN30 V2 — bài trình bày bảo vệ môn Cơ sở dữ liệu"; cp.comments = "Dữ liệu mô phỏng; không phải khuyến nghị đầu tư"
+    pptx = SLD / "TRINH_BAY_MarketLab_V2.pptx"; prs.save(str(pptx)); print("pptx", pptx.stat().st_size, "slides", len(SLIDES))
     if "--pptx-only" in sys.argv: return
     pdf = pptx.with_suffix(".pdf")
-    ps = f"""$p=New-Object -ComObject PowerPoint.Application
+    ps = f"""$ErrorActionPreference='Stop'; $p=New-Object -ComObject PowerPoint.Application
 try {{ $d=$p.Presentations.Open('{pptx}',$true,$false,$false); $d.SaveAs('{pdf}',32); $d.Close() }} finally {{ $p.Quit() }}"""
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True); print("pdf", pdf.stat().st_size)
 

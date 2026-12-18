@@ -1,0 +1,17 @@
+[project]
+name = "marketlab-v2-api"
+version = "2.1.0"
+description = "FastAPI read/import layer over the MarketLab V2 SQL Server database (all data comes from SQL objects; no file/cloud data source)."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34",
+  "pyodbc>=5.2",
+  "python-multipart>=0.0.20",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28", "playwright>=1.55"]
+
+[tool.uv]
+package = false

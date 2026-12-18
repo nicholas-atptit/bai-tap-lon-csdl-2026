@@ -35,6 +35,8 @@ def build(outputs):
               "**4. T-SQL.**", "", "```sql", q["sql"].strip("\n"), "```", "", f"**5. Giải thích JOIN / cấu trúc.** {n['joins']}", ""]
         last = sets[-1]
         L += [f"**6. Lược đồ kết quả.** {len(last['columns'])} cột: `" + "`, `".join(last["columns"]) + f"` — {len(last['rows'])} dòng.", "", "**7. Kết quả thực tế.**", ""]
+        if q["id"] == "Q17":
+            L.append("Kết quả lịch sử trước khi sửa Q17, sandbox trống. Sau demo 03, Q17 chọn phiên trống và giữ nguyên dữ liệu đã nhập.")
         if len(sets) > 1:
             for i, s in enumerate(sets, 1): L += [f"*Tập kết quả {i}:*", "", md_table(s["columns"], s["rows"]), ""]
         elif not last["rows"]:
