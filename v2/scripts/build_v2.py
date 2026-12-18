@@ -183,6 +183,21 @@ def render_all_in_one() -> str:
         parts.append(f"-- FILE: {m}\n" + (SQL_DIR / m).read_text(encoding="utf-8-sig"))
     return "\n".join(parts) + "\nSET NOEXEC OFF;\n"
 
+MIG_DIR = ROOT / "v2" / "migrations"
+MIG_PLACEHOLDER = "CHANGE_ME_V1_DATABASE"
+
+def render_migration() -> str:
+    """head (pre-checks + step A1) + 01 (creates only the NEW tables) + step A2 + shared programmable modules + tail."""
+    def mod(name):
+        return (SQL_DIR / name).read_text(encoding="utf-8-sig").replace(DB_DEFAULT, MIG_PLACEHOLDER)
+    def mig(name):
+        return (MIG_DIR / name).read_text(encoding="utf-8-sig")
+    parts = [mig("V1_to_V2.head.sql"), "-- FILE: 01_create_tables.sql (only tables that do not exist yet are created)\n" + mod("01_create_tables.sql"), mig("V1_to_V2.stepA2.sql")]
+    for m in ("02_constraints_indexes.sql", "04_functions.sql", "05_views.sql", "06_stored_procedures.sql", "07_security.sql"):
+        parts.append(f"-- FILE: {m}\n" + mod(m))
+    parts.append(mig("V1_to_V2.tail.sql"))
+    return "\n".join(parts)
+
 def write_csvs(tables: dict) -> dict:
     OUT_DATA.mkdir(parents=True, exist_ok=True)
     files = {}
@@ -212,6 +227,8 @@ def main():
         aio = (b"\xef\xbb\xbf" + render_all_in_one().encode("utf-8"))
         if (SQL_DIR / "all_in_one.sql").read_bytes() != aio:
             print("DIFF: all_in_one.sql"); ok = False
+        if (MIG_DIR / "V1_to_V2.sql").read_bytes() != b"\xef\xbb\xbf" + render_migration().replace("\r\n", "\n").encode("utf-8"):
+            print("DIFF: migrations/V1_to_V2.sql"); ok = False
         if json.loads((OUT_DATA / "tables.json").read_text(encoding="utf-8")) != json.loads(json.dumps(tables)):
             print("DIFF: data/sample/tables.json"); ok = False
         print("PASS: committed generated files match the builder" if ok else "FAIL")
@@ -219,6 +236,7 @@ def main():
     write_csvs(tables)
     write_text(SQL_DIR / "03_insert_sample_data.sql", data_sql, True)
     write_text(SQL_DIR / "all_in_one.sql", render_all_in_one(), True)
+    write_text(MIG_DIR / "V1_to_V2.sql", render_migration(), True)
     print({k: len(v) for k, v in tables.items()})
 
 if __name__ == "__main__":

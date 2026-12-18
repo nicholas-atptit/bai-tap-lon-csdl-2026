@@ -1,12 +1,13 @@
 -- 06 - Stored procedures. TRANSACTION CONTRACT (each write procedure repeats it in its header):
 --   * Called with no open transaction  -> the procedure owns BEGIN/COMMIT; any failure rolls back everything it did.
 --   * Called inside a caller transaction -> it SAVEs a savepoint. A failure raised by the procedure itself (validation, conflict, key
---     violation) rolls back to the savepoint and the caller's transaction stays usable (XACT_STATE()=1). A failure raised from a TRIGGER
---     or a deadlock dooms the transaction (XACT_STATE()=-1): the caller MUST ROLLBACK. The procedures therefore re-check every trigger
---     rule BEFORE their first write, so rule violations surface as clean, recoverable errors.
---   * SET XACT_ABORT is OFF on purpose: XACT_ABORT ON dooms the transaction on ANY error and makes savepoints useless (verified, see
---     v2/docs/TRANSACTIONS_CONCURRENCY.md).
-USE [MarketLabV2_Demo];
+--     violation) rolls back to the savepoint and the caller's transaction stays usable (XACT_STATE()=1, earlier caller work kept).
+--     A failure raised from a TRIGGER (or any error while the CALLER has SET XACT_ABORT ON) cannot be recovered: inside the caller's
+--     TRY...CATCH it leaves XACT_STATE()=-1 (the caller MUST ROLLBACK); without TRY...CATCH the engine already rolled back the WHOLE
+--     transaction, earlier caller work included. The procedures therefore re-check every trigger rule BEFORE their first write, so
+--     rule violations surface as clean, recoverable errors.
+--   * SET XACT_ABORT is OFF on purpose: XACT_ABORT ON dooms the transaction on ANY error and makes savepoints useless (measured on
+--     SQL Server 17.0, see v2/docs/TRANSACTIONS_CONCURRENCY.md and tests PROC-17..PROC-22).USE [MarketLabV2_Demo];
 GO
 -- Insert one OHLCV observation. Idempotent for an identical repeat, error for a conflicting repeat.
 -- Correcting an existing value needs @AllowUpdate=1 AND a @Reason; the old and new values are written to PriceCorrectionLog.

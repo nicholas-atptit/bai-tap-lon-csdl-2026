@@ -1,0 +1,467 @@
+{
+ "suite": "marketlab-v2",
+ "engine": {
+  "version": "17.0.1165.4",
+  "edition": "Standard Developer Edition (64-bit)",
+  "level": "RTM",
+  "master_compat": 170,
+  "auth": "Windows integrated (trusted connection)",
+  "os": "nt/Windows-11-10.0.26300-SP0",
+  "tool": "pyodbc 5.x + sqlcmd (ODBC Driver 18)"
+ },
+ "commit_sha": "6418ab46cb20",
+ "summary": {
+  "FAIL": 4,
+  "PASS": 14
+ },
+ "results": [
+  {
+   "test_id": "IMP-01",
+   "group": "IMP",
+   "description": "Valid file: batch CLOSED with counters 4/4/0/0, 4 prices stamped with that BatchId, staging rows consumed",
+   "expected": [
+    null,
+    [
+     "CLOSED",
+     4,
+     4,
+     0,
+     0,
+     "CSV_STAGING",
+     1
+    ],
+    4,
+    4,
+    0
+   ],
+   "actual": null,
+   "status": "FAIL",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": "ProgrammingError: ('42000', \"[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Incorrect syntax near the keyword 'IS'. (156) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Statement(s) could not be prepared. (8180)\")\nTraceback (most recent call last):\n  File \"O:\\btl csdl\\repo\\v2\\tests\\common.py\", line 130, in check\n    actual = fn()\n  File \"O:\\btl csdl\\repo\\v2\\tests\\t_import.py\", line 35, in happy\n    b = rows(c, \"SELECT Status,RowsReceived,RowsAccepted,RowsAlreadyPresent,RowsRejected,SourceKind,FinishedAt IS NOT NULL FROM dbo.ImportBatch WHERE BatchId=?\", bid)[0]\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"O:\\btl csdl\\repo\\v2\\tests\\common.py\", line 41, in rows\n    cur = c.cursor(); cur.execute(sql, *args)\n                      ~~~~~~~~~~~^^^^^^^^^^^^\npyodbc.ProgrammingError: ('42000', \"[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Incorrect syntax near the keyword 'IS'. (156) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Statement(s) could not be prepared. (8180)\")\n"
+  },
+  {
+   "test_id": "IMP-02",
+   "group": "IMP",
+   "description": "Ledger reconciles with the data for every batch (vw_ImportBatchSummary.LedgerMatchesData)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-03",
+   "group": "IMP",
+   "description": "Re-importing identical rows from a differently-checksummed file is idempotent: all 4 AlreadyPresent, 0 new rows",
+   "expected": [
+    null,
+    [
+     "CLOSED",
+     4,
+     0,
+     4,
+     0
+    ],
+    4,
+    1
+   ],
+   "actual": [
+    null,
+    [
+     "CLOSED",
+     4,
+     0,
+     4,
+     0
+    ],
+    4,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-04",
+   "group": "IMP",
+   "description": "The same SHA-256 cannot be imported twice into one dataset: error 51052, nothing loaded, the refused attempt is itself recorded as FAILED",
+   "expected": [
+    51052,
+    [
+     "FAILED",
+     1
+    ],
+    0,
+    1
+   ],
+   "actual": null,
+   "status": "FAIL",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": "ProgrammingError: ('42000', \"[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Incorrect syntax near the keyword 'IS'. (156) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Statement(s) could not be prepared. (8180)\")\nTraceback (most recent call last):\n  File \"O:\\btl csdl\\repo\\v2\\tests\\common.py\", line 130, in check\n    actual = fn()\n  File \"O:\\btl csdl\\repo\\v2\\tests\\t_import.py\", line 49, in same_sha\n    b = rows(c, \"SELECT Status,FailureReason IS NOT NULL FROM dbo.ImportBatch WHERE BatchId=?\", bid)[0]\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"O:\\btl csdl\\repo\\v2\\tests\\common.py\", line 41, in rows\n    cur = c.cursor(); cur.execute(sql, *args)\n                      ~~~~~~~~~~~^^^^^^^^^^^^\npyodbc.ProgrammingError: ('42000', \"[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Incorrect syntax near the keyword 'IS'. (156) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Statement(s) could not be prepared. (8180)\")\n"
+  },
+  {
+   "test_id": "IMP-05",
+   "group": "IMP",
+   "description": "A FAILED attempt does not block a later successful import of the same checksum",
+   "expected": [
+    51053,
+    null,
+    "FAILED",
+    "CLOSED"
+   ],
+   "actual": [
+    51053,
+    null,
+    "FAILED",
+    "CLOSED"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-06",
+   "group": "IMP",
+   "description": "ABORT mode: 11 bad rows each get their own reason code; the VALID row is NOT loaded (all-or-nothing); a FAILED ledger row with 11 rejects is committed",
+   "expected": [
+    51053,
+    {
+     "2": "UNKNOWN_TICKER",
+     "3": "BAD_DATE",
+     "4": "BAD_NUMBER",
+     "5": "BAD_NUMBER",
+     "6": "NEGATIVE_VOLUME",
+     "7": "OHLC_INVALID",
+     "8": "NOT_TRADING_DAY",
+     "9": "BEYOND_OBSERVED",
+     "10": "OHLC_INVALID",
+     "11": "BAD_NUMBER",
+     "12": "BAD_NUMBER"
+    },
+    [
+     "FAILED",
+     12,
+     0,
+     11
+    ],
+    0,
+    1
+   ],
+   "actual": [
+    51053,
+    {
+     "2": "UNKNOWN_TICKER",
+     "3": "BAD_DATE",
+     "4": "BAD_NUMBER",
+     "5": "BAD_NUMBER",
+     "6": "NEGATIVE_VOLUME",
+     "7": "OHLC_INVALID",
+     "8": "NOT_TRADING_DAY",
+     "9": "BEYOND_OBSERVED",
+     "10": "OHLC_INVALID",
+     "11": "BAD_NUMBER",
+     "12": "BAD_NUMBER"
+    },
+    [
+     "FAILED",
+     12,
+     0,
+     11
+    ],
+    0,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-07",
+   "group": "IMP",
+   "description": "SKIP mode: only the 1 valid row is loaded, 11 rejects recorded, counters reconcile 12 = 1 + 0 + 11",
+   "expected": [
+    null,
+    [
+     "CLOSED",
+     12,
+     1,
+     0,
+     11
+    ],
+    1,
+    11,
+    10.0
+   ],
+   "actual": [
+    null,
+    [
+     "CLOSED",
+     12,
+     1,
+     0,
+     11
+    ],
+    1,
+    11,
+    10.0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-08",
+   "group": "IMP",
+   "description": "Raw rejected record is kept verbatim for audit",
+   "expected": "ZZZZ99|2025-01-06|10|11|9|10|100",
+   "actual": "ZZZZ99|2025-01-06|10|11|9|10|100",
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-09",
+   "group": "IMP",
+   "description": "In-file duplicates: an exact copy counts AlreadyPresent (1 row stored); a same-key different-value pair rejects BOTH rows (CONFLICT_IN_FILE) and stores neither",
+   "expected": [
+    [
+     4,
+     1,
+     1,
+     2
+    ],
+    1,
+    [
+     "CONFLICT_IN_FILE",
+     "CONFLICT_IN_FILE"
+    ],
+    0
+   ],
+   "actual": [
+    [
+     4,
+     1,
+     1,
+     2
+    ],
+    1,
+    [
+     "CONFLICT_IN_FILE",
+     "CONFLICT_IN_FILE"
+    ],
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-10",
+   "group": "IMP",
+   "description": "A different value for an existing key is CONFLICT_EXISTING and never overwrites (stored close stays 10.5)",
+   "expected": [
+    [
+     0,
+     0,
+     1
+    ],
+    "CONFLICT_EXISTING",
+    10.5
+   ],
+   "actual": [
+    [
+     0,
+     0,
+     1
+    ],
+    "OHLC_INVALID",
+    10.5
+   ],
+   "status": "FAIL",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-11",
+   "group": "IMP",
+   "description": "Leading/trailing blanks around every field are tolerated",
+   "expected": [
+    null,
+    [
+     1
+    ]
+   ],
+   "actual": [
+    null,
+    [
+     1
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-12",
+   "group": "IMP",
+   "description": "Exactly 6 decimals are accepted and stored exactly",
+   "expected": [
+    null,
+    10.123456
+   ],
+   "actual": [
+    null,
+    10.123456
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-13",
+   "group": "IMP",
+   "description": "Calling inside a caller transaction is refused (51050) - the durable-ledger contract cannot be honoured there",
+   "expected": [
+    51050,
+    1
+   ],
+   "actual": [
+    51050,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-14",
+   "group": "IMP",
+   "description": "Parameter errors: bad/short/non-hex checksum, bad @OnReject, blank label, empty stage -> 51051; unknown dataset 51014",
+   "expected": {
+    "short sha": 51051,
+    "non-hex sha": 51051,
+    "bad OnReject": 51051,
+    "blank label": 51051,
+    "empty stage": 51051,
+    "unknown dataset": 51014
+   },
+   "actual": {
+    "short sha": 51051,
+    "non-hex sha": 51051,
+    "bad OnReject": 51051,
+    "blank label": 51051,
+    "empty stage": 51051,
+    "unknown dataset": 51014
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-15",
+   "group": "IMP",
+   "description": "An UPPER-case checksum is normalised to lower case (so case cannot defeat duplicate detection)",
+   "expected": [
+    null,
+    "9cba1c6593a62cf5e44b2d18a7331e5c20f715ca6f0fa66201ccb31392115e98"
+   ],
+   "actual": [
+    null,
+    "9cba1c6593a62cf5e44b2d18a7331e5c20f715ca6f0fa66201ccb31392115e98"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-16",
+   "group": "IMP",
+   "description": "A ledger row is never missing: every CSV attempt so far (success or failure) produced exactly one batch row; ledger reconciles with data",
+   "expected": [
+    0,
+    true
+   ],
+   "actual": [
+    0,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-17",
+   "group": "IMP",
+   "description": "Every stored price points to a batch of ITS OWN dataset (orphan/cross-dataset check)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "IMP-18",
+   "group": "IMP",
+   "description": "No staging rows linger after successful loads (only the refused/IMP-13/14 fixtures remain)",
+   "expected": true,
+   "actual": false,
+   "status": "FAIL",
+   "executed_at_utc": "2026-12-18T15:44:36+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  }
+ ]
+}

@@ -1,0 +1,625 @@
+{
+ "suite": "marketlab-v2",
+ "engine": {
+  "version": "17.0.1165.4",
+  "edition": "Standard Developer Edition (64-bit)",
+  "level": "RTM",
+  "master_compat": 170,
+  "auth": "Windows integrated (trusted connection)",
+  "os": "nt/Windows-11-10.0.26300-SP0",
+  "tool": "pyodbc 5.x + sqlcmd (ODBC Driver 18)"
+ },
+ "commit_sha": "6418ab46cb20",
+ "summary": {
+  "PASS": 25
+ },
+ "results": [
+  {
+   "test_id": "PROC-01",
+   "group": "PROC",
+   "description": "usp_InsertDailyPrice: new price lands in the standing MANUAL_ENTRY batch (created on first use, still OPEN)",
+   "expected": [
+    null,
+    1,
+    [
+     "MANUAL_ENTRY",
+     "OPEN",
+     1,
+     1,
+     0
+    ]
+   ],
+   "actual": [
+    null,
+    1,
+    [
+     "MANUAL_ENTRY",
+     "OPEN",
+     1,
+     1,
+     0
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-02",
+   "group": "PROC",
+   "description": "Identical repeat is an idempotent no-op counted as AlreadyPresent (1 row, 1 batch)",
+   "expected": [
+    null,
+    1,
+    [
+     2,
+     1,
+     1
+    ],
+    1
+   ],
+   "actual": [
+    null,
+    1,
+    [
+     2,
+     1,
+     1
+    ],
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-03",
+   "group": "PROC",
+   "description": "Conflicting repeat without @AllowUpdate is rejected (51012); stored value and log untouched",
+   "expected": [
+    51012,
+    10.0,
+    0
+   ],
+   "actual": [
+    51012,
+    10.0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-04",
+   "group": "PROC",
+   "description": "A correction needs a non-blank @Reason (51055, also for whitespace)",
+   "expected": [
+    51055,
+    51055,
+    10.0
+   ],
+   "actual": [
+    51055,
+    51055,
+    10.0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-05",
+   "group": "PROC",
+   "description": "Authorised correction updates the price AND writes old/new/reason to PriceCorrectionLog",
+   "expected": [
+    null,
+    10.5,
+    [
+     10.0,
+     10.5,
+     "Sua loi nhap tay"
+    ]
+   ],
+   "actual": [
+    null,
+    10.5,
+    [
+     10.0,
+     10.5,
+     "Sua loi nhap tay"
+    ]
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-06a",
+   "group": "PROC",
+   "description": "PriceCorrectionLog is append-only: UPDATE rejected (51047)",
+   "expected": 51047,
+   "actual": 51047,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-06b",
+   "group": "PROC",
+   "description": "PriceCorrectionLog is append-only: DELETE rejected (51047)",
+   "expected": 51047,
+   "actual": 51047,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-07",
+   "group": "PROC",
+   "description": "Invalid OHLCV (6 shapes + NULL) rejected with 51010; no price and no batch created",
+   "expected": {
+    "high<low": [
+     51010,
+     0,
+     0
+    ],
+    "zero open": [
+     51010,
+     0,
+     0
+    ],
+    "negative close": [
+     51010,
+     0,
+     0
+    ],
+    "low>open": [
+     51010,
+     0,
+     0
+    ],
+    "negative volume": [
+     51010,
+     0,
+     0
+    ],
+    "high<close": [
+     51010,
+     0,
+     0
+    ],
+    "null": [
+     51010
+    ]
+   },
+   "actual": {
+    "high<low": [
+     51010,
+     0,
+     0
+    ],
+    "zero open": [
+     51010,
+     0,
+     0
+    ],
+    "negative close": [
+     51010,
+     0,
+     0
+    ],
+    "low>open": [
+     51010,
+     0,
+     0
+    ],
+    "negative volume": [
+     51010,
+     0,
+     0
+    ],
+    "high<close": [
+     51010,
+     0,
+     0
+    ],
+    "null": [
+     51010
+    ]
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-08",
+   "group": "PROC",
+   "description": "Weekend (not in calendar) 51011; beyond ObservedThrough 51001; unknown stock/dataset 51014",
+   "expected": [
+    51011,
+    51001,
+    51014,
+    51014
+   ],
+   "actual": [
+    51011,
+    51001,
+    51014,
+    51014
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-09",
+   "group": "PROC",
+   "description": "A stock of another market is rejected 51001 as a RECOVERABLE error (transaction still usable)",
+   "expected": [
+    51001,
+    1
+   ],
+   "actual": [
+    51001,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-10",
+   "group": "PROC",
+   "description": "Citing a batch of another dataset, or a CLOSED batch, is rejected 51044",
+   "expected": [
+    51044,
+    51044
+   ],
+   "actual": [
+    51044,
+    51044
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-11",
+   "group": "PROC",
+   "description": "After the standing batch is closed the next manual insert opens a NEW batch (never writes into a sealed one)",
+   "expected": [
+    null,
+    2,
+    1
+   ],
+   "actual": [
+    null,
+    2,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-12",
+   "group": "PROC",
+   "description": "Caller transaction + procedure failure: only the procedure's work is undone, caller work A survives, XACT_STATE()=1, caller continues",
+   "expected": [
+    51012,
+    1,
+    1,
+    2
+   ],
+   "actual": [
+    51012,
+    1,
+    1,
+    2
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-13",
+   "group": "PROC",
+   "description": "A caller ROLLBACK removes the procedure's committed-looking work (nested tran semantics: inner COMMIT is not durable)",
+   "expected": 0,
+   "actual": 0,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-14",
+   "group": "PROC",
+   "description": "Own-transaction path: a failing usp_AddPrediction leaves NO residue (no orphan ForecastOrigin), @@TRANCOUNT=0",
+   "expected": [
+    51015,
+    0,
+    true
+   ],
+   "actual": [
+    51015,
+    0,
+    true
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-15",
+   "group": "PROC",
+   "description": "usp_AddPrediction: creates origin+prediction; identical repeat is a no-op (1 prediction, 1 origin); target is the 5th session",
+   "expected": [
+    null,
+    null,
+    1,
+    1,
+    "2025-01-09"
+   ],
+   "actual": [
+    null,
+    null,
+    1,
+    1,
+    "2025-01-09"
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-16",
+   "group": "PROC",
+   "description": "usp_AddPrediction rejects 10 invalid shapes with the right code; transaction stays usable and only the first valid forecast exists",
+   "expected": {
+    "different probability": 51015,
+    "wrong target": 51002,
+    "target<=origin": 51013,
+    "p>1": 51013,
+    "p<0": 51013,
+    "p NULL": 51013,
+    "origin in training period": 51002,
+    "origin not a session": 51002,
+    "unknown run": 51014,
+    "unknown stock": 51014,
+    "state": 1,
+    "origins": 1,
+    "preds": 1
+   },
+   "actual": {
+    "different probability": 51015,
+    "wrong target": 51002,
+    "target<=origin": 51013,
+    "p>1": 51013,
+    "p<0": 51013,
+    "p NULL": 51013,
+    "origin in training period": 51002,
+    "origin not a session": 51002,
+    "unknown run": 51014,
+    "unknown stock": 51014,
+    "state": 1,
+    "origins": 1,
+    "preds": 1
+   },
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-17",
+   "group": "PROC",
+   "description": "Point-in-time rule via the procedure: non-member stock rejected 51041 RECOVERABLY (state 1), no orphan origin",
+   "expected": [
+    51041,
+    1,
+    1
+   ],
+   "actual": [
+    51041,
+    1,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-17b",
+   "group": "PROC",
+   "description": "Caller TRY/CATCH, procedure-raised error (XACT_ABORT OFF): state 1 and the caller's earlier work is still visible",
+   "expected": [
+    51010,
+    1,
+    1
+   ],
+   "actual": [
+    51010,
+    1,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-18",
+   "group": "PROC",
+   "description": "Contrast: the SAME business rule enforced by the TRIGGER (raw INSERT) leaves the caller transaction DOOMED (XACT_STATE -1, nothing readable)",
+   "expected": [
+    51041,
+    -1,
+    null
+   ],
+   "actual": [
+    51041,
+    -1,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-18b",
+   "group": "PROC",
+   "description": "Without TRY/CATCH a trigger error rolls back the WHOLE caller transaction (prior work gone, @@TRANCOUNT 0)",
+   "expected": [
+    51045,
+    0,
+    0
+   ],
+   "actual": [
+    51045,
+    0,
+    0
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-19",
+   "group": "PROC",
+   "description": "Experiment: a procedure with XACT_ABORT ON, called inside a caller transaction: duplicate-key error leaves the caller DOOMED (-1); the savepoint rollback never ran",
+   "expected": [
+    2627,
+    -1,
+    null
+   ],
+   "actual": [
+    2627,
+    -1,
+    null
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-20",
+   "group": "PROC",
+   "description": "Counterpart XACT_ABORT OFF: error 2627, state 1; the procedure's own insert was rolled back to its savepoint, caller's prior work (1 batch) kept",
+   "expected": [
+    2627,
+    1,
+    1
+   ],
+   "actual": [
+    2627,
+    1,
+    1
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-21",
+   "group": "PROC",
+   "description": "usp_GetModelPerformance rejects inverted range, NULL AsOf and horizon 0 with 51016",
+   "expected": [
+    51016,
+    51016,
+    51016
+   ],
+   "actual": [
+    51016,
+    51016,
+    51016
+   ],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "PROC-99",
+   "group": "PROC",
+   "description": "Procedure tests left the database unchanged",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T15:43:26+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "6418ab46cb20",
+   "evidence_file": "",
+   "error": ""
+  }
+ ]
+}

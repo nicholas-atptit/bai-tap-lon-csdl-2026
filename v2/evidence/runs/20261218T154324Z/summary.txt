@@ -1,0 +1,27 @@
+PROC-01    PASS   usp_InsertDailyPrice: new price lands in the standing MANUAL_ENTRY batch (created on first use, still OPEN)
+PROC-02    PASS   Identical repeat is an idempotent no-op counted as AlreadyPresent (1 row, 1 batch)
+PROC-03    PASS   Conflicting repeat without @AllowUpdate is rejected (51012); stored value and log untouched
+PROC-04    PASS   A correction needs a non-blank @Reason (51055, also for whitespace)
+PROC-05    PASS   Authorised correction updates the price AND writes old/new/reason to PriceCorrectionLog
+PROC-06a   PASS   PriceCorrectionLog is append-only: UPDATE rejected (51047)
+PROC-06b   PASS   PriceCorrectionLog is append-only: DELETE rejected (51047)
+PROC-07    PASS   Invalid OHLCV (6 shapes + NULL) rejected with 51010; no price and no batch created
+PROC-08    PASS   Weekend (not in calendar) 51011; beyond ObservedThrough 51001; unknown stock/dataset 51014
+PROC-09    PASS   A stock of another market is rejected 51001 as a RECOVERABLE error (transaction still usable)
+PROC-10    PASS   Citing a batch of another dataset, or a CLOSED batch, is rejected 51044
+PROC-11    PASS   After the standing batch is closed the next manual insert opens a NEW batch (never writes into a sealed one)
+PROC-12    PASS   Caller transaction + procedure failure: only the procedure's work is undone, caller work A survives, XACT_STATE()=1, caller continues
+PROC-13    PASS   A caller ROLLBACK removes the procedure's committed-looking work (nested tran semantics: inner COMMIT is not durable)
+PROC-14    PASS   Own-transaction path: a failing usp_AddPrediction leaves NO residue (no orphan ForecastOrigin), @@TRANCOUNT=0
+PROC-15    PASS   usp_AddPrediction: creates origin+prediction; identical repeat is a no-op (1 prediction, 1 origin); target is the 5th session
+PROC-16    PASS   usp_AddPrediction rejects 10 invalid shapes with the right code; transaction stays usable and only the first valid forecast exists
+PROC-17    PASS   Point-in-time rule via the procedure: non-member stock rejected 51041 RECOVERABLY (state 1), no orphan origin
+PROC-17b   PASS   Caller TRY/CATCH, procedure-raised error (XACT_ABORT OFF): state 1 and the caller's earlier work is still visible
+PROC-18    PASS   Contrast: the SAME business rule enforced by the TRIGGER (raw INSERT) leaves the caller transaction DOOMED (XACT_STATE -1, nothing readable)
+PROC-18b   PASS   Without TRY/CATCH a trigger error rolls back the WHOLE caller transaction (prior work gone, @@TRANCOUNT 0)
+PROC-19    PASS   Experiment: a procedure with XACT_ABORT ON, called inside a caller transaction: duplicate-key error leaves the caller DOOMED (-1); the savepoint rollback never ran
+PROC-20    PASS   Counterpart XACT_ABORT OFF: error 2627, state 1; the procedure's own insert was rolled back to its savepoint, caller's prior work (1 batch) kept
+PROC-21    PASS   usp_GetModelPerformance rejects inverted range, NULL AsOf and horizon 0 with 51016
+PROC-99    PASS   Procedure tests left the database unchanged
+
+TOTAL {'PASS': 25}  elapsed 5s

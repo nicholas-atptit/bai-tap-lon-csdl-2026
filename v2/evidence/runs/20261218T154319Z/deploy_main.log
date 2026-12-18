@@ -1,0 +1,26 @@
+Changed database context to 'master'.
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Market: input 1 rows, inserted 1
+Industry: input 2 rows, inserted 2
+Stock: input 8 rows, inserted 8
+StockIndex: input 2 rows, inserted 2
+IndexMembership: input 17 rows, inserted 17
+Dataset: input 3 rows, inserted 3
+TradingDay: input 126 rows, inserted 126
+ImportBatch: input 2 rows, inserted 2
+DailyPrice: input 534 rows, inserted 534
+ForecastModel: input 2 rows, inserted 2
+TargetDefinition: input 1 rows, inserted 1
+ModelRun: input 4 rows, inserted 4
+ForecastOrigin: input 68 rows, inserted 68
+Prediction: input 482 rows, inserted 482
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Changed database context to 'MarketLabV2_t_261218224319_main'.
+Result|DatabaseName|SchemaVersion
+------|------------|-------------
+DEPLOY_COMPLETE|MarketLabV2_t_261218224319_main|2.0

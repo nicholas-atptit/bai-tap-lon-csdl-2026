@@ -1,0 +1,31 @@
+EVAL-01    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-01-15
+EVAL-02    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-01-31
+EVAL-03    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-02-10
+EVAL-04    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-02-19
+EVAL-05    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-12-31
+EVAL-06    PASS   vw_ModelPerformance (no clock) equals the independent evaluation bounded only by ObservedThrough
+EVAL-07    PASS   Every stored prediction has exactly ONE status at every AsOf (partition of 482 rows)
+EVAL-08    PASS   AsOf NULL: nothing is ELIGIBLE, every row is ASOF_MISSING (no silent evaluation)
+EVAL-09    PASS   Zero evaluable rows => metrics are NULL (never 0), coverage 0, ActualLabel NULL (never 0)
+EVAL-10    PASS   ActualLabel is NULL for every non-ELIGIBLE prediction and 0/1 for every ELIGIBLE one
+EVAL-11    PASS   fn_EligiblePredictions is exactly the ELIGIBLE subset of fn_PredictionEvaluation
+EVAL-12    PASS   Boundary scenario: p=0, p=1, p=threshold, zero return, missing origin, missing target (hand-computed)
+EVAL-13    PASS   Maturity: target 01-09 is IMMATURE at AsOf 01-08 and ELIGIBLE at 01-09 (inclusive); target beyond ObservedThrough is never evaluated
+EVAL-14    PASS   Scenario aggregate: 6 evaluated of 9 stored, 1 missing origin, 1 missing target, 1 beyond observed; accuracy/Brier/log-loss exact
+EVAL-15    PASS   fn_CalculateReturn: exact on the full price domain (no overflow), NULL on missing/zero/negative price
+EVAL-16    PASS   fn_CheckPredictionDirection: three-state sign match; NULL in -> NULL out
+EVAL-17    PASS   fn_IndexMembersAsOf: DEMOPIT membership differs by date (stock 5 absent in its gap, 7 leaves, 8 joins)
+EVAL-18    PASS   June-2026 VN30 snapshot view returns ZERO rows on the synthetic database (expected, no VN30 index exists)
+EVAL-19    PASS   vw_DatasetCoverage (dataset 2) equals the independent calendar x membership calculation: gaps vs out-of-window rows
+EVAL-20    PASS   Dataset-1 coverage is complete (35/35, no gaps) while dataset-2 has exactly 4 genuine missing sessions
+EVAL-21    PASS   usp_CompareModels scores runs 3 and 4 only on the common support (100 observations) and matches the independent calculation
+EVAL-22    PASS   Unequal own supports (106 vs 100) are reported next to the common count (100) - no silent unequal comparison
+EVAL-23    PASS   usp_CompareModels run-list parsing: blanks ok; empty tokens, duplicates, signs, decimals, hex, exponent, <2 runs, unknown run, mixed datasets all rejected with the right code
+EVAL-24    PASS   usp_CompareModels rejects an inverted date range and a NULL AsOf
+EVAL-25    PASS   usp_CompareModels with no common mature observation is an ERROR (51021), not an empty result
+EVAL-26    PASS   Two runs whose evaluable observations do not intersect raise 51021 (nothing is compared)
+EVAL-27    PASS   usp_GetModelPerformance: no run for that horizon is an ERROR (51017); unknown model likewise
+EVAL-28    PASS   usp_GetModelPerformance returns a row (NULL metrics, 0 evaluated) when nothing is mature - not an empty set
+EVAL-99    PASS   Evaluation tests left the database unchanged
+
+TOTAL {'PASS': 29}  elapsed 6s
