@@ -84,7 +84,7 @@ NOTES = {
  oral=("Vì sao điều kiện thành viên nằm trong JOIN?", "Vì tư cách thành viên phụ thuộc ngày; đặt ngoài sẽ làm lưới sai.")),
 "Q17": dict(biz="INSERT/UPDATE/DELETE với OUTPUT trong giao dịch có thể hoàn tác?", tables="ImportBatch, DailyPrice, Prediction", concepts="OUTPUT … INTO, DML, BEGIN TRAN / ROLLBACK",
  joins="Không JOIN; mỗi lệnh DML dùng `OUTPUT … INTO @bảng` (bảng có trigger không cho `OUTPUT` trần — lỗi 334).",
- meaning="Bước 1–4 cho thấy giá trị chèn, giá cũ → mới (10 → 10,5) và dòng bị xoá. Sau đó xoá hết 129 dự báo của run 1 ngay trong giao dịch (còn 0), rồi `ROLLBACK`: dự báo trở lại 129, lô và giá của sandbox về 0.",
+ meaning="Bước 1–4 cho thấy giá trị chèn, giá cũ → mới (10 → 10,5) và dòng bị xoá. Sau đó xoá hết 129 dự báo của run 1 ngay trong giao dịch (còn 0), rồi `ROLLBACK`: dự báo trở lại 129, lô và giá của sandbox trở lại số lượng ban đầu (0 trên bản mới, có thể khác 0 sau demo 03).",
  pitfall="BatchId là identity nên khác nhau giữa các lần chạy (kiểm thử khớp theo mẫu); identity đã cấp không được hoàn tác.",
  oral=("`ROLLBACK` có hoàn tác giá trị identity không?", "Không; số đã cấp bị bỏ qua, nên có thể có lỗ hổng trong dãy số.")),
 "Q18": dict(biz="NOT IN và NOT EXISTS khác nhau thế nào khi có NULL?", tables="Industry (và bảng biến)", concepts="NOT IN, NOT EXISTS, logic ba giá trị",

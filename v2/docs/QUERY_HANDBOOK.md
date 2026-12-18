@@ -866,7 +866,7 @@ Kết quả lịch sử trước khi sửa Q17, sandbox trống. Sau demo 03, Q1
 |---|---|---|---|---|
 | 129 | 0 | 129 | 0 | 0 |
 
-**8. Diễn giải.** Bước 1–4 cho thấy giá trị chèn, giá cũ → mới (10 → 10,5) và dòng bị xoá. Sau đó xoá hết 129 dự báo của run 1 ngay trong giao dịch (còn 0), rồi `ROLLBACK`: dự báo trở lại 129, lô và giá của sandbox về 0.
+**8. Diễn giải.** Bước 1–4 cho thấy giá trị chèn, giá cũ → mới (10 → 10,5) và dòng bị xoá. Sau đó xoá hết 129 dự báo của run 1 ngay trong giao dịch (còn 0), rồi `ROLLBACK`: dự báo trở lại 129, lô và giá của sandbox trở lại số lượng ban đầu (0 trên bản mới, có thể khác 0 sau demo 03).
 
 **9. Cạm bẫy.** BatchId là identity nên khác nhau giữa các lần chạy (kiểm thử khớp theo mẫu); identity đã cấp không được hoàn tác.
 

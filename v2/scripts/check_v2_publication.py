@@ -1,4 +1,4 @@
-"""V2 publication gate. Exit 0 only if every check passes. Run from anywhere:  python v2/scripts/check_v2_publication.py [--base c8f7c39]
+"""V2 publication gate. Exit 0 only if every check passes. Run from anywhere:  uv run --no-project --with pypdf==7.4.1 python v2/scripts/check_v2_publication.py [--base c8f7c39]
 Checks: (1) V1 files byte-identical to the baseline commit; (2) no secrets / private absolute paths / credentials in tracked V2 text;
 (3) no forbidden binary/db/env files; (4) the public sample is synthetic only; (5) no oversized file; (6) generated files are in sync."""
 from __future__ import annotations
@@ -75,13 +75,20 @@ def main():
         if f.resolve() == SELF: continue
         blobs = []
         if suf in TEXT_EXT or suf == ".log": blobs = [f.read_text(encoding="utf-8-sig", errors="replace")]
+        elif suf == ".pdf":
+            try:
+                from pypdf import PdfReader
+            except ImportError:
+                sys.exit("BLOCKED PDF scan requires pypdf (see clone_repro.py)")
+            pdf = PdfReader(f)
+            blobs = [str(pdf.metadata)] + [page.extract_text() for page in pdf.pages]
         elif suf in (".docx", ".pptx"):
             import zipfile
             with zipfile.ZipFile(f) as z: blobs = [z.read(n).decode("utf-8", "replace") for n in z.namelist() if n.endswith((".xml", ".rels"))]
         for b in blobs:
-            if suf in (".docx", ".pptx"):
+            if suf in (".docx", ".pptx", ".pdf"):
                 for pat, what in SECRET:
-                    if re.search(pat, b): findings.append(f"{rel}: {what} in Office XML")
+                    if re.search(pat, b): findings.append(f"{rel}: {what} in document")
             for p in pats_id:
                 m = p.search(b)
                 if m and not (p.pattern.startswith(r"\bServer") and m.group(1).lower() in ("<redacted>", "redacted")): ident.append(f"{rel}: host/account identifier"); break

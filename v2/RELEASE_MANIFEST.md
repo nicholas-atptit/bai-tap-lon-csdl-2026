@@ -1,6 +1,6 @@
 # RELEASE_MANIFEST — danh sách tệp của bản V2 kèm SHA-256
 
-* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `cd58af355d49`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
+* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `1f6a740ff541`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
 * Danh sách gồm mọi tệp theo dõi + chưa theo dõi nhưng không bị bỏ qua dưới `v2/`, trừ chính tệp này; sinh bằng `scripts/build_release_manifest.py` (`--check` so sánh với tệp hiện có).
 * Mã băm cho phép kiểm tra tệp đã nhận có đúng như đã phát hành; **không** chứng minh tác giả (không có chữ ký số).
 * Tệp V1 ở thư mục gốc repo **không** thuộc danh sách vì không bị sửa (byte-identical với `main`; test `COMPAT-00`).
@@ -105,7 +105,7 @@ Tổng: **172** tệp.
 | `docs/LIMITATIONS.md` | 3874 | `c49a3157043f2ade31fe91f36debccca10ef62fcd2f5c019b1b641dafe738a75` |
 | `docs/MIGRATION_GUIDE.md` | 3749 | `80aab99e65697081b302d94f4a1b17cc1787f3b878e7282116d2277e6327822b` |
 | `docs/NORMALIZATION_DESIGN.md` | 9408 | `0d481842bd87389bda6a477806079f2530e8615193514dcd3efda206d7952c6e` |
-| `docs/QUERY_HANDBOOK.md` | 81084 | `9cbdf44ad4dc6b78cb7f06d9447790f8346d7d7cc61ea919b921fa853b8f307f` |
+| `docs/QUERY_HANDBOOK.md` | 81167 | `34c77dd5d7f84a8a01c76e746cebf3ec27fd0bfbe37531598fd8973c00b8b668` |
 | `docs/RESEARCH_INTEGRATION_MATRIX.md` | 9223 | `eba0b8d2a01e3a534ab535edc0ac19084499c2770b5e5553fd912b66ff1f5d0b` |
 | `docs/SECURITY_GUIDE.md` | 6392 | `1538523dd0fceb50e1b147207d9201fd0488dfd193a52169cf168760e8af7358` |
 | `docs/TESTING.md` | 4198 | `70d35976c085800d6f8a41af0726c830b0b94d141e640549778d74d6bd4105cd` |
@@ -166,7 +166,7 @@ Tổng: **172** tệp.
 | Tệp | Byte | SHA-256 |
 |---|---|---|
 | `queries/query_bank_sql.py` | 23639 | `160944004028ec329b82763029b7bcb1490b2ebad572d041d988008ebb29f39e` |
-| `queries/query_notes.py` | 28897 | `692974f5c43dcb7170775d5668b512952d878cafdaf1c0ff3b9d178737ba4fbe` |
+| `queries/query_notes.py` | 28980 | `d20337ad0886861f90a448cf49380221b34f638395affca1485cf2e3dc49f063` |
 
 ## report — báo cáo học thuật (3 tệp)
 
@@ -193,8 +193,8 @@ Tổng: **172** tệp.
 | `scripts/build_slides.py` | 21729 | `26c9d47b3a0488fa365488c4fc5710ba05521d3132bff057e8e96b1f5612b26c` |
 | `scripts/build_sql_map.py` | 2244 | `08bc84d7e0986386e31ff2880a4795aff34f3ce5e3c5af9d8043333b23646803` |
 | `scripts/build_v2.py` | 17042 | `8a89d1b45118ea1e5787af87fa64300b8c7aef4cf1a84e4188d3afbfec642654` |
-| `scripts/check_v2_publication.py` | 7723 | `1d0b38737859c9fa7ca66a1156069c5c26e8ccf1a9e3b71560bd99a1d1449ea4` |
-| `scripts/clone_repro.py` | 5376 | `301c2e395650c3fbcf319a6f5b78cea9777eccfb9bf140629b01239905f46075` |
+| `scripts/check_v2_publication.py` | 8088 | `32c3e4c13a7a3daac70f28601d541ca7899ea86e85bc457a27359d5effb623dc` |
+| `scripts/clone_repro.py` | 5617 | `65fa592a493633bdb2295307bad52a4ae85dd598184fb07de24558d7fc693321` |
 | `scripts/deploy_scratch.ps1` | 1509 | `6b5f201ea1f30a4bbd1072621c6b705f48066ccfff0660b5e5ec6355f7ca6a1a` |
 | `scripts/object_inventory.py` | 2691 | `e9dc0a60c14f9cf4498025fefc5ad3b13a8866cdd55b8834297fd35e559b0187` |
 
@@ -226,11 +226,11 @@ Tổng: **172** tệp.
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
-| `tests/app_contract.py` | 2377 | `13bae599edcfa700d3710fa476c60ca6cc4464a45d3f02035a62bd1b9c47bddf` |
+| `tests/app_contract.py` | 2555 | `55fbc7015522439f9b602d92c2912ad4a74093e8dc093a121fbc13d4204eddd0` |
 | `tests/common.py` | 8750 | `49e3a186a82621c669fdd7ef66ddc75625c2faea69fd6d68fba97bb35faeadf5` |
 | `tests/independent_eval.py` | 4232 | `d9ea98cb18ab16690ae7ccfceaf2bfac92f292ab32200a7022df4b3831d8668d` |
 | `tests/run_suite.py` | 3054 | `eda11ec2bfab69a433dd9224b331beefd9be7c6a10fa59af7d3d546657cb0936` |
-| `tests/t_app.py` | 34655 | `08b625c381b6661be379141df35bb87caf7782b7a369ad8bd0f5ac3b6ab74286` |
+| `tests/t_app.py` | 34644 | `a7a80690a63e779a2e6bb2e566ef866fbd9e011524cd04d760ad45aa93bdb72e` |
 | `tests/t_app_e2e.py` | 23679 | `3cd18568ea4dcc7a0daff93bb34ea3a551e780435a2c74ffde0d8a224ad816db` |
 | `tests/t_conc.py` | 20361 | `565d4bc75cae57daa9dd8deea28ed7e06edb15a8ca0caf51db2aa001a03bc1dd` |
 | `tests/t_demo.py` | 11447 | `f149fc8a68155d9525892668337dc65d29150d4ba786c6d36b0afad6dd305ab3` |

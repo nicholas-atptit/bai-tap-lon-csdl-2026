@@ -35,6 +35,8 @@ class Contract(unittest.TestCase):
     def test_post(self):
         r = self.client.post("/v1/imports",headers={"Origin":"https://example.org"})
         self.assertEqual((r.status_code,r.json()["code"]),(403,"ORIGIN_DENIED"))
+        r = self.client.post("/v1/imports", data={"dataset_id":3}, files={"file":("x.csv",b"bad")})
+        self.assertEqual((r.status_code,r.json()["code"]),(422,"CSV_HEADER"))
     def test_errors(self):
         err = translate(Exception("[SQL Server]private (51052) (SQLExecDirectW)"))
         self.assertEqual((err.status,err.code),(409,"SQL_51052"))

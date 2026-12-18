@@ -237,7 +237,7 @@ def run_all(rec: Recorder, ctx: dict):
         b = r.json().get("batch") or {}
         rec.check("APP-28", G, "Import via the API: 201, 6 rows accepted into dataset 3, SHA-256 equals hashlib of the uploaded bytes (computed by the server), the path in the file name is stripped from the ledger label",
                   (201, 6, hashlib.sha256(raw).hexdigest(), "prices.csv", n0 + 6, "CLOSED"),
-                  lambda: (r.status_code, b.get("rows_accepted"), b.get("sha256"), scalar(d, "SELECT LEFT(SourceLabel,CHARINDEX(N' [',SourceLabel)-1) FROM dbo.ImportBatch WHERE BatchId=?", b.get("batch_id")), scalar(d, "SELECT COUNT(*) FROM dbo.DailyPrice WHERE DatasetId=3"), b.get("status")), "")
+                  lambda: (r.status_code, b.get("rows_accepted"), b.get("sha256"), scalar(d, "SELECT LEFT(SourceLabel,LEN(SourceLabel)-39) FROM dbo.ImportBatch WHERE BatchId=?", b.get("batch_id")), scalar(d, "SELECT COUNT(*) FROM dbo.DailyPrice WHERE DatasetId=3"), b.get("status")), "")
         sr = j("/v1/datasets/3/stocks/DEMO01/series")
         rec.check("APP-29", G, "The imported rows are visible in the series endpoint immediately (3 closes of 10.5) and the batch ledger reconciles with DailyPrice", (3, True),
                   lambda: (len([x for x in sr["items"] if x["ClosePrice"] == 10.5]), scalar(d, "SELECT LedgerMatchesData FROM dbo.vw_ImportBatchSummary WHERE BatchId=?", b.get("batch_id")) == 1), "")

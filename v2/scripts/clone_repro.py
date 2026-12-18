@@ -14,11 +14,14 @@ def run(cmd, cwd, timeout=1800):
     return p.returncode, (p.stdout + p.stderr)
 
 def redact(s, *paths):
-    for p in paths: s = s.replace(str(p), "<CLONE>").replace(str(p).replace("\\", "/"), "<CLONE>")
+    for p in (*paths, os.environ.get("UV_CACHE_DIR"), ROOT.parent, Path.home(), tempfile.gettempdir()):
+        if p:
+            for variant in (str(p),str(p).replace("\\","/")):
+                s = re.sub(re.escape(variant), "<LOCAL>", s, flags=re.I)
     for k in ("USERNAME", "COMPUTERNAME", "USERDOMAIN"):
         v = os.environ.get(k)
         if v and len(v) > 2: s = re.sub(re.escape(v), "<REDACTED>", s, flags=re.I)
-    return s
+    return re.sub(r"(?i)[A-Z]:[\\/][^\r\n]*", "<LOCAL>", s)
 
 def main():
     branch = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -39,7 +42,7 @@ def main():
     web = [npm, "--prefix", "v2/app/frontend"]
     checks = [("build_v2.py --check", py + ["python", "v2/scripts/build_v2.py", "--check"]), ("build_master_demo.py --check", py + ["python", "v2/scripts/build_master_demo.py", "--check"]),
               ("build_data_dictionary.py --check", py + ["python", "v2/scripts/build_data_dictionary.py", "--check"]), ("build_query_handbook.py --check", py + ["python", "v2/scripts/build_query_handbook.py", "--check"]),
-              ("check_v2_publication.py", py + ["python", "v2/scripts/check_v2_publication.py"])]
+              ("check_v2_publication.py", py + ["--with","pypdf==7.4.1","python", "v2/scripts/check_v2_publication.py"])]
     checks += [
         ("manifest SHA-256", py + ["python","v2/scripts/build_release_manifest.py","--verify"]),
         ("API contract", pyo + ["python","v2/tests/app_contract.py"]),
@@ -59,7 +62,7 @@ def main():
     res = {"timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "branch": branch, "source_head": head, "cloned_head": cloned,
            "source_tree_clean_under_v2": not dirty, "steps": steps, "suite": suite,
            "all_steps_exit_0": all(s["exit"] == 0 for s in steps) if steps else False,
-           "limits": "Same machine, same SQL Server instance/version, local clone (no network, no remote). Local execution only; not a different machine or a different engine version (NOT VERIFIED)."}
+           "limits": "Same machine, same SQL Server instance/version, local Git clone, dependencies via cache or registry. Local execution only; not a different machine or a different engine version (NOT VERIFIED)."}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     res["verified"] = not dirty and head == cloned and suite is not None and bool(suite["total"]) and res["all_steps_exit_0"]
     OUT.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
