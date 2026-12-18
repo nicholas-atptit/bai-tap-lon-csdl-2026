@@ -183,6 +183,8 @@ def render_all_in_one() -> str:
         parts.append(f"-- FILE: {m}\n" + (SQL_DIR / m).read_text(encoding="utf-8-sig"))
     return "\n".join(parts) + "\nSET NOEXEC OFF;\n"
 
+V1_CONSTRAINTS = ('CK_DailyPrice_OHLC', 'CK_DailyPrice_Positive', 'CK_DailyPrice_Volume', 'CK_Dataset_Basis', 'CK_Dataset_Kind', 'CK_ForecastOrigin_Dates', 'CK_IndexMembership_Dates', 'CK_ModelRun_C', 'CK_ModelRun_Class', 'CK_ModelRun_Dates', 'CK_ModelRun_Threshold', 'CK_Prediction_Probability', 'CK_Target_Horizon', 'CK_Target_Output', 'CK_Target_Rule', 'FK_DailyPrice_Stock', 'FK_DailyPrice_TradingDay', 'FK_Dataset_Market', 'FK_ForecastOrigin_Run', 'FK_IndexMembership_Index', 'FK_IndexMembership_Stock', 'FK_ModelRun_Dataset', 'FK_ModelRun_Model', 'FK_ModelRun_Target', 'FK_Prediction_ForecastOrigin', 'FK_Prediction_Run', 'FK_Prediction_Stock', 'FK_StockIndex_Market', 'FK_Stock_Industry', 'FK_Stock_Market', 'FK_TradingDay_Dataset', 'PK_DailyPrice', 'PK_Dataset', 'PK_ForecastModel', 'PK_ForecastOrigin', 'PK_IndexMembership', 'PK_Industry', 'PK_Market', 'PK_ModelRun', 'PK_Prediction', 'PK_Stock', 'PK_StockIndex', 'PK_TargetDefinition', 'PK_TradingDay', 'UQ_Dataset_Code', 'UQ_ForecastModel_Code', 'UQ_Industry_Code', 'UQ_Market_Code', 'UQ_ModelRun_Code', 'UQ_StockIndex_Code', 'UQ_Stock_MarketTicker', 'UQ_TargetDefinition_Code', 'UQ_Target_Definition')
+
 MIG_DIR = ROOT / "v2" / "migrations"
 MIG_PLACEHOLDER = "CHANGE_ME_V1_DATABASE"
 
@@ -191,7 +193,7 @@ def render_migration() -> str:
     def mod(name):
         return (SQL_DIR / name).read_text(encoding="utf-8-sig").replace(DB_DEFAULT, MIG_PLACEHOLDER)
     def mig(name):
-        return (MIG_DIR / name).read_text(encoding="utf-8-sig")
+        return (MIG_DIR / name).read_text(encoding="utf-8-sig").replace("@@V1_CONSTRAINT_VALUES@@", ",".join(f"(N'{n}')" for n in V1_CONSTRAINTS))
     parts = [mig("V1_to_V2.head.sql"), "-- FILE: 01_create_tables.sql (only tables that do not exist yet are created)\n" + mod("01_create_tables.sql"), mig("V1_to_V2.stepA2.sql")]
     for m in ("02_constraints_indexes.sql", "04_functions.sql", "05_views.sql", "06_stored_procedures.sql", "07_security.sql"):
         parts.append(f"-- FILE: {m}\n" + mod(m))

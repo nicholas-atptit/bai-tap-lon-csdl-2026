@@ -95,13 +95,14 @@ BEGIN
  IF EXISTS(SELECT 1 FROM dbo.Stock s JOIN dbo.Dataset d ON d.DatasetId=@DatasetId
   WHERE s.StockId=@StockId AND (s.MarketId<>d.MarketId OR s.IsSynthetic<>CASE WHEN d.DataKind='SYNTHETIC' THEN 1 ELSE 0 END))
   THROW 51002,N'Du bao sai thi truong hoac loai du lieu.',1;
- IF @UniverseIndexId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.IndexMembership WHERE IndexId=@UniverseIndexId AND StockId=@StockId AND @OriginDate BETWEEN ValidFrom AND ValidTo)
-  THROW 51041,N'Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).',1;
+ -- Order matters for the caller: calendar / out-of-sample / horizon (51002) is the more fundamental rule and is reported BEFORE the universe rule (51041).
  DECLARE @Derived date=(SELECT TradeDate FROM(SELECT TradeDate,ROW_NUMBER() OVER(ORDER BY TradeDate) AS rn FROM dbo.TradingDay
    WHERE DatasetId=@DatasetId AND TradeDate>@OriginDate) q WHERE rn=@Horizon);
  IF @OriginDate<=@ValidationEnd OR NOT EXISTS(SELECT 1 FROM dbo.TradingDay WHERE DatasetId=@DatasetId AND TradeDate=@OriginDate)
   OR @Derived IS NULL OR @Derived<>@TargetDate
   THROW 51002,N'Du bao sai lich phien, horizon, pham vi hoac khong ngoai mau.',1;
+ IF @UniverseIndexId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.IndexMembership WHERE IndexId=@UniverseIndexId AND StockId=@StockId AND @OriginDate BETWEEN ValidFrom AND ValidTo)
+  THROW 51041,N'Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).',1;
  DECLARE @Own bit=CASE WHEN @@TRANCOUNT=0 THEN 1 ELSE 0 END;
  BEGIN TRY
   IF @Own=1 BEGIN TRANSACTION; ELSE SAVE TRANSACTION PredictionSave;

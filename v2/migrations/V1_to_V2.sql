@@ -15,6 +15,7 @@ GO
 DECLARE @v nvarchar(50)=(SELECT CONVERT(nvarchar(50),value) FROM sys.extended_properties WHERE class=0 AND name=N'MarketLabSchema');
 DECLARE @s nvarchar(50)=(SELECT CONVERT(nvarchar(50),value) FROM sys.extended_properties WHERE class=0 AND name=N'MarketLabDeployState');
 DECLARE @v1tables int=(SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0 AND name IN(N'Market',N'Industry',N'Stock',N'Dataset',N'TradingDay',N'DailyPrice',N'StockIndex',N'IndexMembership',N'ForecastModel',N'TargetDefinition',N'ModelRun',N'ForecastOrigin',N'Prediction'));
+DECLARE @miss nvarchar(1800)=(SELECT STRING_AGG(CONVERT(nvarchar(max),x.n),N', ') FROM (VALUES (N'CK_DailyPrice_OHLC'),(N'CK_DailyPrice_Positive'),(N'CK_DailyPrice_Volume'),(N'CK_Dataset_Basis'),(N'CK_Dataset_Kind'),(N'CK_ForecastOrigin_Dates'),(N'CK_IndexMembership_Dates'),(N'CK_ModelRun_C'),(N'CK_ModelRun_Class'),(N'CK_ModelRun_Dates'),(N'CK_ModelRun_Threshold'),(N'CK_Prediction_Probability'),(N'CK_Target_Horizon'),(N'CK_Target_Output'),(N'CK_Target_Rule'),(N'FK_DailyPrice_Stock'),(N'FK_DailyPrice_TradingDay'),(N'FK_Dataset_Market'),(N'FK_ForecastOrigin_Run'),(N'FK_IndexMembership_Index'),(N'FK_IndexMembership_Stock'),(N'FK_ModelRun_Dataset'),(N'FK_ModelRun_Model'),(N'FK_ModelRun_Target'),(N'FK_Prediction_ForecastOrigin'),(N'FK_Prediction_Run'),(N'FK_Prediction_Stock'),(N'FK_StockIndex_Market'),(N'FK_Stock_Industry'),(N'FK_Stock_Market'),(N'FK_TradingDay_Dataset'),(N'PK_DailyPrice'),(N'PK_Dataset'),(N'PK_ForecastModel'),(N'PK_ForecastOrigin'),(N'PK_IndexMembership'),(N'PK_Industry'),(N'PK_Market'),(N'PK_ModelRun'),(N'PK_Prediction'),(N'PK_Stock'),(N'PK_StockIndex'),(N'PK_TargetDefinition'),(N'PK_TradingDay'),(N'UQ_Dataset_Code'),(N'UQ_ForecastModel_Code'),(N'UQ_Industry_Code'),(N'UQ_Market_Code'),(N'UQ_ModelRun_Code'),(N'UQ_StockIndex_Code'),(N'UQ_Stock_MarketTicker'),(N'UQ_TargetDefinition_Code'),(N'UQ_Target_Definition')) x(n) WHERE NOT EXISTS(SELECT 1 FROM sys.objects o WHERE o.name=x.n AND o.type IN('PK','UQ','F','C')));
 IF @v=N'2.0' AND ISNULL(@s,N'COMPLETE')=N'COMPLETE'
 BEGIN
     PRINT N'Database da la MarketLab 2.0: khong co gi can lam.';
@@ -33,6 +34,11 @@ END
 ELSE IF EXISTS(SELECT 1 FROM sys.triggers WHERE is_ms_shipped=0 AND is_disabled=1)
 BEGIN
     RAISERROR(N'Co trigger nghiep vu bi tat. Bat lai truoc khi migrate.',16,1);
+    SET NOEXEC ON;
+END
+ELSE IF @miss IS NOT NULL
+BEGIN
+    RAISERROR(N'Schema 1.0 bi thay doi: thieu rang buoc goc: %s. Khong migrate.',16,1,@miss);
     SET NOEXEC ON;
 END
 ELSE
@@ -756,13 +762,14 @@ BEGIN
  IF EXISTS(SELECT 1 FROM dbo.Stock s JOIN dbo.Dataset d ON d.DatasetId=@DatasetId
   WHERE s.StockId=@StockId AND (s.MarketId<>d.MarketId OR s.IsSynthetic<>CASE WHEN d.DataKind='SYNTHETIC' THEN 1 ELSE 0 END))
   THROW 51002,N'Du bao sai thi truong hoac loai du lieu.',1;
- IF @UniverseIndexId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.IndexMembership WHERE IndexId=@UniverseIndexId AND StockId=@StockId AND @OriginDate BETWEEN ValidFrom AND ValidTo)
-  THROW 51041,N'Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).',1;
+ -- Order matters for the caller: calendar / out-of-sample / horizon (51002) is the more fundamental rule and is reported BEFORE the universe rule (51041).
  DECLARE @Derived date=(SELECT TradeDate FROM(SELECT TradeDate,ROW_NUMBER() OVER(ORDER BY TradeDate) AS rn FROM dbo.TradingDay
    WHERE DatasetId=@DatasetId AND TradeDate>@OriginDate) q WHERE rn=@Horizon);
  IF @OriginDate<=@ValidationEnd OR NOT EXISTS(SELECT 1 FROM dbo.TradingDay WHERE DatasetId=@DatasetId AND TradeDate=@OriginDate)
   OR @Derived IS NULL OR @Derived<>@TargetDate
   THROW 51002,N'Du bao sai lich phien, horizon, pham vi hoac khong ngoai mau.',1;
+ IF @UniverseIndexId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.IndexMembership WHERE IndexId=@UniverseIndexId AND StockId=@StockId AND @OriginDate BETWEEN ValidFrom AND ValidTo)
+  THROW 51041,N'Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).',1;
  DECLARE @Own bit=CASE WHEN @@TRANCOUNT=0 THEN 1 ELSE 0 END;
  BEGIN TRY
   IF @Own=1 BEGIN TRANSACTION; ELSE SAVE TRANSACTION PredictionSave;

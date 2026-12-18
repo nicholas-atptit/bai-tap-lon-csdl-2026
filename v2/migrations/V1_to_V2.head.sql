@@ -15,6 +15,7 @@ GO
 DECLARE @v nvarchar(50)=(SELECT CONVERT(nvarchar(50),value) FROM sys.extended_properties WHERE class=0 AND name=N'MarketLabSchema');
 DECLARE @s nvarchar(50)=(SELECT CONVERT(nvarchar(50),value) FROM sys.extended_properties WHERE class=0 AND name=N'MarketLabDeployState');
 DECLARE @v1tables int=(SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0 AND name IN(N'Market',N'Industry',N'Stock',N'Dataset',N'TradingDay',N'DailyPrice',N'StockIndex',N'IndexMembership',N'ForecastModel',N'TargetDefinition',N'ModelRun',N'ForecastOrigin',N'Prediction'));
+DECLARE @miss nvarchar(1800)=(SELECT STRING_AGG(CONVERT(nvarchar(max),x.n),N', ') FROM (VALUES @@V1_CONSTRAINT_VALUES@@) x(n) WHERE NOT EXISTS(SELECT 1 FROM sys.objects o WHERE o.name=x.n AND o.type IN('PK','UQ','F','C')));
 IF @v=N'2.0' AND ISNULL(@s,N'COMPLETE')=N'COMPLETE'
 BEGIN
     PRINT N'Database da la MarketLab 2.0: khong co gi can lam.';
@@ -33,6 +34,11 @@ END
 ELSE IF EXISTS(SELECT 1 FROM sys.triggers WHERE is_ms_shipped=0 AND is_disabled=1)
 BEGIN
     RAISERROR(N'Co trigger nghiep vu bi tat. Bat lai truoc khi migrate.',16,1);
+    SET NOEXEC ON;
+END
+ELSE IF @miss IS NOT NULL
+BEGIN
+    RAISERROR(N'Schema 1.0 bi thay doi: thieu rang buoc goc: %s. Khong migrate.',16,1,@miss);
     SET NOEXEC ON;
 END
 ELSE
