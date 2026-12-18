@@ -351,9 +351,9 @@ Hướng dẫn: `docs/DEMO_GUIDE.md`; tệp tổng hợp `demo/MASTER_DEMO.sql`.
 
 # 23. Hạn chế và hướng phát triển
 
-**Hạn chế (đã được nêu trước, không phải bị hỏi mới nói):**
+**Phạm vi kiểm chứng**
 
-* Một instance, một máy, một phiên bản engine (SQL Server {ENG}); phiên bản khác **NOT VERIFIED**.
+* Một instance, một máy, một phiên bản engine (SQL Server """ + ENG + """); phiên bản khác **NOT VERIFIED**.
 * Dữ liệu mô phỏng; không có kết luận về thị trường thật; không phải khuyến nghị đầu tư.
 * Đồng thời: các cuộc đua lặp 8 lần chứng minh *bất biến*, không đo thông lượng; leo thang khoá dưới tải: NOT VERIFIED.
 * Benchmark cache ấm, một lần chạy mỗi cấu hình; chi phí ghi của chỉ mục không kết luận.

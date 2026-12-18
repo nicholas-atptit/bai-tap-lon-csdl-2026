@@ -1,3 +1,31 @@
+# Nghiệm thu tích hợp · 19/12/2026
+
+**BLOCKED trước phát hành.** Bảng này thay thế kết luận của các đợt cũ bên dưới. Tiếp quản từ c75b44eaa78912f42e715123b2d374a2ac4ff27b. Bản b2d02b8134d2ef9c3ab9ea10a5ef62284ef5da98 đã chạy thử trong clone cục bộ. SHA của mỗi lần chạy mới nằm trong summary.json cùng clone_sha. Chưa có commit nào được nghiệm thu đầy đủ.
+
+| Cổng | Trạng thái | Bằng chứng và giới hạn |
+|---|---|---|
+| Historical upstream baseline | PASS trong phạm vi đối chiếu | main c8f7c3924594e8b135e4f02a7548a9bdddcd8a38. Cả 8 file có tên máy vẫn công khai, giống từng byte với Git và SHA-256 trong v2/evidence/baseline_exceptions.json. Không sửa V1 hay lịch sử. |
+| V2 và mọi file ngoài ngoại lệ | PASS khi quét ứng viên | 12/12 kiểm tra. Trong clone riêng, thử đổi một byte của log V1 và thêm tên máy viết khác hoa thường vào file V2 đều bị từ chối. Đã khôi phục và xác minh cây sạch. Ngoại lệ chỉ dành cho định danh máy có sẵn trong 8 blob cố định. Phải quét lại sau khi dựng tài liệu mới. |
+| API cục bộ, web và tài liệu sinh tự động | PASS trên clone b2d02b8 | 5/5 kiểm tra hợp đồng, npm ci, Vitest 17/17, TypeScript, Vite, sáu bộ sinh và manifest. |
+| SQL và clone đầy đủ | BLOCKED | SQLSTATE 08001 trong tài khoản sandbox. Hai dịch vụ SQL đang chạy, Driver 18 có mặt. Không thay đổi xác thực, không mở database nghiên cứu. |
+| Kiểm thử cần database | NOT RUN | Kiểm tra DEMO-03c, APP-05/06, APP-41/42, E2E và toàn bộ các nhóm bằng results.json của lần chạy mới. Không gộp kết quả cũ. |
+| Office và duyệt trực quan | BLOCKED | COM 0x80070520. Chưa có PDF tích hợp hoặc ảnh giao diện chạy với SQL. Bản Office/PDF trong Git vẫn thuộc đợt lõi. |
+| Phạm vi loại trừ | NOT APPLICABLE chỉ khi có lý do trong từng bản ghi | Không nâng NOT RUN hoặc BLOCKED thành PASS. Chưa xác minh multi-instance, Availability Group, point-in-time restore, cache lạnh, edition khác và chuyển đổi từ 12 bảng. |
+
+## Chạy trong tài khoản Windows có quyền SQL
+
+Chạy từ PowerShell bằng Python 3, không cần thay đổi execution policy. Verify-Interactive.ps1 cũng dùng cùng bộ điều phối. Cần Git, uv, Python 3.14, npm, sqlcmd, Driver 18, Edge hoặc Chrome, Pandoc, Word và PowerPoint. Lần chuẩn bị cần cache hoặc quyền tải gói.
+
+~~~powershell
+python -X utf8 v2/scripts/verify_interactive.py
+~~~
+
+Lệnh trên chạy từ gốc repo. Thư mục MarketLab-Verification nằm cạnh repo và chứa LATEST.txt trỏ đến lần chạy riêng. Không công bố dữ liệu thô. Script kiểm tra HEAD sạch, clone, cài gói, chạy suite và benchmark trên database thử có GUID riêng, ghi scratch.jsonl, thu ảnh và soạn tài liệu trong clone khi cổng dữ liệu đạt. Thư mục pages chứa ảnh render để duyệt từng trang, không phải bằng chứng tự động đạt về bố cục. Xem summary.json, SUMMARY.md, SHA256SUMS, các log, clone/v2/evidence/runs và clone/v2/evidence/final. Không tự push.
+
+---
+
+## Hồ sơ lịch sử trước khi tách phạm vi công bố
+
 ## Ứng viên tích hợp V2.1 · chưa phát hành
 
 Lõi V2 giữ 17 bảng, 21 FK, 31 CHECK, 15 trigger và 3 role. Số view / thủ tục / hàm lần lượt là 4 / 4 / 3 ở V1, 6 / 5 / 6 ở lõi V2 và 13 / 6 / 14 sau khi cài schema api. Hai user WITHOUT LOGIN thuộc các role hiện có. Có 11 màn hình, nhập CSV qua staging và kiểm tra Q17 sau demo 03.

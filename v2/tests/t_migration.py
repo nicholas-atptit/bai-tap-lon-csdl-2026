@@ -121,8 +121,9 @@ def run_all(rec: Recorder, ctx: dict):
         # ------------------------------------------------------------ refusals
         def refuse_unrelated():
             n = new_db_name("migunrel"); cm = connect("master")
+            create_scratch(n)
             try:
-                create_scratch(n); cu = connect(n); run(cu, "CREATE TABLE dbo.Mine(x int); INSERT dbo.Mine VALUES(7)"); cu.close()
+                cu = connect(n); run(cu, "CREATE TABLE dbo.Mine(x int); INSERT dbo.Mine VALUES(7)"); cu.close()
                 rc, o = migrate(n); cu = connect(n); r = (rc != 0, scalar(cu, "SELECT COUNT(*) FROM sys.tables"), scalar(cu, "SELECT x FROM dbo.Mine"), "Khong phai database MarketLab 1.0" in o); cu.close(); return r
             finally:
                 cm.close()

@@ -90,12 +90,12 @@ def main():
     if web:
         run("vitest",npm+["test"])
         run("typescript-vite",npm+["run","build"])
-    if not sqlok:
+    odbcok = run("odbc",app+["-c","import sys;sys.path.insert(0,'v2/tests');from common import engine_info;print(engine_info())"],blocked=True)
+    if not sqlok or not odbcok:
+        steps["fresh_clone"]="BLOCKED"
         steps["regression"]="BLOCKED"
         return
-    if not run("odbc",app+["-c","import sys;sys.path.insert(0,'v2/tests');from common import engine_info;print(engine_info())"],blocked=True):
-        steps["regression"]="BLOCKED"
-        return
+    steps["fresh_clone"]="BLOCKED"
     ok = run("regression",app+["v2/tests/run_suite.py"])
     clean()
     runs = list((V2/"evidence/runs").glob("*/results.json"))
@@ -111,7 +111,7 @@ def main():
     require(result["commit_sha"]==sha[:12] and not git(CLONE,"status","--porcelain"),"Source drift or dirty regression")
     require(ok and set(report["specific"].values())=={"PASS"} and report["scratch_created"]>0,"Not all acceptance checks ran successfully")
     require(len(list((raw/"e2e_screens").glob("*.png")))>=13,"Missing E2E screenshots")
-    require(all(v=="PASS" for v in steps.values()),"Non-SQL gate failed")
+    require(all(v=="PASS" for k,v in steps.items() if k!="fresh_clone"),"Non-SQL gate failed")
     steps["fresh_clone"]="PASS"
     require(run("benchmark",app+["v2/scripts/benchmark.py","--scales","10k,100k,1m","--reps","5"]),"Benchmark failed")
     clean()
@@ -155,7 +155,10 @@ finally:
         steps.setdefault(key,"NOT RUN")
     save()
     clean()
-    files = [p for p in OUT.rglob("*") if p.is_file() and not {".git","node_modules","dist","__pycache__"}.intersection(p.parts) and p.name!="SHA256SUMS"]
+    files = []
+    for folder, dirs, names in os.walk(OUT):
+        dirs[:] = [n for n in dirs if n not in {".git","node_modules","dist","__pycache__"}]
+        files.extend(Path(folder)/n for n in names if n!="SHA256SUMS")
     (OUT/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(OUT).as_posix()+"\n" for p in sorted(files)),encoding="utf-8")
     print("Evidence:",OUT,report["release"],flush=True)
 sys.exit(0 if report["release"]=="PENDING VISUAL REVIEW" else 1)

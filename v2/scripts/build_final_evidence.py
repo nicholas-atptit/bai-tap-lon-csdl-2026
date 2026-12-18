@@ -29,6 +29,9 @@ def main():
     if not all((run / f).is_file() for f in COPY):
         sys.exit("missing evidence inputs")
     if any(r["status"] in ("FAIL","BLOCKED") or (r["status"]=="NOT RUN" and r["test_id"]!="CONC-20") for r in d["results"]): sys.exit("incomplete run")
+    for shot in ("overview", "import_ok"):
+        if not (run/"e2e_screens"/(shot+".png")).is_file():
+            sys.exit("missing current E2E capture")
     if FINAL.exists():   # replace only what this script writes; other evidence (object_inventory.json, clone_repro.json) is kept
         for p in FINAL.iterdir():
             if p.is_file() and (p.name in COPY or p.name == "SUMMARY.md"): p.unlink()
