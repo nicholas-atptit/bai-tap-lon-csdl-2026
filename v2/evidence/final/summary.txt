@@ -283,12 +283,13 @@ COMPAT-44  PASS   V1 test 'UNIQUE rejects duplicate code' passes unchanged on V2
 COMPAT-45  PASS   V1 test 'Views execute' passes unchanged on V2
 COMPAT-99  PASS   Matrix totals: 38 V1 tests pass unchanged, 6 superseded by documented contract changes, 0 unexplained
 COMPAT-98  PASS   The V1 business-query pack (Q01-Q16) still executes against V2 without error
-DOCS-01    FAIL   Every required document and figure exists (v2/docs)
+DOCS-01    PASS   Every required document and figure exists (v2/docs)
 DOCS-02    PASS   README.md, START_HERE.md, CHANGELOG.md exist at v2/
+DOCS-08    PASS   Report (DOCX+PDF), slides (PPTX+PDF), release manifest, master demo and curated evidence exist and are non-empty
 DOCS-04    PASS   ERD metadata equals the live schema: same tables, same columns per table, same foreign keys; every FK appears in logical.mmd
 DOCS-05    PASS   Every 5xxxx error code used in the programmable SQL is documented in ERROR_CODES.md
 DOCS-06    PASS   Object counts quoted in the docs (17 tables, 21 FKs, 15 triggers, 6 views, 5 procedures) equal the live database
 DOCS-07    PASS   No document makes a blanket BCNF claim, an investment claim, or an unqualified 'all gates pass'
 DOCS-03    PASS   Every test ID quoted in a document exists in this run's results (no doc cites a test that does not exist)
 
-TOTAL {'PASS': 284, 'NOT RUN': 1, 'NOT APPLICABLE': 6, 'FAIL': 1}  elapsed 81s
+TOTAL {'PASS': 286, 'NOT RUN': 1, 'NOT APPLICABLE': 6}  elapsed 75s

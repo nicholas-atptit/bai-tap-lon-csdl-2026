@@ -1,11 +1,11 @@
 # RELEASE_MANIFEST — danh sách tệp của bản V2 kèm SHA-256
 
-* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `3b9d886943a5`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
+* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `522fc282d3fb`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
 * Danh sách gồm mọi tệp theo dõi + chưa theo dõi nhưng không bị bỏ qua dưới `v2/`, trừ chính tệp này; sinh bằng `scripts/build_release_manifest.py` (`--check` so sánh với tệp hiện có).
 * Mã băm cho phép kiểm tra tệp đã nhận có đúng như đã phát hành; **không** chứng minh tác giả (không có chữ ký số).
 * Tệp V1 ở thư mục gốc repo **không** thuộc danh sách vì không bị sửa (byte-identical với `main`; test `COMPAT-00`).
 
-Tổng: **132** tệp.
+Tổng: **133** tệp.
 
 ## (gốc v2) — tệp gốc của v2 (4 tệp)
 
@@ -91,26 +91,26 @@ Tổng: **132** tệp.
 | `evidence/backup_restore/result.json` | 1701 | `78ed02066479f56bb99ef899bd8efc8319cad88264f409ad971708daab2f33bd` |
 | `evidence/benchmark/RESULTS.md` | 9702 | `d31581f11203b358a9f37aadbfc37ea3151677b9afa9c42d08e72db951cdd0ef` |
 | `evidence/benchmark/results.json` | 98334 | `15abb9e28915606b7b37eeeefe18778328d3f1e594e11959ae3d26aeb6044f8f` |
-| `evidence/final/SUMMARY.md` | 2029 | `5f5b45632543ecbac579ce06438c3a6bb354aad2766da5ea441854db985fd9b2` |
+| `evidence/final/SUMMARY.md` | 1858 | `d1d6f2a61b8e64af9bfad40274feac93260950a63cabc1d8e69f4a4f58305600` |
 | `evidence/final/demo_outputs/00_preflight.txt` | 1097 | `d3a777dbe95bccaf4dfd03af75772937f81942ef84a3a7b16d2c31dd02939dac` |
 | `evidence/final/demo_outputs/01_integrity.txt` | 1541 | `4f4da4e8e46d3065688bce792bde20cd816f1fa70b0147b3fb8ed5adfff4ce5a` |
 | `evidence/final/demo_outputs/02_pit_evaluation.txt` | 2361 | `2ddc7ff32c338ca0f151ef7de2462d58bfeb451120e08f2c6a2315badea4b658` |
 | `evidence/final/demo_outputs/03_import_ledger.txt` | 2059 | `0b39fbfe6070dd1f6950c9d0f2d9a42ce6415f4c08ae27d95dd0f545be0ef3ef` |
 | `evidence/final/demo_outputs/03_import_ledger_rerun.txt` | 2243 | `4a461b8f7001e2be5f80546895612d7973146e674c4c02cf2536f76d4d2ed1a4` |
 | `evidence/final/demo_outputs/04_transactions.txt` | 1022 | `a280dfa7e05b0ba7c44af488db6eed464dadd5c169f8cbba225b74ca68e3f31d` |
-| `evidence/final/demo_outputs/04b_session_A.txt` | 120 | `0c57bd2cce6df211b54a07e0e0f0577b3c84089cd91cf338450adde3b02e47a7` |
+| `evidence/final/demo_outputs/04b_session_A.txt` | 119 | `143426ce464d1747b94f822d7842700275e55b99cd76bfe129a07db70a151537` |
 | `evidence/final/demo_outputs/04c_session_B.txt` | 189 | `0ff915d9626bd2f6a6256672bc98a81e9a9fb1d69966ddac3cc170336a64728e` |
 | `evidence/final/demo_outputs/05_security.txt` | 769 | `78547092e7092a3842b22272f5d02ea340732f813e600e695e8fdb0ab98b7cdb` |
 | `evidence/final/demo_outputs/06_sql_complexity.txt` | 1706 | `eea945dc52ad13c4d2768a90b2c9723d32d80c40a26386d0b14bb4d68287f1fd` |
 | `evidence/final/demo_outputs/MASTER_DEMO.txt` | 9128 | `21f12cc45a7dd78e5c205496ecb477b12ea3b3a75bd248b6cb69d52deef02787` |
-| `evidence/final/deploy_main.log` | 1289 | `94c482ee004d8a94a4a24d5566395e618bafa220a9c9476abb09a11df33fb8dc` |
+| `evidence/final/deploy_main.log` | 1289 | `d7ce215a04e9e01f3e4f30591a31f7624f60f9b52e1c5aa1f644624085239488` |
 | `evidence/final/migration_schema_diff.json` | 214 | `ae676fed919c554023cb3fa4633321e15bea607a5e3153494d8957cc2dd0da72` |
 | `evidence/final/object_inventory.json` | 717 | `c177209f67f0c5f78061156100295b1c0b9bef0f712857474c65b503ef6f034e` |
 | `evidence/final/query_outputs.json` | 23501 | `effda27876f82cef01bbfb9d12d0a471c28d10518cd6647b8f5b43a47f0b2c69` |
-| `evidence/final/results.json` | 181708 | `5674db461a3d1eb21002d302f18b7e95e8bef251280d31bf4b9362b84e45f589` |
-| `evidence/final/summary.txt` | 33755 | `8350d70c43854a3f286bcc57b90a6dbb775814f431ca6ea8e311daf350b7eebe` |
-| `evidence/final/v1_queries_on_v2.log` | 11389 | `4e3e6b3c0f78780be0472398fb85696ac1cb1f1037200edd51b241ba163f9587` |
-| `evidence/final/v1_tests_on_v2.log` | 5080 | `089d68d75a8f177c4bdbef80c4dbc37e58fef4877aa029dd12c9e82cc75f88e0` |
+| `evidence/final/results.json` | 180310 | `748659408bd2814d87e703eb3b76a7a547a6dfe9886ec6166673d13086d2559b` |
+| `evidence/final/summary.txt` | 33876 | `0136b34578efeda2d03b3821b4a6deae1538fbe97704a21602166a8316e2f8b8` |
+| `evidence/final/v1_queries_on_v2.log` | 11389 | `5473cc587fa4ab941cbd3b9dc7aa7da443c5746da4c1a5522350756d7f4c6531` |
+| `evidence/final/v1_tests_on_v2.log` | 5080 | `65704843bf472d49c0eb44d6d0608ca900837a315d6d658799d5683eca4b6373` |
 
 ## migrations — V1 → V2 (4 tệp)
 
@@ -132,11 +132,11 @@ Tổng: **132** tệp.
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
-| `report/BAO_CAO.md` | 35448 | `8adacf233dc07d56f50558167fba4a4a90baa870825cdb9c536b45f606557e44` |
-| `report/BAO_CAO_MarketLab_V2.docx` | 848841 | `c8a3e07bdb77bf883f620194dab161c02ff40b6bce88b466b666a12389908e64` |
-| `report/BAO_CAO_MarketLab_V2.pdf` | 934597 | `bdabd1955f657887f4be312e071f6a4f7807de5cf153e4e1157bf37ed031a97b` |
+| `report/BAO_CAO.md` | 35471 | `1f230cffd1c37e3d1feb82fa8b3f704e709bfce413410d3def8d4b09585772d9` |
+| `report/BAO_CAO_MarketLab_V2.docx` | 848823 | `e7108d381bcfa10966908afc9b326fcc05940a59ff9f20d33fbe8571a088fda6` |
+| `report/BAO_CAO_MarketLab_V2.pdf` | 934361 | `f9baec71f1ca4f8d4a6fd15e429ddf95f18d4e10c334f328cdda54ecfe0a28b2` |
 
-## scripts — bộ sinh/benchmark/kiểm tra (15 tệp)
+## scripts — bộ sinh/benchmark/kiểm tra (16 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
@@ -153,6 +153,7 @@ Tổng: **132** tệp.
 | `scripts/build_slides.py` | 20797 | `4f4487af1335f48df56aa0abc2a5d1102f23c3f44c66a6a25bd6600fad6b8b13` |
 | `scripts/build_v2.py` | 17042 | `8a89d1b45118ea1e5787af87fa64300b8c7aef4cf1a84e4188d3afbfec642654` |
 | `scripts/check_v2_publication.py` | 5414 | `e1bafc4f3b606fe6c9a82bcd2e5f2c45681d1e826cffc1faba9e35c2480e527e` |
+| `scripts/clone_repro.py` | 4222 | `2b93c9df3479c0df55aa5dfd3c210c78dd58d4bf2eec0980827aa3dd6733fa92` |
 | `scripts/deploy_scratch.ps1` | 1509 | `6b5f201ea1f30a4bbd1072621c6b705f48066ccfff0660b5e5ec6355f7ca6a1a` |
 | `scripts/object_inventory.py` | 2691 | `e9dc0a60c14f9cf4498025fefc5ad3b13a8866cdd55b8834297fd35e559b0187` |
 
@@ -160,8 +161,8 @@ Tổng: **132** tệp.
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
-| `slides/TRINH_BAY_MarketLab_V2.pdf` | 881623 | `fea26158ad0b7171e9c1303dbd3de36569b76d4ef87f3f0a454030d7e8e54e15` |
-| `slides/TRINH_BAY_MarketLab_V2.pptx` | 718410 | `5cd9d0df947ef20bfbe6fc9545796837ee0a9036b789d60cc29a19b7838761a1` |
+| `slides/TRINH_BAY_MarketLab_V2.pdf` | 881585 | `86b81e2877583be44171a17b47143641ec310f25e297835fb031d7599351312d` |
+| `slides/TRINH_BAY_MarketLab_V2.pptx` | 718394 | `9fd513234f948c467d4e91103214dbd303f148761acb9c004e9e2b8a419d108f` |
 
 ## sql — SQL triển khai (đánh số, + all_in_one.sql sinh tự động) (12 tệp)
 
@@ -189,7 +190,7 @@ Tổng: **132** tệp.
 | `tests/run_suite.py` | 2788 | `13af1eccc6282cec58cf9edd89d3e9a34f63afd21c9821ab17e52bf51373df12` |
 | `tests/t_conc.py` | 20361 | `565d4bc75cae57daa9dd8deea28ed7e06edb15a8ca0caf51db2aa001a03bc1dd` |
 | `tests/t_demo.py` | 10535 | `503def5755edb84d500fae152b00db17bd80581c197f90843af5553041a316cf` |
-| `tests/t_docs.py` | 6495 | `df0d7ce2fec3337244db9769ab657ccdcb81847597b397b78490d99504330fda` |
+| `tests/t_docs.py` | 6493 | `d4b54badec13d5c3ea9f59866ef8249dd4dd5228eaba41207248a1fe8000fe9a` |
 | `tests/t_eval.py` | 16996 | `85d73671fc958e439e207a4a910650e0958f3b74d170b0637fa60e2473da125c` |
 | `tests/t_import.py` | 13620 | `2f5a2c8180e0f227f8607dde84791940d537582c9de8b3123ad98f73ed0a0e99` |
 | `tests/t_integrity.py` | 18919 | `870b6a96a0f109d83e4f185d9c26b77ca2298e5dd95711fe9d8368926c6428cf` |

@@ -7,7 +7,7 @@ lang: vi-VN
 toc-title: "Mục lục"
 ---
 
-> **Lưu ý trung thực.** Toàn bộ dữ liệu trong báo cáo là dữ liệu **mô phỏng** (8 mã `DEMO01–DEMO08`). Báo cáo không đưa ra khuyến nghị đầu tư. Mọi con số về kiểm thử, hiệu năng, kết quả truy vấn được đọc từ tệp bằng chứng của lần chạy thật trên SQL Server 17.0.1165.4 (`3b9d886943a5+dirty`); điều chưa kiểm chứng được nêu ở Mục 23.
+> **Lưu ý trung thực.** Toàn bộ dữ liệu trong báo cáo là dữ liệu **mô phỏng** (8 mã `DEMO01–DEMO08`). Báo cáo không đưa ra khuyến nghị đầu tư. Mọi con số về kiểm thử, hiệu năng, kết quả truy vấn được đọc từ tệp bằng chứng của lần chạy thật trên SQL Server 17.0.1165.4 (`522fc282d3fb`); điều chưa kiểm chứng được nêu ở Mục 23.
 
 # 1. Đặt vấn đề
 
@@ -19,7 +19,7 @@ Bài toán cơ sở dữ liệu của đề tài là: **làm thế nào để m�
 2. **Toàn vẹn dữ liệu nhiều tầng:** khoá, khoá ngoại ghép, 31 ràng buộc CHECK, 15 trigger set-based, mã lỗi riêng 51xxx; dự báo bất biến, universe theo thời điểm, sổ cái nhập liệu.
 3. **Một định nghĩa đánh giá duy nhất** (`fn_PredictionEvaluation(@AsOfDate)`), không dùng đồng hồ hệ thống, điểm NULL (không phải 0) cho dự báo chưa đủ điều kiện.
 4. **Lập trình CSDL có hợp đồng giao dịch** đã được đo trên engine (savepoint, trạng thái giao dịch hỏng, race condition, deadlock).
-5. **Kiểm thử có bằng chứng:** 292 bản ghi kiểm thử máy-đọc-được, oracle độc lập bằng Python, không có con số nhập tay.
+5. **Kiểm thử có bằng chứng:** 293 bản ghi kiểm thử máy-đọc-được, oracle độc lập bằng Python, không có con số nhập tay.
 
 # 2. Động cơ và bối cảnh nghiên cứu
 
@@ -398,7 +398,7 @@ Phép đo: 1 000 000 dòng giá, 388 000 dự báo; `SET STATISTICS IO, TIME`; t
 | B8 — dự báo theo ngày gốc | 15 | 1 695 (thiếu `IX_Prediction_Date`) |
 | B5 — đếm dòng theo lô | 2 618 | 9 598 (thiếu `IX_DailyPrice_Batch`) |
 
-Điều benchmark **không** chứng minh: chi phí ghi của chỉ mục (số đo nhiễu, không kết luận); `IX_ModelRun_Model` (bảng `ModelRun` chỉ 2 dòng); I/O vật lý lạnh (không đo); nguyên nhân B10 chậm hơn khi thiếu `IX_Prediction_Date` chưa điều tra. Con số B3 khi đủ chỉ mục dao động 8–11 reads giữa các cấu hình, không được giải thích. Không có phần trăm cải thiện nào được dùng mà không có hai số đo.
+Điều benchmark **không** chứng minh: chi phí ghi của chỉ mục (số đo nhiễu, không kết luận); `IX_ModelRun_Model` (chỉ mục này chỉ chiếm 0,02 MB; không có chênh lệch đo được); I/O vật lý lạnh (không đo); nguyên nhân B10 chậm hơn khi thiếu `IX_Prediction_Date` chưa điều tra. Con số B3 khi đủ chỉ mục dao động 8–11 reads giữa các cấu hình, không được giải thích. Không có phần trăm cải thiện nào được dùng mà không có hai số đo.
 
 # 20. Quản lý chất lượng dữ liệu
 
@@ -410,7 +410,7 @@ Phép đo: 1 000 000 dòng giá, 388 000 dự báo; `SET STATISTICS IO, TIME`; t
 
 # 21. Kiểm thử
 
-Một lần chạy đầy đủ trên SQL Server 17.0.1165.4 Standard Developer Edition (64-bit), commit `3b9d886943a5+dirty`: **292 bản ghi** — 284 PASS, 1 FAIL, 1 NOT RUN, 6 NOT APPLICABLE.
+Một lần chạy đầy đủ trên SQL Server 17.0.1165.4 Standard Developer Edition (64-bit), commit `522fc282d3fb`: **293 bản ghi** — 286 PASS, 1 NOT RUN, 6 NOT APPLICABLE.
 
 | Nhóm | Nội dung | PASS | Khác |
 |---|---|---|---|
@@ -425,7 +425,7 @@ Một lần chạy đầy đủ trên SQL Server 17.0.1165.4 Standard Developer 
 | QRY | 30 truy vấn = phép tính độc lập | 37 | — |
 | DEMO | các tệp demo SSMS | 12 | — |
 | COMPAT | 44 test V1 nguyên văn trên V2 | 42 | 6 NOT APPLICABLE |
-| DOCS | tài liệu nhất quán | 6 | 1 FAIL |
+| DOCS | tài liệu nhất quán | 8 | — |
 
 Chi tiết từng test (mô tả, kỳ vọng, thực tế, thời điểm UTC, phiên bản engine, SHA): `evidence/final/results.json` và `SUMMARY.md`.
 

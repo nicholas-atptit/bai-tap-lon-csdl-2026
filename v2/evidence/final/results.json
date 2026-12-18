@@ -9,12 +9,11 @@
   "os": "nt/Windows-11-10.0.26300-SP0",
   "tool": "pyodbc 5.x + sqlcmd (ODBC Driver 18)"
  },
- "commit_sha": "3b9d886943a5+dirty",
+ "commit_sha": "522fc282d3fb",
  "summary": {
-  "PASS": 284,
+  "PASS": 286,
   "NOT RUN": 1,
-  "NOT APPLICABLE": 6,
-  "FAIL": 1
+  "NOT APPLICABLE": 6
  },
  "results": [
   {
@@ -32,9 +31,9 @@
     "COMPLETE"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "executed_at_utc": "2026-12-18T16:46:09+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -57,9 +56,9 @@
     15
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "executed_at_utc": "2026-12-18T16:46:09+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -70,9 +69,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "executed_at_utc": "2026-12-18T16:46:09+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -117,9 +116,9 @@
     "PriceCorrectionLog": 0
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "executed_at_utc": "2026-12-18T16:46:09+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -138,9 +137,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "executed_at_utc": "2026-12-18T16:46:09+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -151,9 +150,9 @@
    "expected": "Công ty mô phỏng 1",
    "actual": "Công ty mô phỏng 1",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:54+00:00",
+   "executed_at_utc": "2026-12-18T16:46:09+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -164,9 +163,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:56+00:00",
+   "executed_at_utc": "2026-12-18T16:46:10+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -177,9 +176,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:56+00:00",
+   "executed_at_utc": "2026-12-18T16:46:10+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -196,9 +195,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:37:57+00:00",
+   "executed_at_utc": "2026-12-18T16:46:11+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -219,9 +218,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:00+00:00",
+   "executed_at_utc": "2026-12-18T16:46:14+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -240,9 +239,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -253,9 +252,9 @@
    "expected": 2627,
    "actual": 2627,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -266,9 +265,9 @@
    "expected": 2627,
    "actual": 2627,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -279,9 +278,9 @@
    "expected": 2627,
    "actual": 2627,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -292,9 +291,9 @@
    "expected": 2,
    "actual": 2,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -305,9 +304,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -318,9 +317,9 @@
    "expected": 515,
    "actual": 515,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -337,9 +336,9 @@
     null
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -350,9 +349,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -363,9 +362,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -376,9 +375,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -389,9 +388,9 @@
    "expected": 2627,
    "actual": 2627,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -402,9 +401,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -415,9 +414,9 @@
    "expected": 51001,
    "actual": 51001,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -428,9 +427,9 @@
    "expected": 51001,
    "actual": 51001,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -441,9 +440,9 @@
    "expected": 51001,
    "actual": 51001,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -454,9 +453,9 @@
    "expected": 51044,
    "actual": 51044,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -467,9 +466,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -480,9 +479,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -493,9 +492,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -506,9 +505,9 @@
    "expected": 51002,
    "actual": 51002,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -525,9 +524,9 @@
     17
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -538,9 +537,9 @@
    "expected": 51002,
    "actual": 51002,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -551,9 +550,9 @@
    "expected": 51002,
    "actual": 51002,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -564,9 +563,9 @@
    "expected": 51041,
    "actual": 51041,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -577,9 +576,9 @@
    "expected": 51043,
    "actual": 51043,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -590,9 +589,9 @@
    "expected": 51043,
    "actual": 51043,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -603,9 +602,9 @@
    "expected": null,
    "actual": null,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -616,9 +615,9 @@
    "expected": 51004,
    "actual": 51004,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -629,9 +628,9 @@
    "expected": 51004,
    "actual": 51004,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -642,9 +641,9 @@
    "expected": null,
    "actual": null,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -655,9 +654,9 @@
    "expected": 51003,
    "actual": 51003,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -668,9 +667,9 @@
    "expected": 51040,
    "actual": 51040,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -681,9 +680,9 @@
    "expected": null,
    "actual": null,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -694,9 +693,9 @@
    "expected": 51006,
    "actual": 51006,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -707,9 +706,9 @@
    "expected": 51005,
    "actual": 51005,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -720,9 +719,9 @@
    "expected": 51007,
    "actual": 51007,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -733,9 +732,9 @@
    "expected": 51007,
    "actual": 51007,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -746,9 +745,9 @@
    "expected": 51007,
    "actual": 51007,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -759,9 +758,9 @@
    "expected": null,
    "actual": null,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -772,9 +771,9 @@
    "expected": 51008,
    "actual": 51008,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -785,9 +784,9 @@
    "expected": 51009,
    "actual": 51009,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -798,9 +797,9 @@
    "expected": 51022,
    "actual": 51022,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -811,9 +810,9 @@
    "expected": null,
    "actual": null,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -824,9 +823,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -837,9 +836,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -850,9 +849,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -863,9 +862,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -876,9 +875,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -889,9 +888,9 @@
    "expected": 547,
    "actual": 547,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -902,9 +901,9 @@
    "expected": 51045,
    "actual": 51045,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -915,9 +914,9 @@
    "expected": 51046,
    "actual": 51046,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -928,9 +927,9 @@
    "expected": 2601,
    "actual": 2601,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -941,9 +940,9 @@
    "expected": 2601,
    "actual": 2601,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -960,9 +959,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -973,9 +972,9 @@
    "expected": true,
    "actual": true,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -986,9 +985,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -999,9 +998,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1012,9 +1011,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1025,9 +1024,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1038,9 +1037,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1051,9 +1050,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1076,9 +1075,9 @@
     482
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1095,9 +1094,9 @@
     482
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1122,9 +1121,9 @@
     482
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1141,9 +1140,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1160,9 +1159,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1287,9 +1286,9 @@
     ]
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1310,9 +1309,9 @@
     "2025-02-24": "BEYOND_OBSERVED"
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1343,9 +1342,9 @@
     9.478580024
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1372,9 +1371,9 @@
     "-99.99999900"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1397,9 +1396,9 @@
     null
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1466,9 +1465,9 @@
     "2024-12-01": []
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1479,9 +1478,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1590,9 +1589,9 @@
     ]
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1609,9 +1608,9 @@
     4
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1628,9 +1627,9 @@
     100
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1649,9 +1648,9 @@
     100
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1702,9 +1701,9 @@
     "1,3": 51020
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1721,9 +1720,9 @@
     51018
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1734,9 +1733,9 @@
    "expected": 51021,
    "actual": 51021,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1747,9 +1746,9 @@
    "expected": 51021,
    "actual": 51021,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1766,9 +1765,9 @@
     51017
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1789,9 +1788,9 @@
     null
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1802,9 +1801,9 @@
    "expected": true,
    "actual": true,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1835,9 +1834,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1866,9 +1865,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1887,9 +1886,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1908,9 +1907,9 @@
     10.0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1937,9 +1936,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1950,9 +1949,9 @@
    "expected": 51047,
    "actual": 51047,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -1963,9 +1962,9 @@
    "expected": 51047,
    "actual": 51047,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2044,9 +2043,9 @@
     ]
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2067,9 +2066,9 @@
     51014
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2086,9 +2085,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2105,9 +2104,9 @@
     51044
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2126,9 +2125,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2149,9 +2148,9 @@
     2
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2162,9 +2161,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2183,9 +2182,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2208,9 +2207,9 @@
     "2025-01-09"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2249,9 +2248,9 @@
     "preds": 1
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2270,9 +2269,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2291,9 +2290,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2312,9 +2311,9 @@
     null
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2333,9 +2332,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2354,9 +2353,9 @@
     null
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2375,9 +2374,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2396,9 +2395,9 @@
     51016
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2409,9 +2408,9 @@
    "expected": true,
    "actual": true,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:04+00:00",
+   "executed_at_utc": "2026-12-18T16:46:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2450,9 +2449,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2463,9 +2462,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2498,9 +2497,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2527,9 +2526,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2550,9 +2549,9 @@
     "CLOSED"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2609,9 +2608,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2646,9 +2645,9 @@
     10.0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2659,9 +2658,9 @@
    "expected": "ZZZZ99|2025-01-06|10|11|9|10|100",
    "actual": "ZZZZ99|2025-01-06|10|11|9|10|100",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2698,9 +2697,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2727,9 +2726,9 @@
     10.5
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2750,9 +2749,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2769,9 +2768,9 @@
     10.123456
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2788,9 +2787,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2815,9 +2814,9 @@
     "unknown dataset": 51014
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2834,9 +2833,9 @@
     "9cba1c6593a62cf5e44b2d18a7331e5c20f715ca6f0fa66201ccb31392115e98"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2853,9 +2852,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2866,9 +2865,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:06+00:00",
+   "executed_at_utc": "2026-12-18T16:46:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2879,9 +2878,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:09+00:00",
+   "executed_at_utc": "2026-12-18T16:46:23+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2906,9 +2905,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2927,9 +2926,9 @@
     "DENIED"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2952,9 +2951,9 @@
     "DENIED"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2973,9 +2972,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -2986,9 +2985,9 @@
    "expected": 51013,
    "actual": 51013,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3005,9 +3004,9 @@
     "DENIED"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3024,9 +3023,9 @@
     "DENIED"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3047,9 +3046,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3070,9 +3069,9 @@
     null
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3093,9 +3092,9 @@
     "DENIED"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3114,9 +3113,9 @@
     null
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3143,9 +3142,9 @@
     "DENIED"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3162,9 +3161,9 @@
     51015
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3175,9 +3174,9 @@
    "expected": "dbo",
    "actual": "dbo",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3198,9 +3197,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:10+00:00",
+   "executed_at_utc": "2026-12-18T16:46:25+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3233,9 +3232,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "executed_at_utc": "2026-12-18T16:46:30+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3256,9 +3255,9 @@
     10.0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "executed_at_utc": "2026-12-18T16:46:30+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3281,9 +3280,9 @@
     2
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "executed_at_utc": "2026-12-18T16:46:30+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3294,9 +3293,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "executed_at_utc": "2026-12-18T16:46:30+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": "",
    "observed_outcomes": {
@@ -3310,9 +3309,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "executed_at_utc": "2026-12-18T16:46:30+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": "",
    "observed_outcomes": {
@@ -3326,9 +3325,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "executed_at_utc": "2026-12-18T16:46:30+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": "",
    "observed_outcomes": {
@@ -3342,9 +3341,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:15+00:00",
+   "executed_at_utc": "2026-12-18T16:46:30+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3355,14 +3354,14 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:22+00:00",
+   "executed_at_utc": "2026-12-18T16:46:31+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": "",
    "observed_outcomes": {
-    "1205|None": 2,
-    "51004|None": 6
+    "1205|None": 1,
+    "51004|None": 7
    }
   },
   {
@@ -3384,9 +3383,9 @@
     "2025-01-31"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:22+00:00",
+   "executed_at_utc": "2026-12-18T16:46:31+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3409,9 +3408,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:22+00:00",
+   "executed_at_utc": "2026-12-18T16:46:32+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3422,9 +3421,9 @@
    "expected": 1222,
    "actual": 1222,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "executed_at_utc": "2026-12-18T16:46:32+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3441,9 +3440,9 @@
     0.0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "executed_at_utc": "2026-12-18T16:46:32+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3462,9 +3461,9 @@
     0.25
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "executed_at_utc": "2026-12-18T16:46:32+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3483,9 +3482,9 @@
     0.0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "executed_at_utc": "2026-12-18T16:46:33+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3508,9 +3507,9 @@
     0.25
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:23+00:00",
+   "executed_at_utc": "2026-12-18T16:46:33+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3529,9 +3528,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:25+00:00",
+   "executed_at_utc": "2026-12-18T16:46:35+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3550,9 +3549,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:26+00:00",
+   "executed_at_utc": "2026-12-18T16:46:35+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3583,9 +3582,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:28+00:00",
+   "executed_at_utc": "2026-12-18T16:46:39+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3602,9 +3601,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:28+00:00",
+   "executed_at_utc": "2026-12-18T16:46:39+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3615,9 +3614,9 @@
    "expected": "n/a",
    "actual": "n/a",
    "status": "NOT RUN",
-   "executed_at_utc": "2026-12-18T16:38:28+00:00",
+   "executed_at_utc": "2026-12-18T16:46:39+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": "NOT VERIFIED: only two-session experiments on one instance were executed."
   },
@@ -3636,9 +3635,9 @@
     13
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "executed_at_utc": "2026-12-18T16:46:43+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3757,9 +3756,9 @@
     "UQ_Target_Definition"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "executed_at_utc": "2026-12-18T16:46:43+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3798,9 +3797,9 @@
     "Prediction": 258
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "executed_at_utc": "2026-12-18T16:46:43+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3821,9 +3820,9 @@
     "COMPLETE"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "executed_at_utc": "2026-12-18T16:46:43+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "migration_v1_to_v2.log",
    "error": ""
   },
@@ -3854,7 +3853,7 @@
     ],
     "DailyPrice": [
      280,
-     "d818cc054435cc3f52787b029fc587ed8c270dbfaa2166002d816bf38a079988"
+     "a045340d624463f6b21ceef488aa88df294c04b0fec2a012793feb238034a8a4"
     ],
     "StockIndex": [
      1,
@@ -3882,7 +3881,7 @@
     ],
     "Prediction": [
      258,
-     "eea6f68340450a46f689c793ee142145e711757061d00965f8e07d3ac8c16d70"
+     "49d6b8b900deb5ba2e9819d89fcfab19207b924b5ea9c9cdd8c425f94de000ad"
     ]
    },
    "actual": {
@@ -3908,7 +3907,7 @@
     ],
     "DailyPrice": [
      280,
-     "d818cc054435cc3f52787b029fc587ed8c270dbfaa2166002d816bf38a079988"
+     "a045340d624463f6b21ceef488aa88df294c04b0fec2a012793feb238034a8a4"
     ],
     "StockIndex": [
      1,
@@ -3936,13 +3935,13 @@
     ],
     "Prediction": [
      258,
-     "eea6f68340450a46f689c793ee142145e711757061d00965f8e07d3ac8c16d70"
+     "49d6b8b900deb5ba2e9819d89fcfab19207b924b5ea9c9cdd8c425f94de000ad"
     ]
    },
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "executed_at_utc": "2026-12-18T16:46:43+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3967,9 +3966,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "executed_at_utc": "2026-12-18T16:46:43+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -3988,9 +3987,9 @@
     "SYNTHETIC_OWN"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:32+00:00",
+   "executed_at_utc": "2026-12-18T16:46:43+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -4001,9 +4000,9 @@
    "expected": {},
    "actual": {},
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "executed_at_utc": "2026-12-18T16:46:45+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "migration_schema_diff.json",
    "error": ""
   },
@@ -4036,9 +4035,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "executed_at_utc": "2026-12-18T16:46:45+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -4057,9 +4056,9 @@
     515
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "executed_at_utc": "2026-12-18T16:46:45+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -4080,9 +4079,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "executed_at_utc": "2026-12-18T16:46:45+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "migration_rerun.log",
    "error": ""
   },
@@ -4105,9 +4104,9 @@
     "2.0"
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:34+00:00",
+   "executed_at_utc": "2026-12-18T16:46:45+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "migration_resume.log",
    "error": ""
   },
@@ -4128,9 +4127,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:37+00:00",
+   "executed_at_utc": "2026-12-18T16:46:48+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -4149,9 +4148,9 @@
     13
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:41+00:00",
+   "executed_at_utc": "2026-12-18T16:46:52+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -4172,9 +4171,9 @@
     13
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:45+00:00",
+   "executed_at_utc": "2026-12-18T16:46:56+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -4315,9 +4314,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q01",
    "error": ""
   },
@@ -4522,9 +4521,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q02",
    "error": ""
   },
@@ -4535,9 +4534,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q03",
    "error": ""
   },
@@ -4694,9 +4693,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q04",
    "error": ""
   },
@@ -4757,9 +4756,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q05",
    "error": ""
   },
@@ -4892,9 +4891,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q06",
    "error": ""
   },
@@ -5075,9 +5074,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q07",
    "error": ""
   },
@@ -5106,9 +5105,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q08",
    "error": ""
   },
@@ -5133,9 +5132,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q09",
    "error": ""
   },
@@ -5268,9 +5267,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q10",
    "error": ""
   },
@@ -5315,9 +5314,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q11",
    "error": ""
   },
@@ -5366,9 +5365,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q12",
    "error": ""
   },
@@ -5477,9 +5476,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q13",
    "error": ""
   },
@@ -5508,9 +5507,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q14",
    "error": ""
   },
@@ -5659,9 +5658,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q15",
    "error": ""
   },
@@ -5714,9 +5713,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q16",
    "error": ""
   },
@@ -5755,9 +5754,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q17",
    "error": ""
   },
@@ -5786,9 +5785,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q18",
    "error": ""
   },
@@ -5811,9 +5810,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q19",
    "error": ""
   },
@@ -5898,9 +5897,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q20",
    "error": ""
   },
@@ -6057,9 +6056,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q21",
    "error": ""
   },
@@ -6168,9 +6167,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q22",
    "error": ""
   },
@@ -6215,9 +6214,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q23",
    "error": ""
   },
@@ -6286,9 +6285,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q24",
    "error": ""
   },
@@ -6331,9 +6330,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q25",
    "error": ""
   },
@@ -6400,9 +6399,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q26",
    "error": ""
   },
@@ -6511,9 +6510,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q27",
    "error": ""
   },
@@ -6596,9 +6595,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q28",
    "error": ""
   },
@@ -6681,9 +6680,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q29",
    "error": ""
   },
@@ -6786,9 +6785,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "query_outputs.json#Q30",
    "error": ""
   },
@@ -6805,9 +6804,9 @@
     false
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:03+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "07_business_queries.sql.log",
    "error": ""
   },
@@ -6824,9 +6823,9 @@
     false
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:53+00:00",
+   "executed_at_utc": "2026-12-18T16:47:04+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "07b_advanced_queries.sql.log",
    "error": ""
   },
@@ -6837,9 +6836,9 @@
    "expected": true,
    "actual": true,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "executed_at_utc": "2026-12-18T16:47:04+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -6860,9 +6859,9 @@
     9
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "executed_at_utc": "2026-12-18T16:47:04+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -6873,9 +6872,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "executed_at_utc": "2026-12-18T16:47:04+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -6902,9 +6901,9 @@
     ]
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "executed_at_utc": "2026-12-18T16:47:04+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -6923,9 +6922,9 @@
     1
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:54+00:00",
+   "executed_at_utc": "2026-12-18T16:47:04+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -6950,9 +6949,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:58+00:00",
+   "executed_at_utc": "2026-12-18T16:47:08+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/00_preflight.txt",
    "error": ""
   },
@@ -6991,9 +6990,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:58+00:00",
+   "executed_at_utc": "2026-12-18T16:47:08+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/01_integrity.txt",
    "error": ""
   },
@@ -7020,9 +7019,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:58+00:00",
+   "executed_at_utc": "2026-12-18T16:47:08+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/02_pit_evaluation.txt",
    "error": ""
   },
@@ -7049,9 +7048,9 @@
     false
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "executed_at_utc": "2026-12-18T16:47:08+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/06_sql_complexity.txt",
    "error": ""
   },
@@ -7078,9 +7077,9 @@
     false
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "executed_at_utc": "2026-12-18T16:47:08+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/03_import_ledger.txt",
    "error": ""
   },
@@ -7097,9 +7096,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "executed_at_utc": "2026-12-18T16:47:08+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/03_import_ledger_rerun.txt",
    "error": ""
   },
@@ -7128,9 +7127,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:38:59+00:00",
+   "executed_at_utc": "2026-12-18T16:47:08+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/04_transactions.txt",
    "error": ""
   },
@@ -7159,9 +7158,9 @@
     0
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "executed_at_utc": "2026-12-18T16:47:14+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/04c_session_B.txt",
    "error": ""
   },
@@ -7186,9 +7185,9 @@
     false
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "executed_at_utc": "2026-12-18T16:47:14+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/05_security.txt",
    "error": ""
   },
@@ -7229,9 +7228,9 @@
     true
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "executed_at_utc": "2026-12-18T16:47:15+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "demo_outputs/MASTER_DEMO.txt",
    "error": ""
   },
@@ -7242,9 +7241,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "executed_at_utc": "2026-12-18T16:47:15+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7255,9 +7254,9 @@
    "expected": true,
    "actual": true,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:05+00:00",
+   "executed_at_utc": "2026-12-18T16:47:15+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7268,9 +7267,9 @@
    "expected": true,
    "actual": true,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:08+00:00",
+   "executed_at_utc": "2026-12-18T16:47:18+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7281,9 +7280,9 @@
    "expected": 44,
    "actual": 44,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7294,9 +7293,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7307,9 +7306,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7320,9 +7319,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7333,9 +7332,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7346,9 +7345,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7359,9 +7358,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7372,9 +7371,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7385,9 +7384,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7398,9 +7397,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7411,9 +7410,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7422,11 +7421,11 @@
    "group": "COMPAT",
    "description": "V1 test 'FK rejects date outside calendar': assertion superseded by V2 - V2 DailyPrice.BatchId is NOT NULL (provenance): a price with no import batch is refused earlier (515) than the calendar FK (547). Replacement: INT-12, INT-17",
    "expected": "fails with 515",
-   "actual": "515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_261218233908_v1c.dbo.DailyPrice'; column does not allow nulls. INSERT fails.",
+   "actual": "515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_261218234718_v1c.dbo.DailyPrice'; column does not allow nulls. INSERT fails.",
    "status": "NOT APPLICABLE",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7437,9 +7436,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7450,9 +7449,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7463,9 +7462,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7476,9 +7475,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7489,9 +7488,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7502,9 +7501,9 @@
    "expected": "fails with 51900",
    "actual": "51900: Table count",
    "status": "NOT APPLICABLE",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7515,9 +7514,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7528,9 +7527,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7541,9 +7540,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7554,9 +7553,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7567,9 +7566,9 @@
    "expected": "fails with 213",
    "actual": "213: Column name or number of supplied values does not match table definition.",
    "status": "NOT APPLICABLE",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7580,9 +7579,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7593,9 +7592,9 @@
    "expected": "fails with 213",
    "actual": "213: Column name or number of supplied values does not match table definition.",
    "status": "NOT APPLICABLE",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7606,9 +7605,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7619,9 +7618,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7632,9 +7631,9 @@
    "expected": "fails with 51041",
    "actual": "51041: Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).",
    "status": "NOT APPLICABLE",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7645,9 +7644,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7658,9 +7657,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7671,9 +7670,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7684,9 +7683,9 @@
    "expected": "fails with 51055",
    "actual": "51055: Hieu chinh gia can ly do (@Reason).",
    "status": "NOT APPLICABLE",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7697,9 +7696,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7710,9 +7709,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7723,9 +7722,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7736,9 +7735,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7749,9 +7748,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7762,9 +7761,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7775,9 +7774,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7788,9 +7787,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7801,9 +7800,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7814,9 +7813,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7827,9 +7826,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7840,9 +7839,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7853,9 +7852,9 @@
    "expected": "PASS",
    "actual": "PASS",
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_tests_on_v2.log",
    "error": ""
   },
@@ -7874,9 +7873,9 @@
     44
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:19+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7887,9 +7886,9 @@
    "expected": 0,
    "actual": 0,
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "v1_queries_on_v2.log",
    "error": ""
   },
@@ -7898,14 +7897,11 @@
    "group": "DOCS",
    "description": "Every required document and figure exists (v2/docs)",
    "expected": [],
-   "actual": [
-    "QUERY_HANDBOOK.md",
-    "GATES.md"
-   ],
-   "status": "FAIL",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7916,9 +7912,22 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
+   "evidence_file": "",
+   "error": ""
+  },
+  {
+   "test_id": "DOCS-08",
+   "group": "DOCS",
+   "description": "Report (DOCX+PDF), slides (PPTX+PDF), release manifest, master demo and curated evidence exist and are non-empty",
+   "expected": [],
+   "actual": [],
+   "status": "PASS",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
+   "sql_server_version": "17.0.1165.4",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7939,9 +7948,9 @@
     []
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7952,9 +7961,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7977,9 +7986,9 @@
     5
    ],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -7990,9 +7999,9 @@
    "expected": [],
    "actual": [],
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   },
@@ -8003,9 +8012,9 @@
    "expected": {},
    "actual": {},
    "status": "PASS",
-   "executed_at_utc": "2026-12-18T16:39:10+00:00",
+   "executed_at_utc": "2026-12-18T16:47:20+00:00",
    "sql_server_version": "17.0.1165.4",
-   "commit_sha": "3b9d886943a5+dirty",
+   "commit_sha": "522fc282d3fb",
    "evidence_file": "",
    "error": ""
   }
