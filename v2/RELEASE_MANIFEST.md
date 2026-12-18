@@ -1,11 +1,11 @@
 # RELEASE_MANIFEST — danh sách tệp của bản V2 kèm SHA-256
 
-* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `522fc282d3fb`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
+* Nhánh: `improvement/marketlab-v2-database-hardening`; sinh từ cây làm việc dựa trên commit `7725433855f4`; commit gốc `main` = `c8f7c3924594` (không bị chạm).
 * Danh sách gồm mọi tệp theo dõi + chưa theo dõi nhưng không bị bỏ qua dưới `v2/`, trừ chính tệp này; sinh bằng `scripts/build_release_manifest.py` (`--check` so sánh với tệp hiện có).
 * Mã băm cho phép kiểm tra tệp đã nhận có đúng như đã phát hành; **không** chứng minh tác giả (không có chữ ký số).
 * Tệp V1 ở thư mục gốc repo **không** thuộc danh sách vì không bị sửa (byte-identical với `main`; test `COMPAT-00`).
 
-Tổng: **133** tệp.
+Tổng: **134** tệp.
 
 ## (gốc v2) — tệp gốc của v2 (4 tệp)
 
@@ -62,7 +62,7 @@ Tổng: **133** tệp.
 | `docs/DEMO_GUIDE.md` | 10853 | `fa933657963ef03ee687a785702daf12eefc4215538cb857472c37003df1ccf9` |
 | `docs/ERROR_CODES.md` | 5778 | `9717fca640c98badb89a4a8e8aacb1652e9baed1267d71fa0822fc305937c081` |
 | `docs/EVALUATION_DEFINITION.md` | 4527 | `d9d12432b4070a13278dfd79d9e3a92d0d5f693780510d71515497a4823a759f` |
-| `docs/GATES.md` | 8121 | `9c3289abb670fe199a2e71193ecd28386780b6444954fd21a1ec29016fb0889d` |
+| `docs/GATES.md` | 8453 | `e7d8168b7b4e70bb97de8a894f2e537393f1f0ac3a34ed8b90a94a20bab6773c` |
 | `docs/INDEXING_PERFORMANCE.md` | 7110 | `833dc26febfffc5698e203d8037697dd5f19519cfa04123e47783210ea557b24` |
 | `docs/LIMITATIONS.md` | 3874 | `c49a3157043f2ade31fe91f36debccca10ef62fcd2f5c019b1b641dafe738a75` |
 | `docs/MIGRATION_GUIDE.md` | 3749 | `80aab99e65697081b302d94f4a1b17cc1787f3b878e7282116d2277e6327822b` |
@@ -84,7 +84,7 @@ Tổng: **133** tệp.
 | `docs/erd/physical_erd.png` | 622564 | `0e1a33afcc244794ccbcaafa12421995f1ba835f6bc54b4f8e9df972d2a8e222` |
 | `docs/erd/physical_erd.svg` | 367559 | `028c9880530c2542b4cf2066567087da38f862b9937717527f5b21c46472dd9c` |
 
-## evidence — bằng chứng (kết quả thật) (23 tệp)
+## evidence — bằng chứng (kết quả thật) (24 tệp)
 
 | Tệp | Byte | SHA-256 |
 |---|---|---|
@@ -92,6 +92,7 @@ Tổng: **133** tệp.
 | `evidence/benchmark/RESULTS.md` | 9702 | `d31581f11203b358a9f37aadbfc37ea3151677b9afa9c42d08e72db951cdd0ef` |
 | `evidence/benchmark/results.json` | 98334 | `15abb9e28915606b7b37eeeefe18778328d3f1e594e11959ae3d26aeb6044f8f` |
 | `evidence/final/SUMMARY.md` | 1858 | `d1d6f2a61b8e64af9bfad40274feac93260950a63cabc1d8e69f4a4f58305600` |
+| `evidence/final/clone_repro.json` | 2693 | `711103fc40ed4cee7a97cb823f4a27009ed690d6a8e53e7e1293fc20490d7b2f` |
 | `evidence/final/demo_outputs/00_preflight.txt` | 1097 | `d3a777dbe95bccaf4dfd03af75772937f81942ef84a3a7b16d2c31dd02939dac` |
 | `evidence/final/demo_outputs/01_integrity.txt` | 1541 | `4f4da4e8e46d3065688bce792bde20cd816f1fa70b0147b3fb8ed5adfff4ce5a` |
 | `evidence/final/demo_outputs/02_pit_evaluation.txt` | 2361 | `2ddc7ff32c338ca0f151ef7de2462d58bfeb451120e08f2c6a2315badea4b658` |

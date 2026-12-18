@@ -19,7 +19,7 @@ Thang: **PASS** — bằng chứng chạy được và đạt trong phạm vi gh
 | G11 | Tài liệu | **PASS (có giới hạn)** |
 | G12 | Sẵn sàng bảo vệ | **PARTIAL** |
 | G13 | An toàn công bố | **PASS** (kiểm tra cục bộ; chưa đẩy lên remote) |
-| G14 | Tái lập | xem mục G14 |
+| G14 | Tái lập | **PASS (có giới hạn)** |
 
 ## G1 — Cô lập Git: PASS (cục bộ)
 * Nhánh `improvement/marketlab-v2-database-hardening`; `main` giữ ở `c8f7c39`; không force-push, không `reset --hard`, không viết lại lịch sử. Mọi thay đổi nằm trong `v2/`.
@@ -75,6 +75,7 @@ Thang: **PASS** — bằng chứng chạy được và đạt trong phạm vi gh
 * `scripts/check_v2_publication.py`: V1 nguyên vẹn, không bí mật/đường dẫn riêng, không loại tệp bị cấm, kích thước hợp lý, dữ liệu chỉ mô phỏng, tệp sinh đồng bộ; đối chứng âm đạt. Đầu ra bằng chứng đã ẩn tên đăng nhập Windows và tên máy (`DEMO-99`).
 * Dữ liệu nghiên cứu thật, nhánh dữ liệu thật và tệp bị hạn chế quyền **không** nằm trong nhánh.
 
-## G14 — Tái lập: xem `evidence/final/clone_repro.json`
+## G14 — Tái lập: PASS (có giới hạn)
 * Phương pháp: clone cục bộ nhánh đã commit vào một thư mục mới và chạy lại từ đó (`build_v2.py --check`, cổng công bố, triển khai CSDL mới và các nhóm test chính). Kết quả ghi ở tệp trên, **kèm SHA đã clone**.
+* **Kết quả thực tế** (`evidence/final/clone_repro.json`): clone cục bộ commit `7725433` vào thư mục mới; 5 kiểm tra `--check`/cổng công bố đều exit 0; chạy ĐẦY ĐỦ bộ test từ bản clone: 286 PASS, 1 NOT RUN (CONC-20), 6 NOT APPLICABLE, 0 FAIL — trùng lần chạy trong cây làm việc.
 * Giới hạn: cùng một máy, cùng một instance, cùng phiên bản engine; không phải một máy sạch khác.
