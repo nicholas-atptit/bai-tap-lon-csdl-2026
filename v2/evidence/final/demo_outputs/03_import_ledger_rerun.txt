@@ -1,0 +1,43 @@
+Changed database context to 'MarketLabV2_Demo'.
+--- A. A file with 2 good rows and 4 bad rows, mode ABORT (all or nothing): expect 51053, nothing stored, failure RECORDED in the ledger
+    error 51053: Nhap bi huy (ABORT): 4 dong bi tu choi. Khong dong nao duoc ghi.
+BatchId|Status|RowsReceived|RowsAccepted|RowsRejected|FailureReason
+-------|------|------------|------------|------------|-------------
+10|FAILED|6|0|4|Nhap bi huy (ABORT): 4 dong bi tu choi. Khong dong nao duoc ghi.
+RowNumber|ReasonCode
+---------|----------
+3|BAD_NUMBER
+4|UNKNOWN_TICKER
+5|NOT_TRADING_DAY
+6|OHLC_INVALID
+SandboxPricesStored
+-------------------
+3
+--- B. The same kind of file in mode SKIP: good rows are stored, bad rows are listed with the reason
+BatchId|Status|RowsReceived|RowsAccepted|RowsAlreadyPresent|RowsRejected
+-------|------|------------|------------|------------------|------------
+11|CLOSED|6|0|2|4
+RowNumber|ReasonCode
+---------|----------
+3|BAD_NUMBER
+4|UNKNOWN_TICKER
+5|NOT_TRADING_DAY
+6|OHLC_INVALID
+--- C. The SAME checksum again: the file was already imported, refused with 51052 (failure recorded)
+    error 51052: Nguon co cung SHA-256 da duoc nhap vao dataset nay.
+--- D. Ledger reconciliation: every batch of the sandbox, and whether its counters match the stored rows
+BatchId|SourceLabel|Status|RowsReceived|RowsAccepted|RowsAlreadyPresent|RowsRejected|LedgerMatchesData
+-------|-----------|------|------------|------------|------------------|------------|-----------------
+4|demo_file_with_errors.csv|FAILED|6|0|0|4|1
+5|demo_file_skip_mode.csv|CLOSED|6|2|0|4|1
+6|demo_unique_file.csv|CLOSED|1|1|0|0|1
+8|demo_unique_file_again.csv|FAILED|1|0|0|0|1
+10|demo_file_with_errors.csv|FAILED|6|0|0|4|1
+11|demo_file_skip_mode.csv|CLOSED|6|0|2|4|1
+12|demo_unique_file.csv|CLOSED|1|0|1|0|1
+14|demo_unique_file_again.csv|FAILED|1|0|0|0|1
+--- E. Provenance of one stored price: which batch, which source, who
+StockId|TradeDate|ClosePrice|BatchId|SourceKind|SourceLabel|ImportedBy
+-------|---------|----------|-------|----------|-----------|----------
+1|2025-01-02|10.500000|5|CSV_STAGING|demo_file_skip_mode.csv|<windows-login>
+2|2025-01-02|20.500000|5|CSV_STAGING|demo_file_skip_mode.csv|<windows-login>

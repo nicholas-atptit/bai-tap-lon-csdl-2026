@@ -1,0 +1,47 @@
+{
+ "database": "MarketLab_t_261220064139_2016_sql",
+ "scripts": {
+  "01_deploy_all.sql": "PASS",
+  "02_populate_genuine_data.sql": "PASS",
+  "03_business_queries.sql": "PASS",
+  "04_objects_demo.sql": "PASS",
+  "05_integrity_transactions.sql": "PASS"
+ },
+ "tables": {
+  "dbo.Industry": {
+   "rebuilt": "29:-1745229997",
+   "operational": "29:-1745229997"
+  },
+  "dbo.Instrument": {
+   "rebuilt": "63:-1603439127",
+   "operational": "63:-1603439127"
+  },
+  "dbo.IndexSnapshot": {
+   "rebuilt": "3:-923080223",
+   "operational": "3:-923080223"
+  },
+  "dbo.IndexSnapshotMember": {
+   "rebuilt": "90:21",
+   "operational": "90:21"
+  },
+  "dbo.TradingSession": {
+   "rebuilt": "1972:0",
+   "operational": "1972:0"
+  },
+  "dbo.IndexPrice": {
+   "rebuilt": "3937:-1598299080",
+   "operational": "3937:-1598299080"
+  },
+  "ops.ImportBatch": {
+   "rebuilt": "1:572745954",
+   "operational": "1:572745954"
+  },
+  "dbo.DailyPrice": {
+   "rebuilt": "60583:-1865898110",
+   "operational": "60583:-1865898110"
+  }
+ },
+ "data_identical": true,
+ "constraint_attempts_blocked": 9,
+ "constraint_attempts_not_blocked": 0
+}

@@ -1,0 +1,71 @@
+{
+ "engine": {
+  "version": "17.0.1165.4",
+  "edition": "Standard Developer Edition (64-bit)",
+  "level": "RTM",
+  "master_compat": 170,
+  "auth": "Windows integrated (trusted connection)",
+  "os": "nt/Windows-11-10.0.26300-SP0",
+  "tool": "pyodbc 5.x + sqlcmd (ODBC Driver 18)"
+ },
+ "steps": [
+  {
+   "step": "fingerprint before backup",
+   "rows": {
+    "Market": 1,
+    "Industry": 2,
+    "Stock": 8,
+    "StockIndex": 2,
+    "IndexMembership": 17,
+    "Dataset": 3,
+    "TradingDay": 126,
+    "ImportBatch": 2,
+    "ImportReject": 0,
+    "DailyPrice": 534,
+    "PriceCorrectionLog": 0,
+    "ForecastModel": 2,
+    "TargetDefinition": 1,
+    "ModelRun": 4,
+    "ForecastOrigin": 68,
+    "Prediction": 482
+   }
+  },
+  {
+   "step": "BACKUP WITH CHECKSUM",
+   "ok": true
+  },
+  {
+   "step": "RESTORE VERIFYONLY WITH CHECKSUM",
+   "ok": true
+  },
+  {
+   "step": "simulated damage in source: deleted run 1 forecasts",
+   "prediction_rows_after": 353,
+   "before": 482
+  },
+  {
+   "step": "RESTORE into NEW database (WITH MOVE)",
+   "ok": true,
+   "new_name": "MarketLabV2_t_261218231334_bkpr"
+  },
+  {
+   "step": "fingerprint restored == fingerprint before damage",
+   "equal": true,
+   "mismatches": []
+  },
+  {
+   "step": "restored DB works",
+   "markers": [
+    "COMPLETE",
+    "2.0"
+   ],
+   "enabled_triggers": 15,
+   "eligible_at_20250219": 462
+  }
+ ],
+ "status": "PASS",
+ "restore_point_in_time": "NOT VERIFIED (full-recovery log backups / STOPAT not exercised)",
+ "backup_file_deleted": "NO (PermissionError); file left in the instance backup directory",
+ "timestamp": "2026-12-18T16:13:43+00:00",
+ "commit": "470bf09d16e4"
+}

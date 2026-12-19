@@ -1,0 +1,4 @@
+Changed database context to 'MarketLabV2_Demo'.
+SessionA_Spid|OpenTransactions
+-------------|----------------
+96|1

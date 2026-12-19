@@ -1,0 +1,3 @@
+IndexId,MarketId,IndexCode,IndexName
+1,1,DEMO8,Chỉ số mô phỏng 8 mã
+2,1,DEMOPIT,Chỉ số mô phỏng có thành phần thay đổi (point-in-time)

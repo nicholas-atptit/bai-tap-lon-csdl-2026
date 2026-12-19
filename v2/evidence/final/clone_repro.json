@@ -1,0 +1,41 @@
+{
+  "source_head": "6744bc9d659b1ad4e82e59e9ac1d169612f7696f",
+  "cloned_head": "6744bc9d659b1ad4e82e59e9ac1d169612f7696f",
+  "source_tree_clean_under_v2": true,
+  "suite": {
+    "exit": 0,
+    "total": {
+      "PASS": 352,
+      "NOT RUN": 1,
+      "NOT APPLICABLE": 6
+    }
+  },
+  "steps": {
+    "clone": "PASS",
+    "windows-identity": "PASS",
+    "drivers": "PASS",
+    "sqlcmd-version": "PASS",
+    "sqlcmd": "PASS",
+    "build_v2": "PASS",
+    "build_master_demo": "PASS",
+    "build_queries": "PASS",
+    "build_data_dictionary": "PASS",
+    "build_query_handbook": "PASS",
+    "build_sql_map": "PASS",
+    "publication": "PASS",
+    "manifest": "PASS",
+    "contract": "PASS",
+    "npm-ci": "PASS",
+    "vitest": "PASS",
+    "typescript-vite": "PASS",
+    "odbc": "PASS",
+    "fresh_clone": "PASS",
+    "regression": "PASS",
+    "cleanup": "PASS",
+    "benchmark": "PASS",
+    "inventory": "PASS",
+    "curate": "PASS",
+    "queries-current": "PASS"
+  },
+  "limits": "Local Windows clone before document packaging. Visual review pending."
+}

@@ -1,0 +1,25 @@
+Changed database context to 'MarketLab_t_261220064139_2016_sql'.
+ExchangeCode CurrencyFilledByDefault
+------------ -----------------------
+TEST VND
+Test Outcome ErrorNumber Message
+---- ------- ----------- -------
+PRIMARY KEY: duplicate price row BLOCKED 2627 Violation of PRIMARY KEY constraint 'PK_DailyPrice'. Cannot insert duplicate key in object 'dbo.DailyPrice'. The duplicate key value is (1, 1, 2023-01-03).
+FOREIGN KEY: unknown industry BLOCKED 547 The UPDATE statement conflicted with the FOREIGN KEY constraint "FK_Instrument_Industry". The conflict occurred in database "MarketLab_t_261220064139_2016_sql", table "dbo.Industry", column 'IndustryId'.
+UNIQUE: same ticker on one exchange BLOCKED 2627 Violation of UNIQUE KEY constraint 'UQ_Instrument_Ticker'. Cannot insert duplicate key in object 'dbo.Instrument'. The duplicate key value is (1, ACB).
+NOT NULL: company name BLOCKED 515 Cannot insert the value NULL into column 'CompanyNameVi', table 'MarketLab_t_261220064139_2016_sql.dbo.Instrument'; column does not allow nulls. UPDATE fails.
+CHECK: high below low BLOCKED 547 The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_OHLC". The conflict occurred in database "MarketLab_t_261220064139_2016_sql", table "dbo.DailyPrice".
+CHECK: negative volume BLOCKED 547 The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_Volume". The conflict occurred in database "MarketLab_t_261220064139_2016_sql", table "dbo.DailyPrice", column 'Volume'.
+CHECK: ticker format BLOCKED 547 The UPDATE statement conflicted with the CHECK constraint "CK_Instrument_Ticker". The conflict occurred in database "MarketLab_t_261220064139_2016_sql", table "dbo.Instrument", column 'Ticker'.
+CHECK: weekend trading session BLOCKED 547 The INSERT statement conflicted with the CHECK constraint "CK_TradingSession_Weekday". The conflict occurred in database "MarketLab_t_261220064139_2016_sql", table "dbo.TradingSession", column 'TradeDate'.
+TRIGGER: price outside the calendar BLOCKED 51060 Chỉ được lưu giá cho phiên giao dịch thuộc sàn của mã chứng khoán.
+PricesBefore PricesAfter
+------------ -----------
+60583 60583
+Transaction demonstration: COMMIT, ROLLBACK and an error inside a transaction
+Scenario RowsBefore RowsInsideTransaction RowsAfter Outcome
+-------- ---------- --------------------- --------- -------
+ROLLBACK 0 2 0 Đã phát ROLLBACK: cả hai dòng vừa thêm đều biến mất.
+Scenario RowsBefore RowsInsideTransaction RowsAfter Outcome
+-------- ---------- --------------------- --------- -------
+ERROR 0 NULL 0 Lỗi 515 được bắt; toàn bộ giao dịch đã được hoàn tác. Cannot insert the value NULL into column 'Note', table 'MarketLab_t_261220064139_2016_sql.app.TransactionDemo'; column does not allow nulls. INSERT fails.

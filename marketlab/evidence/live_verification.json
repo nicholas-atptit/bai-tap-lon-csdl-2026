@@ -1,0 +1,203 @@
+{
+ "run_at": "2026-12-20T06:42:44",
+ "database": "MarketLab",
+ "summary": {
+  "PASS": 24,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "NOT RUN": 0,
+  "NOT APPLICABLE": 0
+ },
+ "facts": {
+  "observations": 60583,
+  "instruments": 63,
+  "index_values": 3937,
+  "sessions": 986,
+  "first_date": "2023-01-03",
+  "last_date": "2026-12-18",
+  "missing_sessions": 183,
+  "expected_sessions": 60766,
+  "table_rows": {
+   "app.QueryCatalog": 16,
+   "app.TransactionDemo": 0,
+   "dbo.DailyPrice": 60583,
+   "dbo.Dataset": 2,
+   "dbo.DataSource": 4,
+   "dbo.Exchange": 2,
+   "dbo.IndexPrice": 3937,
+   "dbo.IndexSnapshot": 3,
+   "dbo.IndexSnapshotMember": 90,
+   "dbo.Industry": 29,
+   "dbo.Instrument": 63,
+   "dbo.MarketIndex": 4,
+   "dbo.TradingSession": 1972,
+   "ops.ImportBatch": 2,
+   "ops.ImportReject": 0,
+   "ops.PriceRevision": 0,
+   "ops.SchemaVersion": 11,
+   "ops.SyncJob": 2,
+   "ops.SyncJobItem": 126,
+   "ops.SyncSchedule": 1,
+   "ops.WorkerHeartbeat": 1,
+   "stg.PriceImport": 0
+  },
+  "objects": {
+   "tables": 22,
+   "business_views": 9,
+   "stored_procedures": 11,
+   "functions": 5,
+   "triggers": 1,
+   "foreign_keys": 24,
+   "check_constraints": 35,
+   "unique_indexes_not_pk": 13,
+   "default_constraints": 30,
+   "library_queries": 16
+  }
+ },
+ "checks": [
+  {
+   "area": "environment",
+   "check": "application and database",
+   "status": "PASS",
+   "detail": "MarketLab on SQL Server 17.0.1165.4, app 3.0.0"
+  },
+  {
+   "area": "data provenance",
+   "check": "every stored price came from a provider synchronization",
+   "status": "PASS",
+   "detail": "DNSE_EOD/PROVIDER/PROVIDER_SYNC: 60583"
+  },
+  {
+   "area": "data provenance",
+   "check": "no synthetic or demonstration dataset exists",
+   "status": "PASS",
+   "detail": "DNSE_EOD, USER_UPLOADS"
+  },
+  {
+   "area": "data provenance",
+   "check": "user-upload dataset holds no rows",
+   "status": "PASS",
+   "detail": "0 rows"
+  },
+  {
+   "area": "data provenance",
+   "check": "staging table is empty",
+   "status": "PASS",
+   "detail": "0 rows"
+  },
+  {
+   "area": "data provenance",
+   "check": "no test instrument",
+   "status": "PASS",
+   "detail": "0 matches"
+  },
+  {
+   "area": "integrity",
+   "check": "all foreign keys and checks are enabled and trusted",
+   "status": "PASS",
+   "detail": "0 exceptions"
+  },
+  {
+   "area": "integrity",
+   "check": "DBCC CHECKCONSTRAINTS finds no violating row",
+   "status": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "area": "integrity",
+   "check": "every price falls on a recorded trading session",
+   "status": "PASS",
+   "detail": "0 rows off calendar"
+  },
+  {
+   "area": "security",
+   "check": "ml_reader is neither sysadmin nor db_owner",
+   "status": "PASS",
+   "detail": "sysadmin=0, db_owner=0"
+  },
+  {
+   "area": "security",
+   "check": "ml_operator is neither sysadmin nor db_owner",
+   "status": "PASS",
+   "detail": "sysadmin=0, db_owner=0"
+  },
+  {
+   "area": "coursework",
+   "check": "minimum object counts",
+   "status": "PASS",
+   "detail": "tables=22, business_views=9, stored_procedures=11, functions=5, triggers=1, foreign_keys=24, check_constraints=35, unique_indexes_not_pk=13, default_constraints=30, library_queries=16"
+  },
+  {
+   "area": "UI vs SQL",
+   "check": "overview indicators",
+   "status": "PASS",
+   "detail": "shown (63, 60583, 986, '2026-12-18'), SQL (63, 60583, 986, '2026-12-18')"
+  },
+  {
+   "area": "UI vs SQL",
+   "check": "latest close and volume of every catalogue row",
+   "status": "PASS",
+   "detail": "63 rows compared, 0 differ"
+  },
+  {
+   "area": "export",
+   "check": "complete CSV export equals the table",
+   "status": "PASS",
+   "detail": "60583 rows exported, 60583 in SQL, 0 differ"
+  },
+  {
+   "area": "export",
+   "check": "complete JSON export equals the table",
+   "status": "PASS",
+   "detail": "60583 rows exported, 60583 in SQL, 0 differ"
+  },
+  {
+   "area": "export",
+   "check": "complete XLSX export equals the table",
+   "status": "PASS",
+   "detail": "60583 rows exported, 60583 in SQL, 0 differ"
+  },
+  {
+   "area": "UI vs SQL",
+   "check": "row count of every table in Database Explorer",
+   "status": "PASS",
+   "detail": "22 tables"
+  },
+  {
+   "area": "UI vs SQL",
+   "check": "row count of every view in SQL Lab",
+   "status": "PASS",
+   "detail": "9 views"
+  },
+  {
+   "area": "UI vs SQL",
+   "check": "row count of every business query",
+   "status": "PASS",
+   "detail": "W01=13 W02=63 W03=200 W04=33 W05=20 W06=184 W07=20 W08=7 W09=27 W10=3 W11=2 W12=22 W13=7 W14=24 W15=33 W16=48"
+  },
+  {
+   "area": "application",
+   "check": "every read endpoint answers",
+   "status": "PASS",
+   "detail": "52 requests"
+  },
+  {
+   "area": "data provenance",
+   "check": "no synthetic or forecasting content in any response",
+   "status": "PASS",
+   "detail": "52 responses scanned"
+  },
+  {
+   "area": "reconciliation",
+   "check": "stock prices against DNSE, 2023-01-03 to 2026-12-18",
+   "status": "PASS",
+   "detail": "63 symbols, 60583 provider bars, 60583 stored; missing 0, extra 0, price differences 0, volume differences 0"
+  },
+  {
+   "area": "reconciliation",
+   "check": "index values against DNSE, 2023-01-03 to 2026-12-18",
+   "status": "PASS",
+   "detail": "4 symbols, 3937 provider bars, 3937 stored; missing 0, extra 0, price differences 0, volume differences 0"
+  }
+ ]
+}

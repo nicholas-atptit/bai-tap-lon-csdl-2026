@@ -1,0 +1,24 @@
+Changed database context to 'MarketLabV2_Demo'.
+--- A. Caller transaction: work 1 succeeds; a conflicting repeat fails INSIDE the procedure; the savepoint undoes only that call, work 1 survives
+    error 51012; XACT_STATE=1  (1 = transaction still usable)
+Work1StillThere|Close_
+---------------|------
+1|20.500000
+OpenTransactions
+----------------
+1
+AfterRollback
+-------------
+0
+--- B. The same kind of rule enforced by a TRIGGER (raw INSERT): the transaction is DOOMED (XACT_STATE = -1) - the only legal move is ROLLBACK
+    error 51041; XACT_STATE=-1  (-1 = doomed)
+    -> ROLLBACK (the only option)
+OpenTransactions
+----------------
+0
+--- C. That is why the PROCEDURE checks the same rule BEFORE writing: through usp_AddPrediction the identical mistake is recoverable (state 1)
+    error 51041; XACT_STATE=1  (1 = recoverable)
+--- D. Durability of the audit trail: the import ledger keeps a FAILED row even though the load rolled back (see demo 3)
+FailedBatchesInLedger
+---------------------
+4

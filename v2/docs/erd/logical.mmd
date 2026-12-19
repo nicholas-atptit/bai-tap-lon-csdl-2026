@@ -1,0 +1,178 @@
+erDiagram
+  ImportBatch ||--o{ DailyPrice : "FK_DailyPrice_Batch"
+  Stock ||--o{ DailyPrice : "FK_DailyPrice_Stock"
+  TradingDay ||--o{ DailyPrice : "FK_DailyPrice_TradingDay"
+  Market ||--o{ Dataset : "FK_Dataset_Market"
+  StockIndex |o--o{ Dataset : "FK_Dataset_UniverseIndex"
+  ModelRun ||--o{ ForecastOrigin : "FK_ForecastOrigin_Run"
+  Dataset ||--o{ ImportBatch : "FK_ImportBatch_Dataset"
+  ImportBatch ||--o{ ImportReject : "FK_ImportReject_Batch"
+  StockIndex ||--o{ IndexMembership : "FK_IndexMembership_Index"
+  Stock ||--o{ IndexMembership : "FK_IndexMembership_Stock"
+  Dataset ||--o{ ModelRun : "FK_ModelRun_Dataset"
+  ForecastModel ||--o{ ModelRun : "FK_ModelRun_Model"
+  TargetDefinition ||--o{ ModelRun : "FK_ModelRun_Target"
+  ForecastOrigin ||--o{ Prediction : "FK_Prediction_ForecastOrigin"
+  ModelRun ||--o{ Prediction : "FK_Prediction_Run"
+  Stock ||--o{ Prediction : "FK_Prediction_Stock"
+  DailyPrice ||--o{ PriceCorrectionLog : "FK_PriceCorrection_Price"
+  Market ||--o{ StockIndex : "FK_StockIndex_Market"
+  Industry |o--o{ Stock : "FK_Stock_Industry"
+  Market ||--o{ Stock : "FK_Stock_Market"
+  Dataset ||--o{ TradingDay : "FK_TradingDay_Dataset"
+  DailyPrice {
+    int DatasetId PK,FK
+    int StockId PK,FK
+    date TradeDate PK,FK
+    decimal(19_6) OpenPrice
+    decimal(19_6) HighPrice
+    decimal(19_6) LowPrice
+    decimal(19_6) ClosePrice
+    bigint Volume
+    datetime2(0) LoadedAt
+    int BatchId FK
+  }
+  Dataset {
+    int DatasetId PK
+    varchar(80) DatasetCode UK
+    int MarketId FK
+    varchar(20) DataKind
+    varchar(40) PriceBasis
+    nvarchar(100) PriceUnit
+    date ObservedThrough
+    nvarchar(400) ManifestPath
+    nvarchar(1000) ProvenanceNote
+    varchar(12) AdjustmentBasis
+    varchar(40) RightsStatus
+    int UniverseIndexId FK "NULL"
+  }
+  ForecastModel {
+    int ModelId PK
+    varchar(70) ModelCode UK
+    nvarchar(160) ModelName
+    nvarchar(500) MethodNote
+  }
+  ForecastOrigin {
+    int RunId PK,FK
+    date OriginDate PK
+    date TargetDate
+  }
+  ImportBatch {
+    int BatchId PK
+    int DatasetId FK,UK
+    varchar(24) SourceKind
+    nvarchar(200) SourceLabel
+    char(64) SourceSha256 "NULL"
+    int RowsReceived
+    int RowsAccepted
+    int RowsAlreadyPresent
+    int RowsRejected
+    varchar(6) Status
+    nvarchar(400) FailureReason "NULL"
+    datetime2(0) StartedAt
+    datetime2(0) FinishedAt "NULL"
+    sysname ImportedBy
+  }
+  ImportReject {
+    int BatchId PK,FK
+    int RowNumber PK
+    varchar(24) ReasonCode
+    nvarchar(400) ReasonDetail "NULL"
+    nvarchar(1000) RawRecord
+  }
+  IndexMembership {
+    int IndexId PK,FK
+    int StockId PK,FK
+    date ValidFrom PK
+    date ValidTo
+    nvarchar(500) EvidenceNote
+  }
+  Industry {
+    int IndustryId PK
+    varchar(30) IndustryCode UK
+    nvarchar(120) IndustryName
+    nvarchar(400) EvidenceNote
+  }
+  Market {
+    int MarketId PK
+    varchar(12) MarketCode UK
+    nvarchar(120) MarketName
+    char(3) CurrencyCode
+  }
+  ModelRun {
+    int RunId PK
+    varchar(100) RunCode UK
+    int ModelId FK
+    int DatasetId FK
+    int TargetId FK
+    date TrainStart
+    date TrainEnd
+    date ValidationEnd
+    decimal(12_6) SelectedC "NULL"
+    decimal(9_8) Threshold
+    varchar(40) EvaluationClass
+    nvarchar(200) SourceRun
+    datetime2(0) CompletedAt "NULL"
+  }
+  Prediction {
+    int RunId PK,FK
+    int StockId PK,FK
+    date OriginDate PK,FK
+    decimal(19_16) ProbabilityPositive
+    datetime2(0) LoadedAt
+  }
+  PriceCorrectionLog {
+    int CorrectionId PK
+    int DatasetId FK
+    int StockId FK
+    date TradeDate FK
+    decimal(19_6) OldOpen
+    decimal(19_6) OldHigh
+    decimal(19_6) OldLow
+    decimal(19_6) OldClose
+    bigint OldVolume
+    decimal(19_6) NewOpen
+    decimal(19_6) NewHigh
+    decimal(19_6) NewLow
+    decimal(19_6) NewClose
+    bigint NewVolume
+    nvarchar(400) Reason
+    sysname CorrectedBy
+    datetime2(0) CorrectedAt
+  }
+  Stock {
+    int StockId PK
+    int MarketId FK
+    varchar(20) Ticker
+    nvarchar(200) CompanyName "NULL"
+    int IndustryId FK "NULL"
+    bit IsSynthetic
+  }
+  StockIndex {
+    int IndexId PK
+    int MarketId FK
+    varchar(20) IndexCode
+    nvarchar(150) IndexName
+  }
+  TargetDefinition {
+    int TargetId PK
+    varchar(50) TargetCode UK
+    int HorizonSessions
+    varchar(40) OutputType
+    varchar(80) LabelRule
+  }
+  TradingDay {
+    int DatasetId PK,FK
+    date TradeDate PK
+  }
+  DailyPriceImport {
+    uniqueidentifier StageKey PK
+    int RowNumber PK
+    varchar(40) Ticker "NULL"
+    varchar(30) TradeDate "NULL"
+    varchar(40) OpenPrice "NULL"
+    varchar(40) HighPrice "NULL"
+    varchar(40) LowPrice "NULL"
+    varchar(40) ClosePrice "NULL"
+    varchar(40) Volume "NULL"
+  }

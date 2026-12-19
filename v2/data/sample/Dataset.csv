@@ -1,0 +1,4 @@
+DatasetId,DatasetCode,MarketId,DataKind,PriceBasis,PriceUnit,ObservedThrough,ManifestPath,ProvenanceNote,AdjustmentBasis,RightsStatus,UniverseIndexId
+1,SYNTHETIC_DEMO_V1,1,SYNTHETIC,SOURCE_CLOSE,Đơn vị mô phỏng,2025-02-19,data/sample/tables.json,"DỮ LIỆU MÔ PHỎNG, không phải giao dịch hay kết quả nghiên cứu.",UNADJUSTED,SYNTHETIC_OWN,1
+2,SYNTHETIC_DEMO_V2_ALT,1,SYNTHETIC,SOURCE_CLOSE,Nghìn đơn vị mô phỏng (x1000),2025-02-19,v2/data/sample/tables.json,"DỮ LIỆU MÔ PHỎNG V2: giá V1 nhân 1000, có khoảng trống cố ý và universe theo thời điểm.",UNADJUSTED,SYNTHETIC_OWN,2
+3,SYNTHETIC_IMPORT_SANDBOX,1,SYNTHETIC,SOURCE_CLOSE,Đơn vị mô phỏng,2025-02-19,v2/sql/11_import_demo.sql,DỮ LIỆU MÔ PHỎNG: dataset rỗng dành cho demo nhập file có sổ cái.,UNADJUSTED,SYNTHETIC_OWN,

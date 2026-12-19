@@ -1,0 +1,15 @@
+{
+  "baseline": "c8f7c3924594e8b135e4f02a7548a9bdddcd8a38",
+  "scope": "Historical host identifier only. No exemption for secrets, other paths, edits or V2.",
+  "reason": "Public upstream main already contains the machine name. Preserve historical bytes for COMPAT-00.",
+  "files": {
+    "report/MarketLabVN30_Report.docx": "9f4f752112a011399ab28fa836874d072788ab7866aebccfbaee9c538ce9a304",
+    "report/MarketLabVN30_Report.md": "80eb19a1b0528d7a62dbf2c0673a64208d0f5c44c12739be17f4a83d21d9cdea",
+    "report/MarketLabVN30_Report.pdf": "5aa3f2ecee145acf74c5834e869e36fa35bbfac83a93723f101a244898b8bb6a",
+    "tests/publication_evidence/controlled_import_conflict.log": "1d809d334964d29bb6ae1090a2f00ce6a48b8281c7b76be6429b48efd60e24fa",
+    "tests/publication_evidence/preflight.log": "0f3e617f49f0b409f2c534e54bcc3466d5a934a10cd0bb4e4ca74d023b32cfed",
+    "tests/reference_evidence/10_preflight.log": "0f3e617f49f0b409f2c534e54bcc3466d5a934a10cd0bb4e4ca74d023b32cfed",
+    "tests/reference_evidence/expected_import_conflict_demo.log": "1d809d334964d29bb6ae1090a2f00ce6a48b8281c7b76be6429b48efd60e24fa",
+    "tests/reference_evidence/expected_migration_refusal.log": "f696ea4627b71c2d1bd0964c9d0999209bed483ae7ac63bb4f0ff74de9c990b5"
+  }
+}

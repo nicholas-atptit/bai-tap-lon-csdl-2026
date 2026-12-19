@@ -1,165 +1,383 @@
-# MarketLab VN30 — Bài tập lớn Hệ quản trị cơ sở dữ liệu
+# MarketLab — Thiết kế và triển khai cơ sở dữ liệu quan hệ quản lý dữ liệu thị trường tài chính
 
-Hệ thống SQL Server quản lý dữ liệu thị trường và **các dự báo đã có**, minh họa thiết kế quan hệ 3NF, toàn vẹn dữ liệu, truy vấn và transaction. Dự án không huấn luyện AI và không cần website.
+Bài tập lớn học phần **Hệ quản trị cơ sở dữ liệu (INT14167)** — Học viện Công nghệ Bưu chính Viễn thông (PTIT).
 
-**Bắt đầu:** [cài đặt](docs/INSTALLATION_GUIDE.md) → [demo SSMS](docs/DEMO_GUIDE.md). Thành viên nhóm đọc [bàn giao](docs/TEAM_HANDOFF.md), [hướng dẫn báo cáo](docs/REPORT_WRITING_GUIDE.md) và [hướng dẫn slide](docs/SLIDE_BUILD_GUIDE.md).
+MarketLab lưu dữ liệu giá cuối phiên của cổ phiếu HOSE/HNX trong Microsoft SQL Server, bảo vệ dữ liệu bằng
+ràng buộc, giao dịch và phân quyền tối thiểu, đồng bộ định kỳ từ các API công khai, và khai thác dữ liệu qua một
+ứng dụng web tiếng Việt gồm năm phân hệ. Sản phẩm hiện hành nằm trong thư mục [`marketlab/`](marketlab/README.md);
+các thư mục `v2/`, `sql/`, `docs/`, `report/`, `slides/` là các phiên bản bài tập trước, được giữ nguyên để tra cứu
+lịch sử.
+
+> **Dữ liệu nhà cung cấp không được phân phối lại trong kho này.** Quyền phân phối lại dữ liệu DNSE/VNDIRECT chưa
+> được xác lập. Kho chứa mã nguồn, lược đồ, tài liệu và bằng chứng tổng hợp; tệp dữ liệu thô
+> `02_populate_genuine_data.sql` được tái tạo cục bộ bằng một lệnh có sẵn (xem mục 10).
+
+---
 
 ## 1. Giới thiệu
 
-MarketLab VN30 nối dữ liệu giá theo phiên với dự báo xác suất tăng giá, theo đúng dataset, mã, ngày gốc, ngày mục tiêu và lần chạy. Bản công khai là bộ bài tập độc lập dùng **dữ liệu mô phỏng**; chỉ có thống kê tổng hợp của nghiên cứu trong tài liệu tham khảo.
+Dữ liệu giá chứng khoán theo phiên tưởng như đơn giản nhưng rất dễ sai khi được lưu trong các tệp rời: một mã có
+thể xuất hiện hai lần trong cùng một ngày, giá cao nhất có thể thấp hơn giá thấp nhất, ngày nghỉ lễ có thể bị ghi
+như một phiên giao dịch, và một lần nhập lỗi có thể phá hỏng toàn bộ chuỗi thời gian. MarketLab đặt các quy tắc đó
+vào chính SQL Server thay vì chỉ tin vào giao diện: khóa chính, khóa ngoại, ràng buộc CHECK, trigger, thủ tục nhập
+dữ liệu all-or-nothing và phân quyền theo vai trò.
 
-## 2. Bài toán
+Ứng dụng đi kèm giúp người dùng cuối nhìn thấy cùng một dữ liệu mà cơ sở dữ liệu bảo vệ: duyệt danh mục và biểu đồ
+giá, nhập tệp CSV/XLSX có xem trước, xuất CSV/XLSX/JSON, đồng bộ từ nhà cung cấp, khám phá lược đồ từ `sys.*`, và
+chạy 16 truy vấn nghiệp vụ cùng các view, thủ tục, hàm, giao dịch mẫu ngay trong trình duyệt.
 
-Giá và dự báo rời rạc dễ bị trùng khóa, ghép nhầm thời điểm hoặc chấm dự báo khi chưa có giá mục tiêu. CSDL cần giữ nguồn/đơn vị, lịch phiên, cấu hình run và quy tắc đánh giá rõ ràng; dữ liệu thiếu phải còn nhìn thấy.
+## 2. Thành viên nhóm
 
-## 3. Mục tiêu
+| Họ và tên | Mã sinh viên | Vai trò |
+|---|---|---|
+| Lương Minh Quân | D24DCKD070 | Thiết kế cơ sở dữ liệu, backend, đồng bộ dữ liệu, báo cáo |
+| Phùng Quốc Khánh Nam | D24DCKD059 | Giao diện web, kiểm thử, slide và kịch bản thuyết trình |
 
-- Thiết kế 13 bảng, PK/FK/UNIQUE/CHECK/DEFAULT và các trigger liên bảng.
-- Thực hiện 16 truy vấn, 4 stored procedures, 3 functions và 4 views.
-- Chỉ đánh giá dự báo đủ giá đầu/cuối và đã trưởng thành; so sánh các run trên cùng quan sát.
-- Minh họa từ chối dữ liệu sai và ROLLBACK bằng SQL chạy được.
+Giảng viên hướng dẫn: **Vũ Tiến Tài**. Học phần: Hệ quản trị cơ sở dữ liệu — INT14167.
 
-## 4. Phạm vi
+## 3. Mục tiêu nghiệp vụ
 
-Quản lý danh mục, OHLCV, lịch phiên, thành phần chỉ số có hiệu lực, mô hình, lần chạy và dự báo xác suất. Không cung cấp khuyến nghị đầu tư, lịch sử thành phần VN30 đầy đủ, benchmark xác nhận hay hệ thống huấn luyện mô hình. [Yêu cầu nghiệp vụ](docs/REQUIREMENTS.md).
+- **Một nguồn dữ liệu giá duy nhất** cho cổ phiếu và chỉ số HOSE/HNX, có ngày hiệu lực và nguồn gốc cho từng dòng.
+- **Toàn vẹn dữ liệu ở tầng CSDL**: không trùng quan sát, OHLC hợp lệ, phiên giao dịch phải nằm trong lịch, mọi dòng
+  giá phải thuộc một lô nhập và một tập dữ liệu.
+- **Nhập dữ liệu có kiểm soát**: xem trước, phân loại từng dòng, từ chối dòng sai, không ghi một phần.
+- **Đồng bộ lặp lại được**: tác vụ nền theo lịch, chạy tay, chạy lại toàn bộ lịch sử; dòng trùng được bỏ qua, giá bị
+  nhà cung cấp điều chỉnh được đưa vào hàng chờ duyệt thay vì ghi đè.
+- **Học và kiểm chứng SQL**: 16 truy vấn nghiệp vụ, 9 view, 11 thủ tục, 5 hàm, trigger và các tình huống
+  COMMIT/ROLLBACK chạy được ngay trong ứng dụng.
+- **Truy vết yêu cầu**: mỗi yêu cầu của học phần ánh xạ tới SQL, đối tượng CSDL, màn hình và bài kiểm thử.
+
+## 4. Kiến trúc hệ thống
+
+```text
+┌──────────────────────────────┐
+│ Trình duyệt (React 19 + TS)  │  http://127.0.0.1:8010
+│ 5 phân hệ, tiếng Việt        │
+└──────────────┬───────────────┘
+               │ JSON /api/*
+┌──────────────▼───────────────┐        ┌─────────────────────────┐
+│ FastAPI + Uvicorn            │        │ Worker đồng bộ (tiến    │
+│ kiểm tra tham số, xuất/nhập  │        │ trình riêng, 30 giây)   │
+└──────────────┬───────────────┘        └────────────┬────────────┘
+               │ pyodbc, Windows Authentication      │
+┌──────────────▼─────────────────────────────────────▼────────────┐
+│ SQL Server — CSDL MarketLab                                     │
+│  dbo : bảng nghiệp vụ, view, hàm, thủ tục, trigger              │
+│  ops : lô nhập, lịch đồng bộ, hàng chờ duyệt, phiên bản lược đồ │
+│  stg : bảng tạm nhận dữ liệu tệp trước khi kiểm tra             │
+│  app : thư viện truy vấn, metadata, demo giao dịch              │
+└──────────────┬──────────────────────────────────────────────────┘
+               │ HTTPS, API công khai không cần khóa
+      ┌────────▼─────────┐      ┌──────────────────────┐
+      │ DNSE chart API   │      │ VNDIRECT finfo API   │
+      │ OHLCV cuối phiên │      │ danh mục, ngành, rổ  │
+      └──────────────────┘      └──────────────────────┘
+```
+
+Mỗi yêu cầu HTTP mở một kết nối ngắn rồi `EXECUTE AS USER` vào `ml_reader` (chỉ đọc) hoặc `ml_operator` (được ghi
+qua thủ tục). Không có mật khẩu trong kho, không có SQL tự do từ trình duyệt, và ứng dụng chỉ nghe trên
+`127.0.0.1`.
 
 ## 5. Công nghệ
 
-T-SQL, SQL Server, SSMS hoặc `sqlcmd`; Git/GitHub để phối hợp. Đã chạy trên **SQL Server 2025 Standard Developer, 17.0.1145.4**. Mục tiêu tương thích 2016 SP1+ trong chú thích SQL chưa phải chứng nhận runtime Express/2016. SQL demo không cần Python. Python 3.10+ dùng cho kiểm chứng tùy chọn; PyMuPDF/Pillow dùng cho QA tài liệu.
-
-## 6. Kiến trúc và thư mục
-
-```text
-README.md / CONTRIBUTING.md
-docs/                 Thiết kế, hướng dẫn nhóm, kiểm toán công bố
-  diagrams/           ERD Mermaid, SVG, PNG, PDF
-sql/                  SQL đã kiểm chứng, gồm all_in_one.sql
-data/sample/          CSV + JSON hoàn toàn mô phỏng
-data/manifests/       Chỉ manifest dữ liệu mô phỏng
-scripts/              Chạy demo, tái tạo SQL mẫu và kiểm chứng công khai
-tests/                Unit tests, fixture DDL cũ, bằng chứng đã rà soát
-report/               Báo cáo tham khảo MD, DOCX, PDF
-slides/               Slide tham khảo MD, PPTX, PDF
-```
-
-Luồng dữ liệu: danh mục + Dataset/TradingDay → DailyPrice; ForecastModel + TargetDefinition + Dataset → ModelRun → ForecastOrigin/Prediction → hàm đủ điều kiện → view/procedure đánh giá. [Tổng quan](docs/PROJECT_OVERVIEW.md).
-
-## 7. Bảng và quan hệ
-
-|Bảng|Vai trò / khóa chính|
+| Lớp | Công nghệ |
 |---|---|
-|Market|Thị trường; MarketId|
-|Industry|Ngành có bằng chứng hoặc nhãn mô phỏng; IndustryId|
-|Stock|Mã trong thị trường; StockId; UNIQUE(MarketId,Ticker)|
-|Dataset|Phạm vi nguồn, loại dữ liệu, đơn vị, ngày đã quan sát; DatasetId|
-|TradingDay|Lịch riêng từng dataset; (DatasetId,TradeDate)|
-|DailyPrice|OHLCV; **(DatasetId,StockId,TradeDate)**|
-|StockIndex|Chỉ số theo thị trường; IndexId|
-|IndexMembership|Giải N–N chỉ số–mã; (IndexId,StockId,ValidFrom)|
-|ForecastModel|Phương pháp dự báo; ModelId|
-|TargetDefinition|Định nghĩa đầu ra và horizon; TargetId|
-|ModelRun|Cấu hình một lần chạy; RunId|
-|ForecastOrigin|Ngày mục tiêu theo (RunId,OriginDate)|
-|Prediction|Xác suất theo (RunId,StockId,OriginDate)|
+| Cơ sở dữ liệu | Microsoft SQL Server 2019+ (kiểm thử trên 17.0.1165.4), T-SQL, SSMS / `sqlcmd` |
+| Backend | Python 3.11+ (kiểm thử trên 3.14), FastAPI, Uvicorn, pyodbc, httpx, openpyxl |
+| Frontend | React 19, TypeScript, Vite, Vitest, Testing Library |
+| Kiểm thử | pytest (unit, database, ingestion/API, browser), Playwright với Microsoft Edge |
+| Công cụ | Windows, PowerShell 7, `uv`, Node.js 20+, ODBC Driver 18 for SQL Server |
 
-Schema hiện hành có 73 cột, 16 FK với 18 cặp cột. IndustryId của Stock có thể NULL; FK khác bắt buộc. Không cascade xóa. [Thiết kế](docs/DATABASE_DESIGN.md), [từ điển từng cột](docs/DATA_DICTIONARY.md).
+## 6. Thiết kế cơ sở dữ liệu
 
-## 8. ERD
+### 6.1. Mô hình và chuẩn hóa
 
-![ERD 13 bảng](docs/diagrams/marketlab_erd.svg)
+Lược đồ quan hệ đạt **3NF** với 11 bảng nghiệp vụ trong schema `dbo` (22 bảng người dùng nếu tính cả `ops`, `stg`,
+`app`). Các bảng chính:
 
-[PDF để phóng to](docs/diagrams/marketlab_erd.pdf) · [PNG](docs/diagrams/marketlab_erd.png) · [nguồn Mermaid](docs/diagrams/marketlab_erd.mmd). Sơ đồ đầy đủ khá dày; khi trình bày nên phóng to từng nhóm.
-
-## 9. Chuẩn hóa
-
-Prediction có khóa (RunId,StockId,OriginDate), nhưng `(RunId,OriginDate) → TargetDate`. Tách ForecastOrigin loại phụ thuộc bộ phận, JOIN lại bằng FK ghép không nhân bản ghi. Không lưu lặp tên mô hình, ngành, đơn vị giá hoặc ActualLabel trong Prediction. [Phân tích 1NF/2NF/3NF và migration](docs/NORMALIZATION.md).
-
-## 10. Dữ liệu
-
-|Phạm vi|Nội dung|Có trong GitHub?|
+| Bảng | Vai trò | Khóa |
 |---|---|---|
-|SYNTHETIC DEMONSTRATION DATA|8 mã DEMO, 2 ngành giả định, 42 ngày lịch, 280 giá, 258 dự báo, 34 ForecastOrigin; horizon 5|Có, chỉ để học và demo|
-|Đủ điều kiện mô phỏng|256 dự báo, 128/run; 2 thiếu endpoint|Có; không phải kết quả thị trường|
-|REAL RESEARCH DATA|30 mã, 1.200 giá, 1.200 dự báo; tập con retrospective, horizon 20|Không có bản ghi hoặc manifest nguồn; chỉ thống kê trong báo cáo|
+| `dbo.Exchange` | Sàn giao dịch, tiền tệ, biên độ giá | `ExchangeId` |
+| `dbo.Industry` | Ngành ICB phân cấp | `IndustryId`, `ParentIndustryId` |
+| `dbo.Instrument` | Cổ phiếu đang/theo dõi | `InstrumentId`; `UNIQUE(ExchangeId, Ticker)` |
+| `dbo.Dataset` | Tập dữ liệu và nguồn gốc | `DatasetId` |
+| `dbo.DataSource` | Nhà cung cấp, URL, ghi chú quyền | `SourceId` |
+| `dbo.TradingSession` | Lịch phiên theo sàn | `(ExchangeId, TradeDate)` |
+| `dbo.DailyPrice` | OHLCV cuối phiên | `(DatasetId, InstrumentId, TradeDate)` |
+| `dbo.MarketIndex` | Chỉ số VNINDEX, VN30, HNX, HNX30 | `IndexId` |
+| `dbo.IndexSnapshot` | Ảnh chụp thành phần chỉ số theo ngày | `SnapshotId` |
+| `dbo.IndexSnapshotMember` | Giải N–N chỉ số–mã | `(SnapshotId, InstrumentId)` |
+| `dbo.IndexPrice` | Giá trị chỉ số theo phiên | `(DatasetId, IndexId, TradeDate)` |
 
-Lịch demo bỏ cuối tuần, không khẳng định là lịch HOSE. Quyền phân phối dữ liệu nghiên cứu còn UNKNOWN nên dữ liệu đó được giữ riêng. [Kiểm kê công khai](docs/DATA_INVENTORY.md), [manifest demo](data/manifests/demo_manifest.json).
+Các bảng vận hành `ops.ImportBatch`, `ops.ImportReject`, `ops.PriceRevision`, `ops.SyncJob`, `ops.SyncSchedule`,
+`ops.SchemaVersion`… lưu lô nhập, dòng bị từ chối, hàng chờ điều chỉnh giá, lịch sử đồng bộ và phiên bản script.
+Bảng `stg.PriceImport` là vùng đệm cho tệp tải lên.
 
-## 11. Cài đặt
+Thiết kế loại bỏ phụ thuộc bắc cầu: `Ticker → Exchange → Currency, PriceLimit` tách thành `Exchange`;
+`Ticker → Industry → Sector` tách thành `Industry`; tên công ty, sàn và đơn vị giá không lặp trong `DailyPrice`.
+`DailyPrice` giữ khóa ngoại ghép `(DatasetId, BatchId)` để lô nhập và tập dữ liệu không bao giờ mâu thuẫn. Phân tích
+đầy đủ 1NF/2NF/3NF, khóa dự tuyển và phụ thuộc hàm nằm trong [`docs/NORMALIZATION.md`](marketlab/docs/NORMALIZATION.md).
+
+### 6.2. Đối tượng CSDL
+
+Theo bằng chứng kiểm chứng trên CSDL vận hành (`marketlab/evidence/live_verification.json`):
+
+| Nhóm | Số lượng |
+|---|---|
+| Bảng nghiệp vụ `dbo` | 11 |
+| Tổng bảng người dùng | 22 |
+| View nghiệp vụ | 9 |
+| Thủ tục lưu trữ | 11 |
+| Hàm do người dùng định nghĩa | 5 |
+| Trigger | 1 (`trg_DailyPrice_TradingSession`) |
+| Khóa ngoại | 24 |
+| Ràng buộc CHECK | 35 |
+| Unique index (không tính PK) | 13 |
+| Default constraint | 30 |
+| Truy vấn trong thư viện | 16 (`W01`–`W16`) |
+
+Bộ SQL đầy đủ nằm trong [`marketlab/database/versioned`](marketlab/database/versioned) (V001–V004, chạy một lần, có
+checksum) và [`marketlab/database/repeatable`](marketlab/database/repeatable) (R01–R07, `CREATE OR ALTER`).
+
+### 6.3. ERD
+
+![ERD khái niệm](marketlab/docs/erd/conceptual.png)
+
+- [ERD khái niệm (SVG)](marketlab/docs/erd/conceptual.svg)
+- [ERD vật lý — nhóm thị trường](marketlab/docs/erd/physical-market.svg)
+- [ERD vật lý — nhóm vận hành](marketlab/docs/erd/physical-operations.svg)
+- [ERD vật lý — nhóm tham chiếu](marketlab/docs/erd/physical-reference.svg)
+- Mã nguồn sơ đồ: [`marketlab/docs/erd/model.json`](marketlab/docs/erd/model.json)
+
+## 7. Ảnh chụp ứng dụng
+
+Các ảnh dưới đây được chụp từ ứng dụng đang chạy với dữ liệu thật, dùng cho báo cáo và slide của bài tập.
+
+| Tổng quan | Dữ liệu thị trường |
+|---|---|
+| ![Tổng quan](marketlab/deliverables/screenshots/overview.png) | ![Dữ liệu thị trường](marketlab/deliverables/screenshots/market-instruments.png) |
+
+| Đồng bộ nhà cung cấp | Thực hành SQL |
+|---|---|
+| ![Đồng bộ](marketlab/deliverables/screenshots/data-sync.png) | ![Thực hành SQL](marketlab/deliverables/screenshots/lab-query.png) |
+
+Bộ ảnh đầy đủ (31 ảnh, kèm `marks.json` chứa toạ độ điểm nhấn dùng khi dựng slide) nằm trong
+[`marketlab/deliverables/screenshots`](marketlab/deliverables/screenshots).
+
+## 8. Chức năng chính
+
+1. **Tổng quan** — số mã, số quan sát, phiên mới nhất, độ phủ dữ liệu, biểu đồ và cảnh báo chất lượng.
+2. **Dữ liệu thị trường** — danh mục cổ phiếu, hồ sơ doanh nghiệp, biểu đồ nến, so sánh nhiều mã, thống kê kỳ,
+   lịch giao dịch; thêm mã mới hoặc tạm dừng theo dõi.
+3. **Quản lý dữ liệu** — nhập CSV/XLSX hai bước (xem trước rồi ghi), báo cáo dòng bị từ chối, lịch sử lô nhập, xuất
+   CSV/XLSX/JSON, đồng bộ tay và tự động, theo dõi tiến trình worker.
+4. **Khám phá cơ sở dữ liệu** — duyệt bảng/view từ `sys.*`, xem cột, khóa, ràng buộc, chỉ mục, quan hệ và ERD; hiển
+   thị số dòng thực tế.
+5. **Thực hành SQL** — chạy 16 truy vấn tham số hóa, 9 view, 11 thủ tục, 5 hàm; minh họa CHECK/FK/NOT NULL bị từ chối,
+   COMMIT/ROLLBACK và lỗi trong giao dịch; mọi thay đổi của phần minh họa đều được hoàn nguyên.
+
+Điểm nhấn kỹ thuật: nhập dữ liệu all-or-nothing qua `stg.PriceImport` + `dbo.usp_ImportDailyPrices`; chống chạy
+đồng thời bằng `sp_getapplock` và unique filtered index; phân quyền `ml_reader`/`ml_operator`; trigger buộc mỗi
+dòng giá phải có phiên tương ứng; hàng chờ `ops.PriceRevision` cho giá bị nhà cung cấp điều chỉnh.
+
+## 9. Cài đặt
+
+Yêu cầu:
+
+- Windows 10/11.
+- SQL Server 2019 trở lên (đã kiểm thử trên 17.0 Developer) với đăng nhập Windows được phép tạo CSDL.
+- ODBC Driver 18 for SQL Server.
+- PowerShell 7, [`uv`](https://docs.astral.sh/uv/), Node.js 20+.
+- Mạng cho lần chạy đầu (tải thư viện và dữ liệu nhà cung cấp).
 
 ```powershell
 git clone https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026.git
 cd bai-tap-lon-csdl-2026
 ```
 
-Mở SSMS, kết nối instance của bạn bằng tài khoản có quyền tạo database. Máy tác giả dùng `.` và Windows Authentication; máy khác có thể có tên instance khác. Mở [sql/all_in_one.sql](sql/all_in_one.sql), chạy toàn bộ bằng F5; không cần SQLCMD mode, đường dẫn ổ K hay nguồn riêng. Không chạy trên database nghiên cứu. [Chi tiết cài đặt và xử lý lỗi](docs/INSTALLATION_GUIDE.md).
+## 10. Triển khai cơ sở dữ liệu
 
-## 12. Thứ tự SQL
-
-Dùng **một** cách: `all_in_one.sql` đã ghép 00–06; hoặc lần lượt 00 tạo DB → 01 bảng → 02 ràng buộc/index/trigger → 03 dữ liệu mô phỏng → 04 functions → 05 views → 06 procedures. Sau đó: **10 preflight → 09 demo → 07 queries → 08 validation**. File 12 là truy vấn tổng hợp tùy chọn trên DB nghiên cứu riêng, không thuộc đường chạy công khai.
-
-Script tạo database nếu chưa có, không DROP/reset; có bảo vệ database không thuộc MarketLab. Không sửa script để vượt qua kiểm tra bảo vệ.
-
-## 13. Truy vấn nghiệp vụ
-
-[07_business_queries.sql](sql/07_business_queries.sql) có Q01–Q16: SELECT; INNER/LEFT/FULL JOIN; GROUP BY; HAVING; subquery; UNION; INTERSECT; EXCEPT; LIKE; BETWEEN; TOP; functions và views. [Giải thích từng truy vấn](docs/BUSINESS_QUERIES.md). Kết quả 0 dòng của truy vấn phát hiện thiếu dữ liệu có thể hợp lệ; phải phân biệt với không có output.
-
-## 14. Procedures, functions, views
-
-|Nhóm|Đối tượng|
-|---|---|
-|4 procedures|usp_InsertDailyPrice, usp_AddPrediction, usp_GetModelPerformance, usp_CompareModels|
-|3 functions|fn_CalculateReturn, fn_CheckPredictionDirection, fn_EligiblePredictions|
-|4 views|vw_LatestStockPrice, vw_StudyUniverse, vw_VN30SnapshotJune2026, vw_ModelPerformance|
-
-Mã nguồn tại [06](sql/06_stored_procedures.sql), [04](sql/04_functions.sql), [05](sql/05_views.sql). CompareModels chỉ dùng giao (StockId,OriginDate,TargetDate), cùng dataset/mục tiêu. Nhãn thực bằng 1 khi Close mục tiêu > Close gốc; bằng 0 khi giảm hoặc hòa. Cần TargetDate ≤ AsOfDate và ObservedThrough cùng đủ hai giá. Accuracy/Brier/log loss là mô tả; không tự suy ra ưu thế thống kê.
-
-## 15. Kiểm thử
-
-[44 ca SQL](sql/08_validation_tests.sql) gồm ca hợp lệ và 30 ca từ chối có chủ đích, dùng transaction/ROLLBACK. Trình kiểm chứng công khai không triển khai lại DB: preflight chỉ đọc trước, chụp hash tất cả hàng/cột của 13 bảng, chạy 44 ca/16 query/demo, tính lại chỉ tiêu bằng Python rồi so hash sau. Chỉ chấp nhận database mô phỏng đã triển khai.
+### Cách 1 — Một lệnh (khuyến nghị)
 
 ```powershell
-python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
-python -X utf8 scripts/check_publication.py
-python -X utf8 scripts/run_public_regression.py --server .
+pwsh -ExecutionPolicy Bypass -File .\marketlab\Start-MarketLab.ps1
 ```
 
-Các lệnh trên cần Python, riêng regression cần `sqlcmd` và DB demo có sẵn. [Hướng dẫn kiểm chứng](tests/README.md). Kết quả cũ trong `tests/reference_evidence` được ghi rõ là lịch sử; không dùng receipt cũ để tuyên bố máy người đọc đã PASS.
+Script kiểm tra phụ thuộc và SQL Server, tạo hoặc nâng cấp CSDL `MarketLab` (**không bao giờ DROP**), nạp danh mục
+lần đầu, dựng giao diện nếu cần, chạy web server và worker, kiểm tra `/api/health` rồi mở
+<http://127.0.0.1:8010>. Ctrl+C dừng cả hai tiến trình. Tùy chọn: `-Port`, `-Database`, `-Server`, `-NoBrowser`,
+`-NoWorker`.
 
-## 16. Demo trực tiếp
+Lần đồng bộ đầu tiên của CSDL rỗng được bắt đầu từ **Quản lý dữ liệu → Đồng bộ** (hoặc do worker thực hiện); lịch sử
+được tải từ 2023-01-03.
 
-Chạy [10_preflight_live.sql](sql/10_preflight_live.sql) rồi toàn bộ [09_live_demo.sql](sql/09_live_demo.sql). Năm phần khoảng 4 phút: PK/FK → JOIN/GROUP/HAVING/subquery → procedure/functions → CHECK từ chối Volume âm → BEFORE/DURING/AFTER ROLLBACK, hash bằng nhau và @@TRANCOUNT=0. Phần 4–5 chia sẻ biến nên chạy cùng nhau. [Kịch bản](docs/DEMO_GUIDE.md), [30 câu phản biện](docs/DEFENSE_QA.md).
+### Cách 2 — Chỉ SSMS / `sqlcmd`
 
-## 17. Kết quả đã kiểm chứng
+`marketlab/deliverables/sql/` dựng lại toàn bộ CSDL mà không cần Python:
 
-Đợt bàn giao trước công bố: 44 ca × 4 database = **176 lượt PASS**, 16 query × 4 = **64 lượt**; 7 unit regression cho verifier, 4 ca kiểm tra receipt; 3 preflight/5 demo trong regression và launcher thêm một vòng. Migration DDL 12 bảng gốc giữ 258 Prediction cùng LoadedAt, tạo 34 ForecastOrigin; fixture mâu thuẫn bị từ chối trước đổi schema. Đây là 44 ca khác nhau được lặp trong 4 môi trường DB, không phải 176 ca độc lập.
+| Tệp | Nội dung |
+|---|---|
+| `01_deploy_all.sql` | CSDL, bảng, ràng buộc, chỉ mục, hàm, view, thủ tục, trigger, vai trò, thư viện truy vấn |
+| `02_populate_genuine_data.sql` | Dữ liệu nhà cung cấp đã lưu, dạng `INSERT` — **không có trong Git** |
+| `03_business_queries.sql` | 16 truy vấn nghiệp vụ |
+| `04_objects_demo.sql` | View, thủ tục, hàm |
+| `05_integrity_transactions.sql` | Kiểm thử ràng buộc và giao dịch; mọi thay đổi đều ROLLBACK |
 
-Bằng chứng: [tóm tắt lịch sử](tests/reference_evidence/final_regression_summary.json), [log 44 ca](tests/reference_evidence/44_tests_existing_demo.log), [migration](tests/reference_evidence/migration_lossless.log). Kết quả kiểm chứng và commit thực sự công bố được ghi ở [PUBLICATION_AUDIT](docs/PUBLICATION_AUDIT.md); không đồng nhất lịch sử kiểm thử với lần công bố mới.
+Vì `02` chứa dữ liệu nhà cung cấp, Git không theo dõi tệp này. Trên máy có mạng, tái tạo đúng dữ liệu bằng cơ chế
+truy xuất có sẵn:
 
-## 18. Giới hạn
+```powershell
+cd marketlab\backend
+uv sync --frozen
+uv run python ..\scripts\bootstrap_real_data.py --database MarketLab
+```
 
-- Express/2016 runtime **NOT VERIFIED**; compatibility 130 không thay thế kiểm tra engine khác.
-- Tên công ty/ngành/timestamp hoàn tất nguồn chưa có bằng chứng: giữ NULL. Adjustment/đơn vị quy đổi UNKNOWN; Close không phải total return.
-- VN30 chỉ có snapshot 06/2026; không suy diễn lịch sử 2025 hay thành phần hiện tại.
-- Quyền phân phối bản ghi nghiên cứu **BLOCKED**; GitHub tái hiện demo mô phỏng, không tái hiện toàn bộ nghiên cứu riêng.
-- Word Save/native PDF còn BLOCKED; PDF báo cáo từ cùng Markdown qua Edge, không tuyên bố bố cục từng trang giống Word. PDF slide xuất bằng PowerPoint. SSMS GUI tự động chưa được xác minh; SQL đã chạy qua sqlcmd.
-- Chưa benchmark tải lớn. [Kiểm toán 39 vấn đề và 9 blocker](docs/HISTORICAL_FAILURE_AUDIT.md).
+Lệnh triển khai lược đồ, nạp ngành/danh mục/ảnh chụp rổ chỉ số từ VNDIRECT, tải OHLCV từ DNSE bắt đầu từ
+**2023-01-03**, rồi ghi `01`–`05` và `deliverables\demo\import_demo.csv`. Chạy lại an toàn: dữ liệu đã lưu được giữ
+nguyên, chỉ các tệp xuất được ghi lại. Thêm `--verify` để dựng một CSDL dùng một lần `MarketLab_t_*_sql` bằng
+`sqlcmd` và so sánh từng bảng với CSDL vận hành. Nếu nhà cung cấp không phản hồi, lệnh dừng và không bịa dữ liệu.
 
-## 19. Báo cáo và bài trình chiếu
+Sau đó:
 
-- Báo cáo đã duyệt: [DOCX](report/MarketLabVN30_Report.docx), [PDF 9 trang](report/MarketLabVN30_Report.pdf), [Markdown](report/MarketLabVN30_Report.md).
-- Slide đã duyệt: [PPTX](slides/MarketLabVN30_Presentation.pptx), [PDF 14 slide](slides/MarketLabVN30_Presentation.pdf), [Markdown có notes](slides/MarketLabVN30_Presentation.md).
-- [Hướng dẫn người viết báo cáo: 22 mục và ánh xạ bằng chứng](docs/REPORT_WRITING_GUIDE.md).
-- [Hướng dẫn người làm slide: 14 slide, thời gian và lời dẫn](docs/SLIDE_BUILD_GUIDE.md).
+```powershell
+sqlcmd -S localhost -E -C -b -I -f 65001 -i deliverables\sql\01_deploy_all.sql
+sqlcmd -S localhost -E -C -b -I -f 65001 -i deliverables\sql\02_populate_genuine_data.sql
+```
 
-Các file đã duyệt là tài liệu tham khảo khóa theo hash. Tạo bản làm việc riêng và PR để được review trước khi thay thế. Ảnh render PDF là bản xem tài liệu, không phải screenshot SSMS.
+`01_deploy_all.sql` từ chối chạy nếu CSDL đã tồn tại. Script triển khai của ứng dụng chỉ tạo/ALTER, ghi checksum
+từng phiên bản và không xóa bảng hay dòng nghiệp vụ.
 
+## 11. Khởi động một lệnh
 
-## Bản quyền và quyền sử dụng dữ liệu
+```powershell
+cd marketlab
+pwsh -ExecutionPolicy Bypass -File .\Start-MarketLab.ps1
+```
 
-Dữ liệu thị trường thực tế của dự án được thu thập và truy xuất qua **VNstock**. VNstock là công cụ truy xuất; dữ liệu gốc tiếp tục chịu quyền và điều kiện của các nhà cung cấp hoặc chủ thể quyền bên thứ ba. Việc truy xuất không chuyển quyền sở hữu hoặc quyền phân phối lại dữ liệu nguồn cho dự án.
+Từ thư mục gốc kho:
 
-Kết quả dự báo, phân tích và tài sản nghiên cứu được ghi nhận trong hoạt động nghiên cứu của **Lương Minh Quân** và **Ban Phân Tich, Quản Trị và Dự báo Rủi ro - TCT Đầu Tư Quốc Tế Viettel**, theo đóng góp và quyền hợp pháp của các bên.
+```powershell
+pwsh -ExecutionPolicy Bypass -File .\marketlab\Start-MarketLab.ps1
+```
 
-Dữ liệu **mô phỏng** trong bộ demo được tạo để phục vụ bài tập lớn, không phải bản ghi thị trường thu thập từ VNstock hoặc kết quả nghiên cứu thực tế. Nhóm được phân công và giảng viên chỉ sử dụng tài liệu được chia sẻ hợp pháp trong phạm vi bài tập/đánh giá; nghiên cứu khác hoặc việc khai thác tài sản hạn chế ngoài phạm vi được ủy quyền cần được cho phép trước bằng email hoặc văn bản từ chủ thể có thẩm quyền. Gửi yêu cầu mà chưa được chấp thuận không tạo sự cho phép.
+Script tự động: kiểm tra `uv`/`npm`/ODBC Driver 18 → `uv sync --frozen` → kiểm tra SQL Server → áp script CSDL →
+nạp danh mục nếu CSDL mới → `npm ci` + `npm run build` nếu giao diện chưa có/chưa cập nhật → chạy API và worker →
+chờ health → mở trình duyệt.
 
-Xem [LICENSE.md](LICENSE.md) — **MarketLab VN30 — Restricted Research and Academic Use License (2026)**. Đây là giấy phép riêng hạn chế, không phải giấy phép nguồn mở được OSI công nhận. Quyền theo pháp luật, giấy phép có trước, điều kiện bên thứ ba và các quyền áp dụng theo GitHub vẫn được giữ nguyên.
+## 12. Cấu trúc kho
+
+```text
+README.md                     Tài liệu này
+LICENSE.md                    Giấy phép sử dụng hạn chế cho học tập/nghiên cứu
+marketlab/                    SẢN PHẨM HIỆN HÀNH
+  README.md                   Hướng dẫn sản phẩm
+  Start-MarketLab.ps1         Khởi động một lệnh
+  backend/marketlab/          FastAPI, pyodbc, đồng bộ, nhập/xuất, CLI
+  frontend/                   React + TypeScript + Vite
+  database/versioned/         V001–V004 (chạy một lần, có checksum)
+  database/repeatable/        R01–R07 (view, thủ tục, hàm, trigger, bảo mật, truy vấn)
+  tests/                      150 bài kiểm thử pytest
+  scripts/                    Kiểm chứng, xuất SQL, ERD, báo cáo, slide, đóng gói
+  docs/                       Chuẩn hóa, truy vết, nguồn dữ liệu, ERD, hướng dẫn chạy
+  deliverables/               Báo cáo, slide, kịch bản, bàn giao, SQL, ảnh chụp
+  evidence/                   Kết quả kiểm thử và kiểm chứng trên CSDL vận hành
+v2/                           Lõi quan hệ V2 và workstation (bài tập trước)
+sql/ data/ docs/ report/ slides/ tests/ scripts/
+                              Bài tập V1 trên nhánh main (giữ nguyên lịch sử)
+```
+
+## 13. Kiểm thử và kết quả
+
+### 13.1. Kiểm thử tự động
+
+```powershell
+cd marketlab\frontend
+npm ci
+npm run build                                  # the browser tests need the built interface
+npm test                                       # 7 bài Vitest
+npm run typecheck                              # tsc --noEmit
+cd ..\backend
+uv run pytest                                  # 150 bài: unit, database, ingestion/API, browser
+```
+
+Kết quả của lần chạy đầy đủ gần nhất (2026-12-20, SQL Server 17.0.1165.4):
+
+| Bộ kiểm thử | Số bài | Kết quả | Bằng chứng |
+|---|---:|---|---|
+| Unit + Database (deploy, ràng buộc, quyền, view, hàm, thủ tục, truy vấn) | 76 | PASS | `evidence/pytest_database.xml` |
+| Ingestion/API (đồng bộ, nhập, xuất, explorer, SQL Lab) | 44 | PASS | `evidence/pytest_ingestion_api.xml` |
+| Browser (Playwright + Edge) | 30 | PASS | `evidence/pytest_browser.xml` |
+| Frontend (Vitest) | 7 | PASS | `evidence/vitest.json` |
+
+Tổng: **150 bài pytest + 7 bài Vitest, 0 FAIL**. Các bài kiểm thử CSDL tạo những CSDL dùng một lần tên
+`MarketLab_t_*` và chỉ xóa chính chúng; CSDL vận hành không bị mở bởi bộ kiểm thử.
+
+### 13.2. Kiểm chứng trên CSDL vận hành
+
+`marketlab/evidence/live_verification.md` ghi **24 PASS, 0 FAIL**:
+
+- Mọi dòng giá đến từ đồng bộ nhà cung cấp; không có dữ liệu mô phỏng trong CSDL vận hành.
+- Không có khóa ngoại/CHECK bị tắt hoặc không tin cậy; `DBCC CHECKCONSTRAINTS` không có dòng vi phạm.
+- Đối soát DNSE: **60.583/60.583** quan sát giá khớp (0 thiếu, 0 thừa, 0 lệch giá/khối lượng); chỉ số **3.937/3.937** khớp.
+- Giao diện và SQL khớp nhau: chỉ tiêu tổng quan, giá đóng cửa, số dòng bảng/view, kết quả 16 truy vấn và ba định dạng xuất.
+
+### 13.3. Kiểm chứng bộ script SSMS
+
+`marketlab/evidence/sql_scripts_verification.json` ghi cả 5 script `01`–`05` **PASS**; CSDL dựng lại bằng `sqlcmd`
+có **dữ liệu giống hệt** CSDL vận hành ở cả 8 bảng được so sánh; **9/9** phép thử ràng buộc bị chặn, 0 phép thử lọt.
+
+### 13.4. Phạm vi dữ liệu thật
+
+| Chỉ tiêu | Giá trị |
+|---|---|
+| Mã theo dõi | 63 (VN30, HNX30 và các mã còn trong ảnh chụp VN30 1/2026) |
+| Quan sát giá | 60.583 |
+| Giá trị chỉ số | 3.937 |
+| Phiên giao dịch | 986, từ 2023-01-03 đến 2026-12-18 |
+| Quan sát thiếu so với lịch đầy đủ | 183 (hiển thị công khai trong Data quality) |
+
+## 14. Hạn chế
+
+- Ứng dụng **không có đăng nhập người dùng**; chỉ nghe trên `127.0.0.1` và dành cho một người dùng cục bộ. Không
+  triển khai ra mạng.
+- Dữ liệu **cuối phiên**, giá đã điều chỉnh theo nhà cung cấp; không lưu sự kiện doanh nghiệp nên không giải thích
+  được từng lần điều chỉnh.
+- Phụ thuộc hai API công khai không có cam kết dịch vụ; **quyền phân phối lại dữ liệu chưa được xác lập**.
+- Lịch sử thành phần chỉ số chỉ gồm các ảnh chụp đã ghi, không phải chuỗi thay đổi đầy đủ.
+- Chưa có lịch sao lưu tự động; chưa kiểm thử tải với khối lượng lớn hơn nhiều bậc.
+- Chỉ kiểm thử trên SQL Server 17.0.1165.4; các phiên bản 2019/2022 chưa được chứng nhận runtime.
+- Script khởi động yêu cầu Windows + PowerShell 7.
+
+## 15. Tài liệu và bàn giao
+
+| Tài liệu | Đường dẫn |
+|---|---|
+| Báo cáo bài tập lớn (DOCX/PDF) | [`deliverables/report/BaoCao_MarketLab.docx`](marketlab/deliverables/report/BaoCao_MarketLab.docx) · [PDF](marketlab/deliverables/report/BaoCao_MarketLab.pdf) |
+| Slide thuyết trình 27 slide (PPTX/PDF) | [`deliverables/presentation/MarketLab_ThuyetTrinh.pptx`](marketlab/deliverables/presentation/MarketLab_ThuyetTrinh.pptx) · [PDF](marketlab/deliverables/presentation/MarketLab_ThuyetTrinh.pdf) |
+| Kịch bản thuyết trình | [`deliverables/presentation/KichBan_ThuyetTrinh.docx`](marketlab/deliverables/presentation/KichBan_ThuyetTrinh.docx) · [PDF](marketlab/deliverables/presentation/KichBan_ThuyetTrinh.pdf) |
+| Hướng dẫn demo | [`deliverables/presentation/HuongDan_Demo.docx`](marketlab/deliverables/presentation/HuongDan_Demo.docx) · [PDF](marketlab/deliverables/presentation/HuongDan_Demo.pdf) |
+| Bàn giao cá nhân | [`Handoff_Luong_Minh_Quan`](marketlab/deliverables/handover/Handoff_Luong_Minh_Quan.pdf) · [`Handoff_Phung_Quoc_Khanh_Nam`](marketlab/deliverables/handover/Handoff_Phung_Quoc_Khanh_Nam.pdf) |
+| Hướng dẫn chạy cho người chấm | [`docs/HUONG_DAN_CHAY.md`](marketlab/docs/HUONG_DAN_CHAY.md) |
+| Chuẩn hóa 1NF/2NF/3NF | [`docs/NORMALIZATION.md`](marketlab/docs/NORMALIZATION.md) |
+| Truy vết yêu cầu môn học | [`docs/TRACEABILITY.md`](marketlab/docs/TRACEABILITY.md) |
+| Nguồn dữ liệu và quyền | [`docs/DATA_SOURCES.md`](marketlab/docs/DATA_SOURCES.md) |
+| Bộ script SQL | [`deliverables/sql`](marketlab/deliverables/sql) |
+
+## 16. Quyền sử dụng dữ liệu và giấy phép
+
+Dữ liệu thị trường được truy xuất từ các endpoint công khai của **DNSE** và **VNDIRECT**. Việc truy xuất không
+chuyển quyền sở hữu hoặc quyền phân phối lại dữ liệu nguồn; quyền đó vẫn thuộc nhà cung cấp/chủ thể quyền. Kho này
+**không** chứa bản ghi thô, bản sao lưu CSDL hay tệp `02_populate_genuine_data.sql`; tệp đó chỉ được sinh cục bộ
+cho mục đích học tập.
+
+Mã nguồn và tài liệu của đồ án được phát hành theo [`LICENSE.md`](LICENSE.md) — **MarketLab VN30 — Restricted
+Research and Academic Use License (2026)**. Đây là giấy phép hạn chế, không phải giấy phép nguồn mở. Quyền theo
+pháp luật và điều kiện của bên thứ ba vẫn được giữ nguyên.
+
+---
+
+### Lịch sử phiên bản
+
+- **marketlab/** — sản phẩm hiện hành: dữ liệu thật, 5 phân hệ, 150 bài kiểm thử, báo cáo/slide tiếng Việt.
+- **v2/** — lõi quan hệ V2 và lớp workstation, dữ liệu mô phỏng cho bài giảng; giữ để tham chiếu.
+- **sql/, docs/, report/, slides/** — bài tập V1 trên nhánh `main`; giữ nguyên lịch sử.

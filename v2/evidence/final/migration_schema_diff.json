@@ -1,0 +1,15 @@
+{
+ "differences": {},
+ "compared": {
+  "columns": 122,
+  "checks": 31,
+  "defaults": 15,
+  "keys": 28,
+  "fks": 21,
+  "indexes": 35,
+  "triggers": 15,
+  "modules": 32,
+  "roles": 3,
+  "perms": 39
+ }
+}

@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-18T17:42:20+00:00",
+  "branch": "improvement/marketlab-v2-database-hardening",
+  "source_head": "52cdcc2c4a0f93cbc1ba985d95794109e189ae60",
+  "cloned_head": "52cdcc2c4a0f93cbc1ba985d95794109e189ae60",
+  "source_tree_clean_under_v2": true,
+  "steps": [
+    {
+      "step": "git clone --branch <branch> (local)",
+      "exit": 0
+    },
+    {
+      "step": "build_v2.py --check",
+      "exit": 0
+    },
+    {
+      "step": "build_master_demo.py --check",
+      "exit": 0
+    },
+    {
+      "step": "build_data_dictionary.py --check",
+      "exit": 0
+    },
+    {
+      "step": "build_query_handbook.py --check",
+      "exit": 0
+    },
+    {
+      "step": "check_v2_publication.py",
+      "exit": 1
+    },
+    {
+      "step": "manifest SHA-256",
+      "exit": 0
+    },
+    {
+      "step": "API contract",
+      "exit": 0
+    },
+    {
+      "step": "npm ci",
+      "exit": 0
+    },
+    {
+      "step": "Vitest",
+      "exit": 0
+    },
+    {
+      "step": "TypeScript + Vite",
+      "exit": 0
+    },
+    {
+      "step": "run_suite.py (full)",
+      "exit": 1,
+      "total": null
+    },
+    {
+      "step": "clean clone after tests",
+      "exit": 0
+    }
+  ],
+  "suite": {
+    "exit": 1,
+    "total": null,
+    "tail": "BLOCKED SQL Server preflight SQLSTATE 08001"
+  },
+  "all_steps_exit_0": false,
+  "limits": "Same machine, same SQL Server instance/version, local Git clone, dependencies via cache or registry. Local execution only; not a different machine or a different engine version (NOT VERIFIED).",
+  "verified": false
+}

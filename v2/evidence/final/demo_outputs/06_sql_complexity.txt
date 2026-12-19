@@ -1,0 +1,33 @@
+Changed database context to 'MarketLabV2_Demo'.
+--- A. FOUR-table JOIN + GROUP BY + HAVING: report only groups with at least 120 price rows (one group is dropped by HAVING, not by WHERE)
+DatasetCode|Industry|Stocks|PriceRows|AverageVolume
+-----------|--------|------|---------|-------------
+SYNTHETIC_DEMO_V1|Ngành mô phỏng 1|4|140|15900.000000
+SYNTHETIC_DEMO_V1|Ngành mô phỏng 2|4|140|19900.000000
+SYNTHETIC_DEMO_V2_ALT|Ngành mô phỏng 1|4|138|15886.956521
+--- A2. The same query WITHOUT the HAVING, to see what HAVING removed
+DatasetCode|Industry|PriceRows
+-----------|--------|---------
+SYNTHETIC_DEMO_V1|Ngành mô phỏng 1|140
+SYNTHETIC_DEMO_V1|Ngành mô phỏng 2|140
+SYNTHETIC_DEMO_V2_ALT|Ngành mô phỏng 1|138
+SYNTHETIC_DEMO_V2_ALT|Ngành mô phỏng 2|116
+--- B. CORRELATED SUBQUERY: sessions whose volume exceeds 1.2 x the average of the SAME stock in the SAME dataset (first 6 rows)
+DatasetCode|Ticker|TradeDate|Volume|AverageVolume
+-----------|------|---------|------|-------------
+SYNTHETIC_DEMO_V1|DEMO01|2025-02-17|17400|14400.00
+SYNTHETIC_DEMO_V1|DEMO01|2025-02-18|17600|14400.00
+SYNTHETIC_DEMO_V1|DEMO01|2025-02-19|17800|14400.00
+SYNTHETIC_DEMO_V1|DEMO02|2025-02-18|18600|15400.00
+SYNTHETIC_DEMO_V1|DEMO02|2025-02-19|18800|15400.00
+SYNTHETIC_DEMO_V1|DEMO03|2025-02-19|19800|16400.00
+--- C. SET OPERATORS: UNION removes duplicates, UNION ALL keeps them (16 distinct keys, 32 rows)
+SetOperator|KeyRows
+-----------|-------
+UNION|16
+UNION ALL|32
+--- D. The NULL trap: NOT IN returns 0 rows when the subquery contains a NULL; NOT EXISTS answers correctly (1)
+Method|UnusedIndustriesReported
+------|------------------------
+NOT IN|0
+NOT EXISTS|1

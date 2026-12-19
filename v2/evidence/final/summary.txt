@@ -1,0 +1,409 @@
+DEP-01     PASS   Fresh deployment completes (exit 0), marker COMPLETE, schema 2.0
+DEP-02     PASS   Object inventory: 17 tables (16 entities + 1 staging), 6 views, 5 procedures, 6 functions, 15 triggers
+DEP-03     PASS   Every FK/CHECK is enabled and trusted; no business trigger disabled
+DEP-04     PASS   Sample-data row counts are exactly as designed
+DEP-05     PASS   Public demo contains synthetic data only (datasets, stocks, rights)
+DEP-06     PASS   Vietnamese diacritics survive deployment (UTF-8 BOM round trip)
+DEP-07     PASS   No view or function reads the system clock (reproducible evaluation)
+DEP-08     PASS   Deployment script has no hard-coded private filesystem path or credential
+DEP-09     PASS   Re-running the deployment on a deployed database exits 0 and changes no row
+DEP-10     PASS   Deployment REFUSES an unrelated populated database and leaves it untouched
+DEP-11     PASS   Deployment refuses a MarketLab 1.0 database and points to the migration script
+INT-01     PASS   PK rejects duplicate Market
+INT-02     PASS   UNIQUE rejects duplicate MarketCode
+INT-03     PASS   Ticker unique WITHIN a market
+INT-04     PASS   The same ticker string is legal in a DIFFERENT market (identity = market+ticker)
+INT-05     PASS   FK rejects unknown industry
+INT-06     PASS   NOT NULL rejects missing industry name
+INT-07     PASS   Unknown company/industry stay NULL (never fabricated)
+INT-08     PASS   CHECK rejects non-positive price
+INT-09     PASS   CHECK rejects High < Low
+INT-10     PASS   CHECK rejects negative volume
+INT-11     PASS   PK rejects a second price for (dataset,stock,date)
+INT-12     PASS   FK rejects a date outside the dataset calendar
+INT-13     PASS   Trigger rejects a price dated after ObservedThrough (calendar day 2025-02-20 exists)
+INT-14     PASS   Trigger rejects a price whose stock belongs to another market than the dataset
+INT-15     PASS   Trigger rejects a non-synthetic stock inside a synthetic dataset
+INT-16     PASS   Trigger rejects inserting a price into a CLOSED (sealed) batch
+INT-17     PASS   Composite FK: a price cannot cite a batch of ANOTHER dataset
+INT-18     PASS   CHECK rejects probability > 1
+INT-19     PASS   CHECK rejects target date <= origin date
+INT-20     PASS   Trigger rejects rewriting a stored target date (single row)
+INT-21     PASS   Multi-row UPDATE of 17 ForecastOrigin rows is rejected as a whole; all 17 targets still correct
+INT-22     PASS   Trigger rejects an origin on/before ValidationEnd (no look-ahead into training period)
+INT-23     PASS   Trigger rejects a prediction for a stock of another market
+INT-24     PASS   Point-in-time universe: DEMO08 joins only on 2025-02-03, a 2025-01-02 forecast is rejected
+INT-25     PASS   Deleting a membership interval that stored forecasts rely on is rejected
+INT-26     PASS   Shrinking a membership interval below stored forecasts is rejected
+INT-27     PASS   Extending a membership interval (no overlap) is allowed
+INT-28     PASS   Overlapping membership interval (single row) is rejected
+INT-29     PASS   Two NEW overlapping intervals inside ONE multi-row INSERT are rejected
+INT-30     PASS   Adjacent (touching, non-overlapping) intervals are allowed
+INT-31     PASS   Membership of a stock from another market is rejected
+INT-32     PASS   Stored forecasts are append-only: UPDATE is rejected
+INT-33     PASS   An UPDATE that touches 0 prediction rows does not fire the immutability error
+INT-34     PASS   Run configuration is frozen once forecasts exist
+INT-35     PASS   Run class must match dataset kind
+INT-36     PASS   Dataset semantics frozen once used (ObservedThrough)
+INT-36b    PASS   Dataset code frozen once used (V1 defect B-17: a rename was accepted)
+INT-37     PASS   Universe index frozen once a run exists
+INT-38     PASS   Universe index may be assigned while no run exists
+INT-39     PASS   A stock that already has prices cannot change market
+INT-40     PASS   Target definition frozen once used
+INT-41     PASS   Calendar insert that would change a stored horizon is rejected
+INT-42     PASS   Calendar edit of a dataset with no forecasts is allowed
+INT-43     PASS   CHECK: a synthetic dataset must carry rights SYNTHETIC_OWN
+INT-44     PASS   CHECK: REAL_PRIVATE data may never be labelled SYNTHETIC_OWN
+INT-45     PASS   CHECK: CLOSED batch counters must reconcile (received = accepted + present + rejected)
+INT-46     PASS   CHECK: a FAILED batch must state a reason
+INT-47     PASS   CHECK: a CSV batch must carry a checksum
+INT-48     PASS   CHECK: checksum must be 64 lowercase hex characters
+INT-49     PASS   A CLOSED ledger row is immutable
+INT-50     PASS   Ledger rows are never deleted
+INT-51     PASS   The same source checksum cannot be registered twice for one dataset
+INT-52     PASS   At most one OPEN manual batch per dataset
+INT-53     PASS   A multi-row INSERT with one invalid row inserts NOTHING (statement atomicity)
+INT-99     PASS   After every negative test the database is byte-for-byte unchanged (13+3 tables, all columns)
+EVAL-01    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-01-15
+EVAL-02    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-01-31
+EVAL-03    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-02-10
+EVAL-04    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-02-19
+EVAL-05    PASS   SQL fn_ModelPerformance equals the independent Python evaluation for all 4 runs at AsOf 2025-12-31
+EVAL-06    PASS   vw_ModelPerformance (no clock) equals the independent evaluation bounded only by ObservedThrough
+EVAL-07    PASS   Every stored prediction has exactly ONE status at every AsOf (partition of 482 rows)
+EVAL-08    PASS   AsOf NULL: nothing is ELIGIBLE, every row is ASOF_MISSING (no silent evaluation)
+EVAL-09    PASS   Zero evaluable rows => metrics are NULL (never 0), coverage 0, ActualLabel NULL (never 0)
+EVAL-10    PASS   ActualLabel is NULL for every non-ELIGIBLE prediction and 0/1 for every ELIGIBLE one
+EVAL-11    PASS   fn_EligiblePredictions is exactly the ELIGIBLE subset of fn_PredictionEvaluation
+EVAL-12    PASS   Boundary scenario: p=0, p=1, p=threshold, zero return, missing origin, missing target (hand-computed)
+EVAL-13    PASS   Maturity: target 01-09 is IMMATURE at AsOf 01-08 and ELIGIBLE at 01-09 (inclusive); target beyond ObservedThrough is never evaluated
+EVAL-14    PASS   Scenario aggregate: 6 evaluated of 9 stored, 1 missing origin, 1 missing target, 1 beyond observed; accuracy/Brier/log-loss exact
+EVAL-15    PASS   fn_CalculateReturn: exact on the full price domain (no overflow), NULL on missing/zero/negative price
+EVAL-16    PASS   fn_CheckPredictionDirection: three-state sign match; NULL in -> NULL out
+EVAL-17    PASS   fn_IndexMembersAsOf: DEMOPIT membership differs by date (stock 5 absent in its gap, 7 leaves, 8 joins)
+EVAL-18    PASS   June-2026 VN30 snapshot view returns ZERO rows on the synthetic database (expected, no VN30 index exists)
+EVAL-19    PASS   vw_DatasetCoverage (dataset 2) equals the independent calendar x membership calculation: gaps vs out-of-window rows
+EVAL-20    PASS   Dataset-1 coverage is complete (35/35, no gaps) while dataset-2 has exactly 4 genuine missing sessions
+EVAL-21    PASS   usp_CompareModels scores runs 3 and 4 only on the common support (100 observations) and matches the independent calculation
+EVAL-22    PASS   Unequal own supports (106 vs 100) are reported next to the common count (100) - no silent unequal comparison
+EVAL-23    PASS   usp_CompareModels run-list parsing: blanks ok; empty tokens, duplicates, signs, decimals, hex, exponent, <2 runs, unknown run, mixed datasets all rejected with the right code
+EVAL-24    PASS   usp_CompareModels rejects an inverted date range and a NULL AsOf
+EVAL-25    PASS   usp_CompareModels with no common mature observation is an ERROR (51021), not an empty result
+EVAL-26    PASS   Two runs whose evaluable observations do not intersect raise 51021 (nothing is compared)
+EVAL-27    PASS   usp_GetModelPerformance: no run for that horizon is an ERROR (51017); unknown model likewise
+EVAL-28    PASS   usp_GetModelPerformance returns a row (NULL metrics, 0 evaluated) when nothing is mature - not an empty set
+EVAL-99    PASS   Evaluation tests left the database unchanged
+PROC-01    PASS   usp_InsertDailyPrice: new price lands in the standing MANUAL_ENTRY batch (created on first use, still OPEN)
+PROC-02    PASS   Identical repeat is an idempotent no-op counted as AlreadyPresent (1 row, 1 batch)
+PROC-03    PASS   Conflicting repeat without @AllowUpdate is rejected (51012); stored value and log untouched
+PROC-04    PASS   A correction needs a non-blank @Reason (51055, also for whitespace)
+PROC-05    PASS   Authorised correction updates the price AND writes old/new/reason to PriceCorrectionLog
+PROC-06a   PASS   PriceCorrectionLog is append-only: UPDATE rejected (51047)
+PROC-06b   PASS   PriceCorrectionLog is append-only: DELETE rejected (51047)
+PROC-07    PASS   Invalid OHLCV (6 shapes + NULL) rejected with 51010; no price and no batch created
+PROC-08    PASS   Weekend (not in calendar) 51011; beyond ObservedThrough 51001; unknown stock/dataset 51014
+PROC-09    PASS   A stock of another market is rejected 51001 as a RECOVERABLE error (transaction still usable)
+PROC-10    PASS   Citing a batch of another dataset, or a CLOSED batch, is rejected 51044
+PROC-11    PASS   After the standing batch is closed the next manual insert opens a NEW batch (never writes into a sealed one)
+PROC-12    PASS   Caller transaction + procedure failure: only the procedure's work is undone, caller work A survives, XACT_STATE()=1, caller continues
+PROC-13    PASS   A caller ROLLBACK removes the procedure's committed-looking work (nested tran semantics: inner COMMIT is not durable)
+PROC-14    PASS   Own-transaction path: a failing usp_AddPrediction leaves NO residue (no orphan ForecastOrigin), @@TRANCOUNT=0
+PROC-15    PASS   usp_AddPrediction: creates origin+prediction; identical repeat is a no-op (1 prediction, 1 origin); target is the 5th session
+PROC-16    PASS   usp_AddPrediction rejects 10 invalid shapes with the right code; transaction stays usable and only the first valid forecast exists
+PROC-17    PASS   Point-in-time rule via the procedure: non-member stock rejected 51041 RECOVERABLY (state 1), no orphan origin
+PROC-17b   PASS   Caller TRY/CATCH, procedure-raised error (XACT_ABORT OFF): state 1 and the caller's earlier work is still visible
+PROC-18    PASS   Contrast: the SAME business rule enforced by the TRIGGER (raw INSERT) leaves the caller transaction DOOMED (XACT_STATE -1, nothing readable)
+PROC-18b   PASS   Without TRY/CATCH a trigger error rolls back the WHOLE caller transaction (prior work gone, @@TRANCOUNT 0)
+PROC-19    PASS   Experiment: a procedure with XACT_ABORT ON, called inside a caller transaction: duplicate-key error leaves the caller DOOMED (-1); the savepoint rollback never ran
+PROC-20    PASS   Counterpart XACT_ABORT OFF: error 2627, state 1; the procedure's own insert was rolled back to its savepoint, caller's prior work (1 batch) kept
+PROC-21    PASS   usp_GetModelPerformance rejects inverted range, NULL AsOf and horizon 0 with 51016
+PROC-99    PASS   Procedure tests left the database unchanged
+IMP-01     PASS   Valid file: batch CLOSED with counters 4/4/0/0, 4 prices stamped with that BatchId, staging rows consumed
+IMP-02     PASS   Ledger reconciles with the data for every batch (vw_ImportBatchSummary.LedgerMatchesData)
+IMP-03     PASS   Re-importing identical rows from a differently-checksummed file is idempotent: all 4 AlreadyPresent, 0 new rows
+IMP-04     PASS   The same SHA-256 cannot be imported twice into one dataset: error 51052, nothing loaded, the refused attempt is itself recorded as FAILED
+IMP-05     PASS   A FAILED attempt does not block a later successful import of the same checksum
+IMP-06     PASS   ABORT mode: 11 bad rows each get their own reason code; the VALID row is NOT loaded (all-or-nothing); a FAILED ledger row with 11 rejects is committed
+IMP-07     PASS   SKIP mode: only the 1 valid row is loaded, 11 rejects recorded, counters reconcile 12 = 1 + 0 + 11
+IMP-08     PASS   Raw rejected record is kept verbatim for audit
+IMP-09     PASS   In-file duplicates: an exact copy counts AlreadyPresent (1 row stored); a same-key different-value pair rejects BOTH rows (CONFLICT_IN_FILE) and stores neither
+IMP-10     PASS   A different value for an existing key is CONFLICT_EXISTING and never overwrites (stored close stays 10.5)
+IMP-11     PASS   Leading/trailing blanks around every field are tolerated
+IMP-12     PASS   Exactly 6 decimals are accepted and stored exactly
+IMP-13     PASS   Calling inside a caller transaction is refused (51050) - the durable-ledger contract cannot be honoured there
+IMP-14     PASS   Parameter errors: bad/short/non-hex checksum, bad @OnReject, blank label, empty stage -> 51051; unknown dataset 51014
+IMP-15     PASS   An UPPER-case checksum is normalised to lower case (so case cannot defeat duplicate detection)
+IMP-16     PASS   A ledger row is never missing: every CSV attempt so far (success or failure) produced exactly one batch row; ledger reconciles with data
+IMP-17     PASS   Every stored price points to a batch of ITS OWN dataset (orphan/cross-dataset check)
+SEC-01     PASS   Deployment script creates no login, no password, no credential
+SEC-02     PASS   Three roles exist and the deployment created no user other than dbo/guest/system
+SEC-03     PASS   Control: a user with no role cannot read a base table, a view or run a procedure
+SEC-04     PASS   Operator: cannot read base tables and cannot write them directly (INSERT/UPDATE/DELETE/TRUNCATE denied)
+SEC-05     PASS   Operator CAN load through usp_InsertDailyPrice (ownership chaining) and the ledger records who did it (ImportedBy = SUSER_SNAME() of that principal; a SID string for loginless test users, the login name for real logins)
+SEC-06     PASS   Operator reaches usp_AddPrediction (validation error 51013 proves the procedure ran, not 229)
+SEC-07     PASS   Operator cannot run evaluation procedures nor read evaluation views
+SEC-08     PASS   Operator cannot disable a trigger or alter a table (business rules cannot be bypassed)
+SEC-09     PASS   Operator stages a row and runs usp_ImportDailyPrices end to end; the batch carries the operator's name
+SEC-10     PASS   Analyst reads the approved views/functions and runs the read-only procedures
+SEC-11     PASS   Analyst cannot read base tables, cannot write, cannot call the write procedures
+SEC-12     PASS   Examiner reads every table and view and runs the read-only procedures
+SEC-13     PASS   Examiner cannot write in any way: DML, TRUNCATE, ALTER, the 3 write procedures
+SEC-14     PASS   Even a successful write path respects the triggers: operator cannot rewrite a forecast through any procedure (identical repeat is a no-op, conflicting value 51015)
+SEC-15     PASS   The session is back to dbo after every impersonation (no leaked EXECUTE AS context)
+SEC-16     PASS   sys.fn_my_permissions agrees: operator has no permission on dbo.Prediction, examiner has SELECT/REFERENCES only
+CONC-01    PASS   Same price inserted by two sessions: B is BLOCKED by A (range lock), then sees A's row and counts it AlreadyPresent - one row, no error
+CONC-02    PASS   Same key, DIFFERENT value: B blocks, then fails 51012; A's value (10) is what is stored (no lost update)
+CONC-03    PASS   Two clerks fill two DIFFERENT gaps while no manual batch exists: exactly ONE standing batch is created, both rows attach to it (no unique-index violation)
+CONC-04    PASS   RACE x8 - same file (same SHA-256) imported by two sessions at once: exactly one CLOSED, the other FAILED (51052 or 51054), exactly one price row
+CONC-05    PASS   RACE x8 - two different files (different SHA) carrying the SAME key and SAME values: one price row, exactly one batch reports it accepted, every attempt has a ledger row
+CONC-06    PASS   RACE x8 - two files with the SAME key and DIFFERENT values: one price row, one winner, values never mixed; every attempt has a ledger row
+CONC-07    PASS   After all import races the ledger reconciles with the data (no batch claims rows it does not own)
+CONC-08    PASS   RACE x8 - two sessions insert OVERLAPPING membership intervals at once: never both persist (outcome: one 51004 or one deadlock victim 1205)
+CONC-09    PASS   Forecast insert (A, uncommitted) vs membership shrink (B): B is BLOCKED, then rejected 51043 - no forecast is left outside its universe
+CONC-10    PASS   Reverse order: membership shrink (A, uncommitted) vs forecast insert (B): B is BLOCKED, then rejected 51041 - no orphan, no forecast stored
+CONC-11    PASS   READ COMMITTED (default): a reader cannot see an uncommitted update - it waits (lock timeout 1222 after 0.6 s)
+CONC-12    PASS   READ UNCOMMITTED: dirty read DOES happen (+0.5 seen), and the value later vanishes after the writer rolls back
+CONC-13    PASS   READ COMMITTED: NON-REPEATABLE read - the same SELECT returns 0 then +0.25 inside one transaction
+CONC-14    PASS   REPEATABLE READ: the writer is blocked (1222) and the reader's two reads agree
+CONC-15    PASS   SNAPSHOT isolation: reader never blocks, keeps seeing its snapshot (0) even after the writer commits; a new transaction sees +0.25
+CONC-16    PASS   READ COMMITTED: PHANTOM row - the same range count goes 0 -> 1 inside one transaction
+CONC-17    PASS   SERIALIZABLE: the range is locked; the inserting writer is blocked (1222) and the reader's counts agree (0, 0)
+CONC-18    PASS   DEADLOCK (opposite update order): the engine kills exactly ONE session with 1205 and rolls it back; the other proceeds; the victim's retry then succeeds
+CONC-19    PASS   The concurrency experiments left the seed data intact (prices of dataset 1 unchanged: 280 rows, volume checksum equals the fixture)
+CONC-20    NOT RUN Lock escalation under load, Availability-Group / replica behaviour, sustained multi-user throughput
+MIG-01     PASS   Baseline: the V1 deployment script builds a schema-1.0 database with 13 tables
+MIG-01b    PASS   The 53 V1 constraint names pinned in the migration precondition equal those of a fresh V1 deployment (guards against drift)
+MIG-02     PASS   Baseline row counts of the V1 sample database
+MIG-03     PASS   Migration exits 0 and reports MIGRATION_COMPLETE; schema marker is 2.0 / COMPLETE
+MIG-04     PASS   LOSSLESS: SHA-256 of every row of every V1 table (V1 columns only, incl. LoadedAt) is identical before and after migration
+MIG-05     PASS   Every price row now cites exactly one LEGACY_MIGRATION batch of ITS dataset; the batch ledger reconciles (280 = received = accepted)
+MIG-06     PASS   Unknown stays unknown: AdjustmentBasis=UNKNOWN, UniverseIndexId=NULL (no invented universe), synthetic dataset rights=SYNTHETIC_OWN
+MIG-07     PASS   CONVERGENCE: a migrated database has the same columns, keys, FKs, checks, defaults, indexes, triggers, routines (definition hash) and permissions as a fresh V2 install
+MIG-08     PASS   V1 evaluation results are reproduced on the migrated database (run 1: 128 evaluated, Brier 0.25; run 2: Brier 0.411433)
+MIG-09     PASS   V2 triggers are live on the migrated database: prediction UPDATE 51040; sealed ledger row 51045; price without batch 515
+MIG-10     PASS   IDEMPOTENT: running the migration again exits 0, says nothing to do, and changes neither data nor schema
+MIG-11     PASS   RESUMABLE: with the version flipped back to 1.0 (as after a crash before the last step) the migration completes again without duplicating the legacy batch
+MIG-12     PASS   REFUSES an unrelated database and leaves it untouched
+MIG-13     PASS   REFUSES a V1 database with a disabled business trigger (data may already violate the rules); stays 1.0 with 13 tables
+MIG-14     PASS   REFUSES a tampered V1 schema (a dropped foreign key): names the missing constraint, stays 1.0 with 13 tables
+QRY-Q01    PASS   Q01 [A] Danh mục cổ phiếu và tình trạng metadata: 8 row(s) equal the independent Python result
+QRY-Q02    PASS   Q02 [A] Giá gần nhất của từng cổ phiếu trong từng dataset (INNER JOIN): 16 row(s) equal the independent Python result
+QRY-Q03    PASS   Q03 [A] Cổ phiếu chưa có phân ngành (LEFT JOIN anti-join): 0 row(s) equal the independent Python result
+QRY-Q04    PASS   Q04 [B] Đối chiếu phạm vi có giá và có dự báo theo (dataset, mã) (FULL JOIN): 16 row(s) equal the independent Python result
+QRY-Q05    PASS   Q05 [B] Khối lượng trung bình theo ngành và dataset (GROUP BY, UNKNOWN không bị coi là 0): 4 row(s) equal the independent Python result
+QRY-Q06    PASS   Q06 [B] Mã có ít nhất N phiên giá trong dataset (GROUP BY + HAVING, tham số): 15 row(s) equal the independent Python result
+QRY-Q07    PASS   Q07 [B] Phiên có khối lượng vượt 1,20 lần trung bình của chính mã đó (truy vấn con tương quan): 12 row(s) equal the independent Python result
+QRY-Q08    PASS   Q08 [B] UNION so với UNION ALL trên tập khóa (dataset, mã) quản lý từ giá hoặc dự báo: 2 row(s) equal the independent Python result
+QRY-Q09    PASS   Q09 [B] Hai run cùng dự báo những gì (INTERSECT, chọn run theo mã, không theo MIN/MAX): 1 row(s) equal the independent Python result
+QRY-Q10    PASS   Q10 [B] Dự báo đáng lẽ phải có nhưng chưa được lưu, theo universe tại ngày gốc (EXCEPT): 20 row(s) equal the independent Python result
+QRY-Q11    PASS   Q11 [A] Khớp mẫu với LIKE, ký tự đại diện và ESCAPE: 4 row(s) equal the independent Python result
+QRY-Q12    PASS   Q12 [B] Cửa sổ 7 ngày lịch đầu tiên của TỪNG dataset (BETWEEN): 2 row(s) equal the independent Python result
+QRY-Q13    PASS   Q13 [B] 3 mã tăng giá nguồn mạnh nhất TRONG TỪNG dataset (ROW_NUMBER theo phân vùng): 6 row(s) equal the independent Python result
+QRY-Q14    PASS   Q14 [A] Hàm vô hướng: hướng lợi suất, NULL và tỷ lệ cực đoan: 1 row(s) equal the independent Python result
+QRY-Q15    PASS   Q15 [B] Bảng điểm mô hình từ view (không dùng đồng hồ hệ thống, có kế toán loại trừ): 4 row(s) equal the independent Python result
+QRY-Q16    PASS   Q16 [B] Phiên thiếu giá so với universe tại thời điểm (LEFT JOIN trên lịch x membership): 4 row(s) equal the independent Python result
+QRY-Q17    PASS   Q17: DML with OUTPUT; deleting 129 forecasts inside the transaction is fully undone (129 -> 0 -> 129); sandbox untouched
+QRY-Q18    PASS   Q18 [B] NOT IN so với NOT EXISTS khi cột con chứa NULL: 2 row(s) equal the independent Python result
+QRY-Q19    PASS   Q19 [B] Bán nối (semi-join) bằng EXISTS so với JOIN làm nhân đôi dòng: 1 row(s) equal the independent Python result
+QRY-Q20    PASS   Q20 [B] Kế toán trạng thái đánh giá theo run tại một AsOfDate (tổng hợp có điều kiện): 4 row(s) equal the independent Python result
+QRY-Q21    PASS   Q21 [C] Xếp hạng khối lượng theo tháng: RANK, DENSE_RANK, ROW_NUMBER: 8 row(s) equal the independent Python result
+QRY-Q22    PASS   Q22 [C] Biến động một phiên lớn nhất bằng LAG (phiên đầu là NULL, không phải 0): 6 row(s) equal the independent Python result
+QRY-Q23    PASS   Q23 [C] So sánh cặp hai mô hình CHỈ trên tập quan sát chung (common support): 2 row(s) equal the independent Python result
+QRY-Q24    PASS   Q24 [C] Universe tại thời điểm so với danh sách cuối kỳ áp ngược (survivorship / look-ahead): 4 row(s) equal the independent Python result
+QRY-Q25    PASS   Q25 [C] Truy vết nguồn gốc của một dự báo tới lô nhập giá (provenance): 1 row(s) equal the independent Python result
+QRY-Q26    PASS   Q26 [C] Đối soát sổ cái nhập liệu với dữ liệu (LEFT JOIN, số 0 có nghĩa): 3 row(s) equal the independent Python result
+QRY-Q27    PASS   Q27 [B] RIGHT JOIN với bảng tạm: lưới lịch x danh sách theo dõi (và cái bẫy bỏ qua membership): 14 row(s) equal the independent Python result
+QRY-Q28    PASS   Q28 [C] Ba loại thiếu dữ liệu: phân loại từng ô (mã x phiên) của lưới: 7 row(s) equal the independent Python result
+QRY-Q29    PASS   Q29 [C] Độ trưởng thành của dự báo theo thời gian: một run, nhiều AsOfDate (CROSS APPLY): 5 row(s) equal the independent Python result
+QRY-Q30    PASS   Q30 [C] Hiệu chỉnh xác suất theo nhóm 0,2 và cờ mẫu nhỏ: 5 row(s) equal the independent Python result
+QRY-FILE-07_ PASS   07_business_queries.sql runs end to end under sqlcmd (exit 0, no error)
+QRY-FILE-07b PASS   07b_advanced_queries.sql runs end to end under sqlcmd (exit 0, no error)
+QRY-GEN    PASS   The committed SQL files are exactly what the generator produces from the bank
+QRY-COUNT  PASS   The bank holds 30 queries (5 level A, 16 level B, 9 level C)
+QRY-COVER  PASS   Required constructs are all exercised by the bank
+QRY-CTRL1  PASS   NEGATIVE CONTROL: a price loaded into dataset 3 (no forecast) appears as (3,1,HasPrice=1,HasForecast=0) in Q04, while the V1-style dataset-blind EXCEPT reports 0 rows (V1 defect reproduced and fixed); Q26 counts the sandbox batch
+QRY-CTRL2  PASS   NEGATIVE CONTROL: deleting one price of dataset 1 makes Q16 report it (5 gaps now) and Q28 classify exactly 1 MISSING_IN_UNIVERSE cell for dataset 1
+DEMO-00    PASS   Preflight: schema 2.0/COMPLETE, 17 tables, 6 views, 5 procedures, 6 functions, 15 enabled triggers, 3 synthetic datasets, 482 forecasts
+DEMO-01    PASS   Integrity demo: eight attempts fail with 51010, 51011, 51041, 51040, 51004, 51043, 2627, 547 in that order; nothing is changed (482 forecasts, 0 sandbox prices)
+DEMO-02    PASS   PIT/evaluation demo: PIT vs terminal roster (7/7/1 on 01-03, 6/7/2 on 01-20), maturity 16/113 then 128/1, NULL metrics at 01-01, common support 106 vs 100, empty token 51018
+DEMO-06    PASS   SQL-complexity demo: HAVING keeps 3 of 4 (dataset, industry) groups (the 116-row group is dropped); correlated subquery lists DEMO01 17400 vs 14400.00; UNION 16 / UNION ALL 32; NOT IN 0 / NOT EXISTS 1
+DEMO-03a   PASS   Import demo (first run): ABORT refuses with 51053 and records a FAILED batch with 4 rejects, no price stored; SKIP stores 2 and rejects 4 (BAD_NUMBER, UNKNOWN_TICKER, NOT_TRADING_DAY, OHLC_INVALID); the same SHA is refused 51052; the ledger reconciles
+DEMO-03b   PASS   Import demo is RE-RUNNABLE: second run exits 0; the SKIP import now reports the 2 good rows as already present (0 accepted, 2 present, 4 rejected)
+DEMO-03c   PASS   Q17 preserves imported prices after demo 03
+DEMO-04a   PASS   Transaction demo: procedure error leaves state 1 and work 1 survives; trigger error dooms (-1) then ROLLBACK; procedure pre-check keeps state 1; nothing persists
+DEMO-04b   PASS   Two-window demo (real sessions): B starts while A holds the uncommitted key; sys.dm_exec_requests shows B blocked; B WAITS (>= 3 s); after A rolls back B finishes with its own close 31.5; nothing is left behind (sandbox price count and manual-batch count unchanged)
+DEMO-05    PASS   Security demo: operator 229/229/OK/1088; analyst reads the view (4 rows) but 229/229; examiner sees 482 rows but cannot write (229/229); back to dbo; no UNEXPECTED
+DEMO-07    PASS   MASTER_DEMO.sql runs in ONE session: exit 0, all six sections present, the eight refusals and the transaction/security outcomes appear, nothing UNEXPECTED, and no data or user is left behind
+DEMO-08    PASS   MASTER_DEMO.sql equals the concatenation of its parts (generated file in sync)
+DEMO-99    PASS   Demo outputs hold no Windows login or host name
+COMPAT-00  PASS   V1 test file is byte-identical to base commit c8f7c39 (SHA-256 579a37f8f9cda0fd...)
+COMPAT-01  PASS   All 44 V1 tests were executed and reported by the unmodified harness
+COMPAT-02  PASS   V1 test 'AsOf prevents future actuals' passes unchanged on V2
+COMPAT-03  PASS   V1 test 'CHECK negative volume' passes unchanged on V2
+COMPAT-04  PASS   V1 test 'CHECK OHLC range' passes unchanged on V2
+COMPAT-05  PASS   V1 test 'CHECK positive price' passes unchanged on V2
+COMPAT-06  PASS   V1 test 'CHECK probability' passes unchanged on V2
+COMPAT-07  PASS   V1 test 'CHECK target ordering' passes unchanged on V2
+COMPAT-08  PASS   V1 test 'COMMIT then ROLLBACK' passes unchanged on V2
+COMPAT-09  PASS   V1 test 'Constraints enabled and trusted' passes unchanged on V2
+COMPAT-10  PASS   V1 test 'DEFAULT load timestamp' passes unchanged on V2
+COMPAT-11  PASS   V1 test 'DEFAULT stock flag' passes unchanged on V2
+COMPAT-12  NOT APPLICABLE V1 test 'FK rejects date outside calendar': assertion superseded by V2 - V2 DailyPrice.BatchId is NOT NULL (provenance): a price with no import batch is refused earlier (515) than the calendar FK (547). Replacement: INT-12, INT-17
+COMPAT-13  PASS   V1 test 'FK rejects unknown industry' passes unchanged on V2
+COMPAT-14  PASS   V1 test 'Functions return/zero/null' passes unchanged on V2
+COMPAT-15  PASS   V1 test 'Missing endpoint excluded' passes unchanged on V2
+COMPAT-16  PASS   V1 test 'NOT NULL rejects missing name' passes unchanged on V2
+COMPAT-17  PASS   V1 test 'PK rejects duplicate' passes unchanged on V2
+COMPAT-18  NOT APPLICABLE V1 test 'Schema thirteen tables': assertion superseded by V2 - V2 has 16 entity tables + 1 staging table (ImportBatch, ImportReject, PriceCorrectionLog added): the V1 literal 13 is obsolete. Replacement: DEP-02
+COMPAT-19  PASS   V1 test 'SP compare incompatible targets' passes unchanged on V2
+COMPAT-20  PASS   V1 test 'SP compare invalid id' passes unchanged on V2
+COMPAT-21  PASS   V1 test 'SP compare missing run' passes unchanged on V2
+COMPAT-22  PASS   V1 test 'SP compare no mature overlap' passes unchanged on V2
+COMPAT-23  NOT APPLICABLE V1 test 'SP comparison uses common observations': assertion superseded by V2 - usp_CompareModels result set widened (RunCode, EvaluableOwn, CommonObservations, NaturalLogLoss): V1 INSERT..EXEC into a 6-column table no longer matches. Replacement: EVAL-21, EVAL-22
+COMPAT-24  PASS   V1 test 'SP performance invalid filter' passes unchanged on V2
+COMPAT-25  NOT APPLICABLE V1 test 'SP performance returns evaluated rows': assertion superseded by V2 - usp_GetModelPerformance result set widened (coverage and exclusion accounting): V1 INSERT..EXEC into a narrow table no longer matches. Replacement: EVAL-01..EVAL-05, EVAL-28
+COMPAT-26  PASS   V1 test 'SP performance unknown model' passes unchanged on V2
+COMPAT-27  PASS   V1 test 'SP prediction conflicting duplicate' passes unchanged on V2
+COMPAT-28  NOT APPLICABLE V1 test 'SP prediction insert then replay': assertion superseded by V2 - V2 enforces the point-in-time universe: a brand-new stock outside the dataset's universe index cannot be forecast (51041). Replacement: PROC-15, PROC-17
+COMPAT-29  PASS   V1 test 'SP prediction invalid probability' passes unchanged on V2
+COMPAT-30  PASS   V1 test 'SP prediction unknown run' passes unchanged on V2
+COMPAT-31  PASS   V1 test 'SP price conflicting duplicate' passes unchanged on V2
+COMPAT-32  NOT APPLICABLE V1 test 'SP price explicit update': assertion superseded by V2 - V2 requires a written @Reason for any price correction and logs old/new values (51055). Replacement: PROC-04, PROC-05
+COMPAT-33  PASS   V1 test 'SP price idempotent' passes unchanged on V2
+COMPAT-34  PASS   V1 test 'SP price invalid' passes unchanged on V2
+COMPAT-35  PASS   V1 test 'SP price invalid calendar' passes unchanged on V2
+COMPAT-36  PASS   V1 test 'TRIGGER calendar preserves endpoint' passes unchanged on V2
+COMPAT-37  PASS   V1 test 'TRIGGER immutable dataset' passes unchanged on V2
+COMPAT-38  PASS   V1 test 'TRIGGER immutable run' passes unchanged on V2
+COMPAT-39  PASS   V1 test 'TRIGGER immutable stock' passes unchanged on V2
+COMPAT-40  PASS   V1 test 'TRIGGER immutable target' passes unchanged on V2
+COMPAT-41  PASS   V1 test 'TRIGGER native horizon' passes unchanged on V2
+COMPAT-42  PASS   V1 test 'TRIGGER out of sample' passes unchanged on V2
+COMPAT-43  PASS   V1 test 'TRIGGER overlap membership' passes unchanged on V2
+COMPAT-44  PASS   V1 test 'UNIQUE rejects duplicate code' passes unchanged on V2
+COMPAT-45  PASS   V1 test 'Views execute' passes unchanged on V2
+COMPAT-99  PASS   Matrix totals: 38 V1 tests pass unchanged, 6 superseded by documented contract changes, 0 unexplained
+COMPAT-98  PASS   The V1 business-query pack (Q01-Q16) still executes against V2 without error
+APP-01     PASS   API layer installs on the verified core and re-runs without error (idempotent); the workstation layer installs on top and the dbo schema keeps exactly 17 base tables
+APP-02     PASS   API layer inventory: 7 views, 8 inline table-valued functions, 1 procedure in schema api; every api object is owned by dbo (ownership chaining)
+APP-03     PASS   Every SQL object named in the UI-to-SQL map exists in the database (no dangling reference)
+APP-41     PASS   Alternating impersonated sessions start clean after open transactions
+APP-04     PASS   Every data endpoint is in the SQL map and every map entry is a real route (health/docs/openapi/meta excluded)
+APP-05     PASS   The reader/operator users are WITHOUT LOGIN, belong to the intended roles only, and no password or login exists for them
+APP-06     PASS   Reader: no SELECT on base tables (229), no INSERT (229), no EXECUTE on the import procedure (229); operator: no SELECT on dbo.DailyPrice (229) and none on price functions (229)
+APP-07     PASS   usp_CompareStocks validates its input with distinct errors 52001..52007 (null, window order, dataset, token, duplicates, foreign ticker, no common date)
+APP-08     PASS   A window with no stored price yields Observations=0 and NULL (not 0) statistics; an unknown stock id yields no series rows
+APP-09     PASS   fn_TradingCalendar.IsoWeekday does not depend on SET DATEFIRST and equals the weekday computed independently in Python
+APP-10     PASS   fn_Forecasts at an AsOfDate before any target matures: every row IMMATURE with NULL labels and NULL scores (never 0); with AsOfDate NULL every row is ASOF_MISSING
+APP-11     PASS   GET /v1/overview equals nine independent COUNT/MAX queries on the base tables
+APP-11b    PASS   ...and those equal the direct SQL values (not just the constants)
+APP-12     PASS   GET /v1/datasets: id, code, kind, ObservedThrough and price-row count per dataset equal direct SQL; all three datasets are SYNTHETIC
+APP-13     PASS   GET /v1/datasets/2/stocks: per-stock price counts, first/last date and point-in-time universe flag (as of 2025-01-20) equal direct SQL
+APP-14     PASS   Stock search/paging/sort: q matches by prefix, a literal % matches nothing (LIKE escaped), limit+offset pages are disjoint and complete, descending sort reverses ascending
+APP-15     PASS   GET calendar: session set, stocks-with-price and missing-in-universe per session equal direct SQL; only_gaps returns exactly the sessions with a gap; BeyondObserved matches ObservedThrough
+APP-16     PASS   Series for DEMO01 (dataset 1): dates, closes, daily returns (LAG), MA20/MA50, period return, 252-day volatility, extremes and total volume equal an independent Python computation on the raw rows
+APP-17     PASS   Same checks inside a window starting 2025-01-20: moving averages are NULL until the window holds enough sessions (no look-back outside the window)
+APP-18     PASS   Dataset 2 DEMO02 has a missing session: it stays in the series as HasPrice=false with NULL prices; the next day's return is NULL (no return is bridged across a gap)
+APP-19     PASS   Compare 3 tickers: common dates and 'indexed to 100 at the first common date' equal Python; every ticker has the same number of dates; first value is exactly 100
+APP-20     PASS   Compare in dataset 2 uses EXACT common dates: the session DEMO02 lacks is absent for both tickers (no interpolation, no forward fill)
+APP-21     PASS   GET /v1/models/runs: stored prediction counts per run equal direct COUNT on dbo.Prediction
+APP-22     PASS   Forecasts of run 3 at 2025-02-19: status breakdown equals dbo.fn_PredictionEvaluation; total = stored rows; non-eligible rows have NULL labels and scores
+APP-23     PASS   Forecast filters (status, ticker) and ordering: only matching rows, ordered by origin date, count equals direct SQL
+APP-24     PASS   GET /v1/models/performance equals dbo.fn_ModelPerformance row for row (stored/evaluated/excluded, accuracy, Brier, log loss)
+APP-25     PASS   Accuracy and Brier score recomputed in Python from the forecast rows the API returned equal the performance endpoint (the table and the scorecard agree)
+APP-26     PASS   GET quality: per-ticker coverage equals dbo.vw_DatasetCoverage; class counts add up to (stocks x sessions); MISSING_IN_UNIVERSE count equals the sum of calendar gaps
+APP-27     PASS   GET /v1/imports equals dbo.ImportBatch (status, counts, SHA-256) and each batch's ledger matches DailyPrice
+APP-28     PASS   Import via the API: 201, 6 rows accepted into dataset 3, SHA-256 equals hashlib of the uploaded bytes (computed by the server), the path in the file name is stripped from the ledger label
+APP-29     PASS   The imported rows are visible in the series endpoint immediately (3 closes of 10.5) and the batch ledger reconciles with DailyPrice
+APP-30     PASS   Re-uploading identical bytes is refused 409 SQL_51052 (same SHA-256 into the same dataset); no extra price row; the response carries the FAILED batch
+APP-31     PASS   ABORT with 3 bad rows: 422 SQL_51053, nothing stored (DailyPrice unchanged), a FAILED batch with 3 rejects exists, staging is empty afterwards
+APP-32     PASS   SKIP with the same file plus one more good row: 201, 2 accepted (the file's own good row and the new one), 3 rejected, rejects listed with their reason codes through GET /imports/{id}/rejects
+APP-33     PASS   Structural CSV errors are rejected before SQL with a precise code: empty, header, non-UTF-8, wrong column count, field too long, too many rows, too large
+APP-34     PASS   Import validation: unknown dataset -> 404 (SQL 51014), bad on_reject -> 422, missing file -> 422; none leaves staging rows or prices
+APP-35     PASS   Error contract: every failing request returns {detail, code, request_id} with a matching X-Request-ID; statuses 404/422 as designed (no 500)
+APP-36     PASS   SQL-injection probes in q / ticker neither execute nor leak: results are empty or 422, and dbo.DailyPrice still holds its rows
+APP-37     PASS   Request log: one JSON line per request with route template, status, duration and request id; query values (a secret-looking q) and path values never appear in the log
+APP-38     PASS   CORS: the dev origin is allowed for GET, a foreign origin is not, DELETE is not an allowed method, and credentials are never allowed
+APP-39     PASS   Database unavailable / not installed: 503 with the standard error body and no connection-string or driver text
+APP-42     PASS   Concurrent identical bytes return the correct UUID ledger row to each caller
+APP-40     PASS   The app layer carries no AWS infrastructure (no S3/Lambda/Mangum/boto3/CloudFront reference) and no CSV/JSON data file in v2/app
+E2E-00     PASS   frontend type-checks and builds (tsc --noEmit; vite build)
+E2E-01     PASS   Overview screen: eight KPI numbers and the latest price date equal independent COUNT/MAX queries on the base tables (the page is not hard-coded)
+E2E-02     PASS   Data-management screen: dataset table (price rows, stocks with prices, sessions) equals direct SQL for all datasets
+E2E-03     PASS   Stock catalogue (dataset 2): price count per ticker and the point-in-time universe flag at ObservedThrough equal direct SQL; the pager reports 1–8 / 8
+E2E-03b    PASS   Searching 'DEMO03' leaves exactly one row, DEMO03
+E2E-04     PASS   Trading-calendar screen (dataset 2): per-session price count and missing-in-universe count equal direct SQL for all 42 sessions; sessions beyond ObservedThrough show — (not 0)
+E2E-04b    PASS   Gaps-only filter lists exactly the sessions with a missing-in-universe stock
+E2E-05     PASS   Market screen DEMO01: observations, last close, period return, highest/lowest close, total volume equal direct SQL; the price chart's text alternative names the same number of observations
+E2E-05b    PASS   Chart inspector: at the first observation the tooltip shows that date and its exact close; MA20 is reported as unavailable (history shorter than 20 sessions)
+E2E-06     PASS   Compare screen (DEMO01 vs DEMO02): common-date count and period return of each ticker on the common dates equal an independent computation
+E2E-06b    PASS   A fourth ticker cannot be selected: with 3 chosen, every unchecked box is disabled
+E2E-07     PASS   Forecast screen (dataset 2, first run, AsOf = ObservedThrough): status chips equal dbo.fn_PredictionEvaluation grouped by status; the pager total equals the stored rows (115)
+E2E-07b    PASS   Filtering to IMMATURE shows only immature rows, and their predicted/actual/return/Brier cells are — (NULL), never 0
+E2E-08     PASS   Model-performance screen (dataset 2): stored/evaluated/excluded counts and accuracy/Brier/log loss (4 decimals) equal dbo.fn_ModelPerformance for every run
+E2E-09     PASS   Data-quality screen (dataset 2): the five cell-class counts equal an independent classification written directly against the base tables
+E2E-09b    PASS   Genuine gaps listed on the page equal the MISSING_IN_UNIVERSE count
+E2E-10     PASS   Import in the browser (dataset 3): the page reports 6 accepted; DailyPrice grew by exactly 6; the ledger batch is CLOSED and reconciles with the data
+E2E-10b    PASS   Reloading the overview shows the new totals (PriceRows and ImportBatches rose) — the page reads the live database
+E2E-10c    PASS   A refused ABORT import shows the SQL error code 51053 and the FAILED batch; no price row was added
+E2E-10d    PASS   Import-history screen: accepted/rejected counts of every batch equal dbo.ImportBatch; opening the FAILED batch lists its 2 rejects with reason codes
+E2E-11     PASS   SQL-map screen: one row per UI function, listing every SQL object; each object exists in the database
+E2E-12     PASS   During the whole tour the browser logged no JavaScript error and no HTTP 4xx/5xx except the one intentional refused import (422 on /v1/imports) and its console echo
+WS-01      PASS   The workstation layer installs after the verified core + api layer and every script is re-runnable (idempotent); the api layer is untouched
+WS-02      PASS   Workstation inventory: 10 tables, 12 procedures, 3 table-valued functions, 14 views in schema app; every app object is owned by dbo
+WS-03      PASS   Every SQL object named in the UI-to-SQL map exists (44 entries, 89 distinct objects)
+WS-04      PASS   Every /v1 route is in the SQL map and every map entry is a real route
+WS-05      PASS   Least privilege: reader cannot read base tables (229) but can run the library; operator cannot read dbo.DailyPrice (229) but can stage an import
+WS-06      PASS   All 16 seeded library queries execute through app.usp_RunLibraryQuery with default parameters (16 ids, no failures)
+WS-07      PASS   The library covers the required SQL constructs (SELECT, INNER/LEFT/RIGHT/FULL OUTER JOIN, GROUP BY, HAVING, subqueries, UNION/INTERSECT/EXCEPT, LIKE, BETWEEN, TOP)
+WS-08      PASS   The library endpoint returns the stored T-SQL for every query and each text is a single SELECT/WITH statement (no DML, no DDL)
+WS-09      PASS   W01 with a LIKE pattern returns exactly the tickers a direct SQL LIKE returns; the response carries measured elapsed time and the bound parameter
+WS-10      PASS   A library query honours max_rows (5 rows requested, at most 5 returned)
+WS-11      PASS   Unknown or malformed query ids are refused (404/422) and an injection-looking parameter value is bound, not executed (dbo.Stock still has 8 rows)
+WS-12      PASS   usp_StartSyncRun closes a RUNNING row older than 30 minutes (FAILED + reason), starts a new RUNNING row, and still refuses a concurrent run with 53018
+WS-13      PASS   A fresh RUNNING row is left untouched by the auto-close rule and the filtered unique index blocks a second active run per dataset
+WS-14      PASS   Sync status endpoint reports the REAL_MARKET dataset with a stored observation count matching a direct COUNT on dbo.DailyPrice
+WS-15      PASS   Sync settings are persisted through app.usp_SetSyncSettings; an interval of 1 minute is refused (422), an unknown dataset is refused, and a SYNTHETIC dataset is refused (53013)
+WS-16      PASS   The table catalogue lists the 26 tables (16 dbo + 10 app) with a row estimate that equals the direct COUNT for the small core tables
+WS-17      PASS   Column catalogue for dbo.Dataset equals sys.columns (same names, same order) and flags the primary key
+WS-18      PASS   Table browser pages rows with offset/limit and reports a total equal to the direct COUNT
+WS-19      PASS   Table browser search matches across text columns (search 'DEMO0' in dbo.Stock finds only DEMO tickers)
+WS-20      PASS   The browser refuses identifiers that are not allowlisted tables, unknown tables, injection-shaped sort columns and system schemas
+WS-21      PASS   Constraint catalogue for dbo.Dataset lists at least one CHECK, PRIMARY KEY and FOREIGN KEY constraint, each matching sys.*
+WS-22      PASS   Index catalogue for dbo.DailyPrice equals sys.indexes (names and key columns)
+WS-23      PASS   Relationship catalogue returns every foreign key with parent/referenced tables and columns
+WS-24      PASS   Object catalogue lists procedures in schema dbo/app and the definition endpoint returns the live T-SQL for one of them
+WS-25      PASS   The reporting catalogue exposes the workstation views and each one previews without error
+WS-26      PASS   app.vw_Dashboard preview equals a direct COUNT of the same base tables
+WS-27      PASS   The view definition endpoint returns the live T-SQL of the view
+WS-28      PASS   An unknown view name is refused (404) rather than executed
+WS-29      PASS   Function catalogue lists the scalar and table-valued functions; evaluating fn_CalculateReturn(100,110) returns exactly 10 (the verified formula)
+WS-30      PASS   Only allowlisted functions can be evaluated; an arbitrary object name is refused (404)
+WS-31      PASS   Procedure catalogue lists the business procedures with their live signatures; api.usp_CompareStocks returns the same common-date count a direct INTERSECT produces
+WS-32      PASS   The comparison endpoint validates its input through the procedure (one ticker -> 422, unknown ticker -> 422, bad dataset -> 404/422)
+WS-33      PASS   Every integrity demonstration returns the SQL error the engine actually raised and reports whether it matched the expectation (all eight agree)
+WS-34      PASS   COMMIT leaves exactly one durable demo row and ROLLBACK leaves none (the transaction demonstration is real)
+WS-35      PASS   An unknown demonstration name is refused (422) and no data is written
+WS-36      PASS   Both access paths return the same aggregate result; STATISTICS IO is captured for each and an unobserved mode is refused
+WS-37      PASS   Preview stages the file, validates every row and writes nothing to DailyPrice; the summary reconciles (received = insert + already present + rejected)
+WS-38      PASS   The preview reports the SHA-256 of the uploaded bytes and a token that cannot be guessed
+WS-39      PASS   Confirm commits the staged rows through dbo.usp_ImportDailyPrices: 6 accepted, DailyPrice grew by exactly 6, the batch is CLOSED and reconciles
+WS-40      PASS   A consumed preview token cannot be replayed (404) and no additional row is written
+WS-41      PASS   An invalid token is refused (422) and staging is empty after a committed import
+WS-42      PASS   Preview reports the precise reason code for each rejected row before anything is committed
+WS-43      PASS   Staging never accumulates orphan uploads: every staged row belongs to a live preview token, and no price row changed
+WS-44      PASS   Export produces a downloadable CSV (text, UTF-8), a real XLSX (ZIP magic) and JSON from the live database; the filename carries the source and a timestamp
+WS-45      PASS   An unknown export format or source is refused (422) and a data cell starting with '=' is neutralised in XLSX (formula injection)
+WS-46      PASS   The dashboard KPIs equal independent COUNT queries on the base tables
+WS-47      PASS   The worker endpoint reports the registered worker's heartbeat (cross-client visibility of the sync worker)
+WS-48      PASS   A sync run cannot start without an enabled watchlist (409) and no RUNNING row is left behind
+DOCS-01    PASS   Every required document and figure exists (v2/docs)
+DOCS-02    PASS   README.md, START_HERE.md, CHANGELOG.md exist at v2/
+DOCS-08    PASS   Report (DOCX+PDF), slides (PPTX+PDF), release manifest, master demo and curated evidence exist and are non-empty
+DOCS-04    PASS   ERD metadata equals the live schema: same tables, same columns per table, same foreign keys; every FK appears in logical.mmd
+DOCS-05    PASS   Every 5xxxx error code used in the programmable SQL is documented in ERROR_CODES.md
+DOCS-06    PASS   Object counts quoted in the docs (17 tables, 21 FKs, 15 triggers, 6 views, 5 procedures) equal the live database
+DOCS-07    PASS   No document makes a blanket BCNF claim, an investment claim, or an unqualified 'all gates pass'
+DOCS-03    PASS   Every test ID quoted in a document exists in this run's results (no doc cites a test that does not exist)
+
+TOTAL {'PASS': 400, 'NOT RUN': 1, 'NOT APPLICABLE': 6}  elapsed 68s
