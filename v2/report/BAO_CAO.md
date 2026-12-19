@@ -2,12 +2,12 @@
 title: "MarketLab VN30 V2 — Cơ sở dữ liệu quan hệ cho dữ liệu thị trường và đánh giá dự báo theo thời điểm"
 subtitle: "Báo cáo bài tập lớn môn Cơ sở dữ liệu — Học viện Công nghệ Bưu chính Viễn thông (PTIT)"
 author: "Lương Minh Quân — B24DCKD070"
-date: "18/12/2026"
+date: "19/12/2026"
 lang: vi-VN
 toc-title: "Mục lục"
 ---
 
-> **Lưu ý trung thực.** Toàn bộ dữ liệu trong báo cáo là dữ liệu **mô phỏng** (8 mã `DEMO01–DEMO08`). Báo cáo không đưa ra khuyến nghị đầu tư. Mọi con số về kiểm thử, hiệu năng, kết quả truy vấn được đọc từ tệp bằng chứng của lần chạy thật trên SQL Server 17.0.1165.4 (`522fc282d3fb`); điều chưa kiểm chứng được nêu ở Mục 23.
+> **Lưu ý trung thực.** Toàn bộ dữ liệu trong báo cáo là dữ liệu **mô phỏng** (8 mã `DEMO01–DEMO08`). Báo cáo không đưa ra khuyến nghị đầu tư. Mọi con số về kiểm thử, hiệu năng, kết quả truy vấn được đọc từ tệp bằng chứng của lần chạy thật trên SQL Server 17.0.1165.4 (`6744bc9d659b`); điều chưa kiểm chứng được nêu ở Mục 23.
 
 # 1. Đặt vấn đề
 
@@ -16,10 +16,10 @@ Bài toán cơ sở dữ liệu của đề tài là: **làm thế nào để m�
 Đóng góp về quản trị CSDL của bản V2 (so với bản V1 đã nộp, được giữ nguyên trong repo):
 
 1. **Kiểm toán bản V1** và sửa các lỗi đã tái hiện: 22 vấn đề, trong đó 9 được tái hiện trên một CSDL V1 cách ly, 10 xác nhận qua đọc mã, 3 chỉ phân tích mã (không được gọi là "đã xác nhận").
-2. **Toàn vẹn dữ liệu nhiều tầng:** khoá, khoá ngoại ghép, 31 ràng buộc CHECK, 15 trigger set-based, mã lỗi riêng 51xxx; dự báo bất biến, universe theo thời điểm, sổ cái nhập liệu.
+2. **Toàn vẹn dữ liệu nhiều tầng:** khoá, khoá ngoại ghép, 31 ràng buộc CHECK, 15 trigger set-based, mã lỗi riêng 51xxx; dự báo đã lưu không UPDATE được, universe theo thời điểm, sổ cái nhập liệu.
 3. **Một định nghĩa đánh giá duy nhất** (`fn_PredictionEvaluation(@AsOfDate)`), không dùng đồng hồ hệ thống, điểm NULL (không phải 0) cho dự báo chưa đủ điều kiện.
 4. **Lập trình CSDL có hợp đồng giao dịch** đã được đo trên engine (savepoint, trạng thái giao dịch hỏng, race condition, deadlock).
-5. **Kiểm thử có bằng chứng:** 293 bản ghi kiểm thử máy-đọc-được, oracle độc lập bằng Python, không có con số nhập tay.
+5. **Kiểm thử có bằng chứng:** 359 bản ghi kiểm thử máy-đọc-được, oracle độc lập bằng Python, không có con số nhập tay.
 
 # 2. Động cơ và bối cảnh nghiên cứu
 
@@ -87,12 +87,14 @@ ERD được dựng ở ba mức, đều **sinh từ metadata của chính SQL S
 
 ![ERD khái niệm — các thực thể và quan hệ chính](../docs/erd/conceptual_erd.png){ width=95% }
 
-![ERD vật lý — 17 bảng, 21 khoá ngoại, sinh từ sys.* của SQL Server](../docs/erd/physical_erd.png){ width=100% }
+![ERD vật lý — 17 bảng, 21 khoá ngoại, sinh từ sys.* của SQL Server](../docs/erd/physical_erd.png){ width=16.5cm }
+
+*ERD vật lý in ở đây chỉ đủ để thấy cấu trúc liên kết; chi tiết cột – khoá – kiểu đọc ở bản vector `docs/erd/physical_erd.pdf` / `.svg` và ở từ điển dữ liệu `docs/DATA_DICTIONARY.md`.*
 
 # 7. Lược đồ quan hệ
 
 | Bảng | Khoá chính | Số cột | Khoá ngoại (cột → bảng cha) |
-|---|---|---|---|
+|----------------|----------------------|----|------------------------------|
 | dbo.DailyPrice | DatasetId, StockId, TradeDate | 10 | DatasetId,BatchId→ImportBatch; StockId→Stock; DatasetId,TradeDate→TradingDay |
 | dbo.Dataset | DatasetId | 12 | MarketId→Market; UniverseIndexId,MarketId→StockIndex |
 | dbo.ForecastModel | ModelId | 4 | — |
@@ -159,13 +161,19 @@ CREATE TABLE dbo.DailyPrice(
  LowPrice decimal(19,6) NOT NULL,
  ClosePrice decimal(19,6) NOT NULL,
  Volume bigint NOT NULL,
- LoadedAt datetime2(0) NOT NULL CONSTRAINT DF_DailyPrice_LoadedAt DEFAULT(SYSUTCDATETIME()),
- BatchId int NOT NULL,       -- V2: provenance, same dataset enforced by the composite FK below
+ LoadedAt datetime2(0) NOT NULL CONSTRAINT DF_DailyPrice_LoadedAt
+    DEFAULT(SYSUTCDATETIME()),
+ BatchId int NOT NULL,       -- V2: provenance, same dataset enforced by the composite
+    FK below
  CONSTRAINT PK_DailyPrice PRIMARY KEY(DatasetId,StockId,TradeDate),
- CONSTRAINT FK_DailyPrice_TradingDay FOREIGN KEY(DatasetId,TradeDate) REFERENCES dbo.TradingDay(DatasetId,TradeDate),
- CONSTRAINT FK_DailyPrice_Batch FOREIGN KEY(DatasetId,BatchId) REFERENCES dbo.ImportBatch(DatasetId,BatchId),
- CONSTRAINT CK_DailyPrice_Positive CHECK(OpenPrice>0 AND HighPrice>0 AND LowPrice>0 AND ClosePrice>0),
- CONSTRAINT CK_DailyPrice_OHLC CHECK(HighPrice>=OpenPrice AND HighPrice>=ClosePrice AND HighPrice>=LowPrice AND LowPrice<=OpenPrice AND LowPrice<=ClosePrice),
+ CONSTRAINT FK_DailyPrice_TradingDay FOREIGN KEY(DatasetId,TradeDate) REFERENCES
+    dbo.TradingDay(DatasetId,TradeDate),
+ CONSTRAINT FK_DailyPrice_Batch FOREIGN KEY(DatasetId,BatchId) REFERENCES
+    dbo.ImportBatch(DatasetId,BatchId),
+ CONSTRAINT CK_DailyPrice_Positive CHECK(OpenPrice>0 AND HighPrice>0 AND LowPrice>0 AND
+    ClosePrice>0),
+ CONSTRAINT CK_DailyPrice_OHLC CHECK(HighPrice>=OpenPrice AND HighPrice>=ClosePrice AND
+    HighPrice>=LowPrice AND LowPrice<=OpenPrice AND LowPrice<=ClosePrice),
  CONSTRAINT CK_DailyPrice_Volume CHECK(Volume>=0)
 );
 ```
@@ -176,9 +184,11 @@ CREATE TABLE dbo.Prediction(
  StockId int NOT NULL CONSTRAINT FK_Prediction_Stock REFERENCES dbo.Stock(StockId),
  OriginDate date NOT NULL,
  ProbabilityPositive decimal(19,16) NOT NULL,
- LoadedAt datetime2(0) NOT NULL CONSTRAINT DF_Prediction_LoadedAt DEFAULT(SYSUTCDATETIME()),
+ LoadedAt datetime2(0) NOT NULL CONSTRAINT DF_Prediction_LoadedAt
+    DEFAULT(SYSUTCDATETIME()),
  CONSTRAINT PK_Prediction PRIMARY KEY(RunId,StockId,OriginDate),
- CONSTRAINT FK_Prediction_ForecastOrigin FOREIGN KEY(RunId,OriginDate) REFERENCES dbo.ForecastOrigin(RunId,OriginDate),
+ CONSTRAINT FK_Prediction_ForecastOrigin FOREIGN KEY(RunId,OriginDate) REFERENCES
+    dbo.ForecastOrigin(RunId,OriginDate),
  CONSTRAINT CK_Prediction_Probability CHECK(ProbabilityPositive BETWEEN 0 AND 1)
 );
 ```
@@ -195,9 +205,11 @@ Ngân hàng 30 truy vấn (A cơ bản 5, B trung bình 16, C nâng cao 9) với
 SELECT d.DatasetCode,s.Ticker,t.TradeDate AS MissingSession
 FROM dbo.Dataset d
 JOIN dbo.TradingDay t ON t.DatasetId=d.DatasetId AND t.TradeDate<=d.ObservedThrough
-JOIN dbo.IndexMembership m ON m.IndexId=d.UniverseIndexId AND t.TradeDate BETWEEN m.ValidFrom AND m.ValidTo
+JOIN dbo.IndexMembership m ON m.IndexId=d.UniverseIndexId AND t.TradeDate BETWEEN
+    m.ValidFrom AND m.ValidTo
 JOIN dbo.Stock s ON s.StockId=m.StockId
-LEFT JOIN dbo.DailyPrice p ON p.DatasetId=d.DatasetId AND p.StockId=m.StockId AND p.TradeDate=t.TradeDate
+LEFT JOIN dbo.DailyPrice p ON p.DatasetId=d.DatasetId AND p.StockId=m.StockId AND
+    p.TradeDate=t.TradeDate
 WHERE p.StockId IS NULL
 ORDER BY d.DatasetCode,s.Ticker,t.TradeDate;
 ```
@@ -205,7 +217,7 @@ ORDER BY d.DatasetCode,s.Ticker,t.TradeDate;
 Kết quả thực tế:
 
 | DatasetCode | Ticker | MissingSession |
-|---|---|---|
+|-------------------------------------|-----------|-------------------------|
 | SYNTHETIC_DEMO_V2_ALT | DEMO02 | 2025-01-22 |
 | SYNTHETIC_DEMO_V2_ALT | DEMO04 | 2025-02-05 |
 | SYNTHETIC_DEMO_V2_ALT | DEMO06 | 2025-02-12 |
@@ -223,7 +235,8 @@ WITH Expected AS(
   CROSS APPLY dbo.fn_IndexMembersAsOf(d.UniverseIndexId,fo.OriginDate) m
   WHERE d.UniverseIndexId IS NOT NULL)
 SELECT r.RunCode,s.Ticker,x.OriginDate
-FROM (SELECT RunId,StockId,OriginDate FROM Expected EXCEPT SELECT RunId,StockId,OriginDate FROM dbo.Prediction) x
+FROM (SELECT RunId,StockId,OriginDate FROM Expected EXCEPT SELECT
+    RunId,StockId,OriginDate FROM dbo.Prediction) x
 JOIN dbo.ModelRun r ON r.RunId=x.RunId JOIN dbo.Stock s ON s.StockId=x.StockId
 ORDER BY r.RunCode,x.OriginDate,s.Ticker;
 ```
@@ -231,7 +244,7 @@ ORDER BY r.RunCode,x.OriginDate,s.Ticker;
 Kết quả: **20 dòng** (bản V1 của truy vấn này trả 0 dòng vì so sánh theo `StockId` toàn cục).
 
 | RunCode | Ticker | OriginDate |
-|---|---|---|
+|----------------------------------|--------------|------------------------|
 | DEMO_MODEL1_H5 | DEMO02 | 2025-02-17 |
 | DEMO_MODEL1_H5 | DEMO03 | 2025-02-17 |
 | DEMO_MODEL1_H5 | DEMO04 | 2025-02-17 |
@@ -249,11 +262,12 @@ SELECT 'NOT IN' AS Method,COUNT(*) AS UnusedIndustriesReported
 FROM dbo.Industry i WHERE i.IndustryId NOT IN(SELECT IndustryId FROM @Seen)
 UNION ALL
 SELECT 'NOT EXISTS',COUNT(*)
-FROM dbo.Industry i WHERE NOT EXISTS(SELECT 1 FROM @Seen s WHERE s.IndustryId=i.IndustryId);
+FROM dbo.Industry i WHERE NOT EXISTS(SELECT 1 FROM @Seen s WHERE
+    s.IndustryId=i.IndustryId);
 ```
 
 | Method | UnusedIndustriesReported |
-|---|---|
+|---------------------|---------------------------------------------------|
 | NOT IN | 0 |
 | NOT EXISTS | 1 |
 
@@ -262,9 +276,9 @@ FROM dbo.Industry i WHERE NOT EXISTS(SELECT 1 FROM @Seen s WHERE s.IndustryId=i.
 **Ví dụ 4 — Q23: so sánh hai mô hình chỉ trên tập quan sát chung.**
 
 | RunCode | EvaluableOwn | CommonObservations | Accuracy | BrierScore | NaturalLogLoss |
-|---|---|---|---|---|---|
-| DEMO_MODEL1_H5_ALT | 106 | 100 | 0.530000 | 0.2970805325234579 | 1.09411460622131 |
-| DEMO_MODEL2_H5_ALT | 100 | 100 | 0.480000 | 0.2969821208160267 | 0.8248644813683906 |
+|----------------|-----------|----------------|-------|---------|-------------|
+| DEMO_MODEL1_H5_ALT | 106 | 100 | 0.530000 | 0.297081 | 1.094115 |
+| DEMO_MODEL2_H5_ALT | 100 | 100 | 0.480000 | 0.296982 | 0.824864 |
 
 Mỗi mô hình có số quan sát riêng khác nhau (cột `EvaluableOwn`) nhưng được chấm trên cùng tập `CommonObservations`. Chênh lệch Brier rất nhỏ trên dữ liệu mô phỏng; không có kiểm định thống kê nên không kết luận mô hình nào tốt hơn.
 
@@ -274,10 +288,13 @@ Sáu view: `vw_LatestStockPrice`, `vw_StudyUniverse`, `vw_VN30SnapshotJune2026`,
 
 ```sql
 CREATE OR ALTER VIEW dbo.vw_ModelPerformance AS
- SELECT p.RunId,p.RunCode,p.ModelId,p.DatasetId,p.TargetId,p.HorizonSessions,d.ObservedThrough AS EvaluationAsOf,
-  p.StoredRows,p.EvaluatedRows,p.ExcludedRows,p.ImmatureRows,p.BeyondObservedRows,p.MissingOriginPriceRows,p.MissingTargetPriceRows,
+ SELECT p.RunId,p.RunCode,p.ModelId,p.DatasetId,p.TargetId,p.HorizonSessions,
+    d.ObservedThrough AS EvaluationAsOf,
+  p.StoredRows,p.EvaluatedRows,p.ExcludedRows,p.ImmatureRows,p.BeyondObservedRows,
+    p.MissingOriginPriceRows,p.MissingTargetPriceRows,
   p.EvaluationCoverage,p.Accuracy,p.BrierScore,p.NaturalLogLoss
- FROM dbo.fn_ModelPerformance(CONVERT(date,'99991231'),NULL,NULL) p JOIN dbo.Dataset d ON d.DatasetId=p.DatasetId;
+ FROM dbo.fn_ModelPerformance(CONVERT(date,'99991231'),NULL,NULL) p JOIN dbo.Dataset d
+    ON d.DatasetId=p.DatasetId;
 ```
 
 # 14. Hàm
@@ -300,22 +317,30 @@ Năm thủ tục: `usp_InsertDailyPrice`, `usp_AddPrediction`, `usp_GetModelPerf
 
 ```sql
 CREATE OR ALTER PROCEDURE dbo.usp_InsertDailyPrice
- @DatasetId int,@StockId int,@TradeDate date,@OpenPrice decimal(19,6),@HighPrice decimal(19,6),
- @LowPrice decimal(19,6),@ClosePrice decimal(19,6),@Volume bigint,@AllowUpdate bit=0,@BatchId int=NULL,@Reason nvarchar(400)=NULL
+ @DatasetId int,@StockId int,@TradeDate date,@OpenPrice decimal(19,6),@HighPrice
+    decimal(19,6),
+ @LowPrice decimal(19,6),@ClosePrice decimal(19,6),@Volume bigint,@AllowUpdate
+    bit=0,@BatchId int=NULL,@Reason nvarchar(400)=NULL
 AS
 BEGIN
  SET NOCOUNT ON; SET XACT_ABORT OFF;
- IF @DatasetId IS NULL OR @StockId IS NULL OR @TradeDate IS NULL OR @OpenPrice IS NULL OR @HighPrice IS NULL OR @LowPrice IS NULL OR @ClosePrice IS NULL OR @Volume IS NULL
- OR @OpenPrice<=0 OR @ClosePrice<=0 OR @LowPrice<=0 OR @HighPrice<@OpenPrice OR @HighPrice<@ClosePrice OR @HighPrice<@LowPrice
+ IF @DatasetId IS NULL OR @StockId IS NULL OR @TradeDate IS NULL OR @OpenPrice IS NULL
+    OR @HighPrice IS NULL OR @LowPrice IS NULL OR @ClosePrice IS NULL OR @Volume IS NULL
+ OR @OpenPrice<=0 OR @ClosePrice<=0 OR @LowPrice<=0 OR @HighPrice<@OpenPrice OR
+    @HighPrice<@ClosePrice OR @HighPrice<@LowPrice
  OR @LowPrice>@OpenPrice OR @LowPrice>@ClosePrice OR @Volume<0
   THROW 51010,N'OHLCV khong hop le.',1;
- IF NOT EXISTS(SELECT 1 FROM dbo.Dataset WHERE DatasetId=@DatasetId) OR NOT EXISTS(SELECT 1 FROM dbo.Stock WHERE StockId=@StockId)
+ IF NOT EXISTS(SELECT 1 FROM dbo.Dataset WHERE DatasetId=@DatasetId) OR NOT
+    EXISTS(SELECT 1 FROM dbo.Stock WHERE StockId=@StockId)
   THROW 51014,N'Dataset hoac ma co phieu khong ton tai.',1;
- -- Re-check of tr_DailyPrice_Scope so the failure is recoverable (not a doomed transaction).
+ -- Re-check of tr_DailyPrice_Scope so the failure is recoverable (not a doomed
+    transaction).
  IF EXISTS(SELECT 1 FROM dbo.Stock s JOIN dbo.Dataset d ON d.DatasetId=@DatasetId
-  WHERE s.StockId=@StockId AND (s.MarketId<>d.MarketId OR s.IsSynthetic<>CASE WHEN d.DataKind='SYNTHETIC' THEN 1 ELSE 0 END))
+  WHERE s.StockId=@StockId AND (s.MarketId<>d.MarketId OR s.IsSynthetic<>CASE WHEN
+    d.DataKind='SYNTHETIC' THEN 1 ELSE 0 END))
   THROW 51001,N'Gia khong cung thi truong/loai du lieu.',1;
- IF NOT EXISTS(SELECT 1 FROM dbo.TradingDay WHERE DatasetId=@DatasetId AND TradeDate=@TradeDate)
+ IF NOT EXISTS(SELECT 1 FROM dbo.TradingDay WHERE DatasetId=@DatasetId AND
+    TradeDate=@TradeDate)
   THROW 51011,N'Ngay khong thuoc lich phien cua dataset.',1;
  IF @TradeDate>(SELECT ObservedThrough FROM dbo.Dataset WHERE DatasetId=@DatasetId)
   THROW 51001,N'Ngay vuot ngay quan sat cua dataset.',1;
@@ -324,44 +349,57 @@ BEGIN
   IF @Own=1 BEGIN TRANSACTION; ELSE SAVE TRANSACTION PriceSave;
   IF @BatchId IS NULL
   BEGIN
-   SELECT @BatchId=BatchId FROM dbo.ImportBatch WITH(UPDLOCK,HOLDLOCK) WHERE DatasetId=@DatasetId AND SourceKind='MANUAL_ENTRY' AND Status='OPEN';
+   SELECT @BatchId=BatchId FROM dbo.ImportBatch WITH(UPDLOCK,HOLDLOCK) WHERE
+    DatasetId=@DatasetId AND SourceKind='MANUAL_ENTRY' AND Status='OPEN';
    IF @BatchId IS NULL
    BEGIN
-    INSERT dbo.ImportBatch(DatasetId,SourceKind,SourceLabel) VALUES(@DatasetId,'MANUAL_ENTRY',N'Nhap tay qua usp_InsertDailyPrice');
+    INSERT dbo.ImportBatch(DatasetId,SourceKind,SourceLabel)
+    VALUES(@DatasetId,'MANUAL_ENTRY',N'Nhap tay qua usp_InsertDailyPrice');
     SET @BatchId=SCOPE_IDENTITY();
    END;
   END
-  ELSE IF NOT EXISTS(SELECT 1 FROM dbo.ImportBatch WITH(UPDLOCK) WHERE DatasetId=@DatasetId AND BatchId=@BatchId AND Status='OPEN')
+  ELSE IF NOT EXISTS(SELECT 1 FROM dbo.ImportBatch WITH(UPDLOCK) WHERE
+    DatasetId=@DatasetId AND BatchId=@BatchId AND Status='OPEN')
    THROW 51044,N'Lo nhap khong ton tai, khac dataset hoac khong con OPEN.',1;
 ```
 
 # 16. Trigger
 
-15 trigger, tất cả set-based (đọc toàn bộ `inserted`/`deleted`). Ví dụ — `tr_Prediction_Eligibility` chặn dự báo sai loại thị trường (51002) và mã không thuộc universe tại ngày gốc (51041); `tr_IndexMembership_Overlap` chặn hai khoảng hiệu lực chồng lấn của cùng một mã (51004). (Tính bất biến của dự báo — 51040 — nằm ở `tr_Prediction_Immutable`.)
+15 trigger, tất cả set-based (đọc toàn bộ `inserted`/`deleted`). Ví dụ — `tr_Prediction_Eligibility` chặn dự báo sai loại thị trường (51002) và mã không thuộc universe tại ngày gốc (51041); `tr_IndexMembership_Overlap` chặn hai khoảng hiệu lực chồng lấn của cùng một mã (51004). (Việc chặn UPDATE dự báo đã lưu — 51040 — nằm ở `tr_Prediction_Immutable`. Trigger này **chỉ chặn UPDATE**: DELETE không bị trigger chặn mà bị chặn bằng phân quyền — vai trò vận hành/phân tích/giám khảo không có quyền DELETE; chủ sở hữu thì xoá được. Đây là hạn chế đã nêu ở Mục 23.)
 
 ```sql
-CREATE OR ALTER TRIGGER dbo.tr_Prediction_Eligibility ON dbo.Prediction AFTER INSERT,UPDATE AS
+CREATE OR ALTER TRIGGER dbo.tr_Prediction_Eligibility ON dbo.Prediction AFTER
+    INSERT,UPDATE AS
 BEGIN
  SET NOCOUNT ON;
- IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ModelRun r ON r.RunId=i.RunId JOIN dbo.Dataset d ON d.DatasetId=r.DatasetId JOIN dbo.Stock s ON s.StockId=i.StockId
-  WHERE s.MarketId<>d.MarketId OR s.IsSynthetic<>CASE WHEN d.DataKind='SYNTHETIC' THEN 1 ELSE 0 END)
+ IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ModelRun r ON r.RunId=i.RunId JOIN
+    dbo.Dataset d ON d.DatasetId=r.DatasetId JOIN dbo.Stock s ON s.StockId=i.StockId
+  WHERE s.MarketId<>d.MarketId OR s.IsSynthetic<>CASE WHEN d.DataKind='SYNTHETIC' THEN
+    1 ELSE 0 END)
   THROW 51002,N'Du bao sai thi truong hoac loai du lieu.',1;
- IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ModelRun r ON r.RunId=i.RunId JOIN dbo.Dataset d ON d.DatasetId=r.DatasetId
+ IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ModelRun r ON r.RunId=i.RunId JOIN
+    dbo.Dataset d ON d.DatasetId=r.DatasetId
   WHERE d.UniverseIndexId IS NOT NULL
-  AND NOT EXISTS(SELECT 1 FROM dbo.IndexMembership m WITH(HOLDLOCK) WHERE m.IndexId=d.UniverseIndexId AND m.StockId=i.StockId AND i.OriginDate BETWEEN m.ValidFrom AND m.ValidTo))
+  AND NOT EXISTS(SELECT 1 FROM dbo.IndexMembership m WITH(HOLDLOCK) WHERE
+    m.IndexId=d.UniverseIndexId AND m.StockId=i.StockId AND i.OriginDate BETWEEN
+    m.ValidFrom AND m.ValidTo))
   THROW 51041,N'Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).',1;
 END;
 ```
 
 ```sql
-CREATE OR ALTER TRIGGER dbo.tr_IndexMembership_Overlap ON dbo.IndexMembership AFTER INSERT,UPDATE AS
+CREATE OR ALTER TRIGGER dbo.tr_IndexMembership_Overlap ON dbo.IndexMembership AFTER
+    INSERT,UPDATE AS
 BEGIN
  SET NOCOUNT ON;
- IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.Stock s ON s.StockId=i.StockId JOIN dbo.StockIndex x ON x.IndexId=i.IndexId WHERE s.MarketId<>x.MarketId)
+ IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.Stock s ON s.StockId=i.StockId JOIN
+    dbo.StockIndex x ON x.IndexId=i.IndexId WHERE s.MarketId<>x.MarketId)
   THROW 51003,N'Thanh phan chi so sai thi truong.',1;
- -- Range locks prevent two sessions from inserting overlapping intervals at the same time.
+ -- Range locks prevent two sessions from inserting overlapping intervals at the same
+    time.
  IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.IndexMembership m WITH(UPDLOCK,HOLDLOCK)
-  ON m.IndexId=i.IndexId AND m.StockId=i.StockId AND m.ValidFrom<>i.ValidFrom AND m.ValidFrom<=i.ValidTo AND m.ValidTo>=i.ValidFrom)
+  ON m.IndexId=i.IndexId AND m.StockId=i.StockId AND m.ValidFrom<>i.ValidFrom AND
+    m.ValidFrom<=i.ValidTo AND m.ValidTo>=i.ValidFrom)
   THROW 51004,N'Khoang hieu luc thanh phan chi so bi chong lan.',1;
 END;
 ```
@@ -381,7 +419,7 @@ Các phép đo trên engine 17.0.1165.4 (không phải giả định):
 
 **Thí nghiệm hai phiên thật** (hai kết nối, chặn được chứng minh bằng `sys.dm_exec_requests.blocking_session_id`): cùng khoá/giá khác nhau → phiên sau chờ rồi nhận 51012, không mất cập nhật (CONC-02); mỗi lần trong 8 cuộc đua nhập trùng tệp đều đúng một lô `CLOSED` và một lô `FAILED` (CONC-04); deadlock cố ý: engine giết đúng một phiên (1205), phiên kia chạy tiếp, thử lại thành công (CONC-18). Năm mức cô lập đều tái hiện được hiện tượng tương ứng (dirty read CONC-12, non-repeatable CONC-13, phantom CONC-16, REPEATABLE READ CONC-14, SERIALIZABLE CONC-17, SNAPSHOT CONC-15).
 
-**Sao lưu/khôi phục** (CSDL cô lập): full backup `COPY_ONLY` có `CHECKSUM`, `RESTORE VERIFYONLY`, mô phỏng hỏng (482 → 353 dự báo), khôi phục vào CSDL **mới**, dấu vân tay 16 bảng giống nhau. Point-in-time restore: **NOT VERIFIED**.
+**Sao lưu/khôi phục.** Bằng chứng phục hồi riêng thuộc lần thử trước. Đợt nghiệm thu ứng dụng không tạo tệp backup và không kiểm chứng point-in-time restore.
 
 # 18. Bảo mật
 
@@ -398,7 +436,7 @@ Phép đo: 1 000 000 dòng giá, 388 000 dự báo; `SET STATISTICS IO, TIME`; t
 | B8 — dự báo theo ngày gốc | 15 | 1 695 (thiếu `IX_Prediction_Date`) |
 | B5 — đếm dòng theo lô | 2 618 | 9 598 (thiếu `IX_DailyPrice_Batch`) |
 
-Điều benchmark **không** chứng minh: chi phí ghi của chỉ mục (số đo nhiễu, không kết luận); `IX_ModelRun_Model` (chỉ mục này chỉ chiếm 0,02 MB; không có chênh lệch đo được); I/O vật lý lạnh (không đo); nguyên nhân B10 chậm hơn khi thiếu `IX_Prediction_Date` chưa điều tra. Con số B3 khi đủ chỉ mục dao động 8–11 reads giữa các cấu hình, không được giải thích. Không có phần trăm cải thiện nào được dùng mà không có hai số đo.
+Benchmark chỉ đo cache ấm trên một máy. Không kết luận về chi phí ghi, I/O lạnh hoặc hiệu quả trên cấu hình khác.
 
 # 20. Quản lý chất lượng dữ liệu
 
@@ -408,12 +446,20 @@ Phép đo: 1 000 000 dòng giá, 388 000 dự báo; `SET STATISTICS IO, TIME`; t
 * **Ba loại thiếu** (Q28): chưa quan sát, không kỳ vọng (không thuộc universe), thiếu thật — chỉ loại cuối là lỗ hổng dữ liệu.
 * **Hiệu chỉnh giá** cần lý do và được ghi `PriceCorrectionLog` (chỉ thêm).
 
+## Giao diện đối chiếu với SQL Server
+
+React gửi yêu cầu tới FastAPI cục bộ. GET /v1/overview đọc api.vw_Overview. Đối chiếu tổng số giá với COUNT_BIG(*) trên dbo.DailyPrice. Dự báo và hiệu năng dùng chung dbo.fn_PredictionEvaluation qua api.fn_Forecasts và dbo.fn_ModelPerformance. Giữ nguyên ngày đánh giá và dataset khi so sánh. Xem docs/UI_TO_SQL_MAP.md.
+
+Schema api thêm 7 view, 8 hàm trả bảng và 1 thủ tục trên 17 bảng lõi. Hai user WITHOUT LOGIN kế thừa quyền đọc và vận hành. FastAPI dùng EXECUTE AS rồi REVERT. HTTP chưa xác thực, chỉ dùng trên loopback.
+
+POST /v1/imports kiểm tra CSV, tính SHA-256 và ghi staging theo UUID. dbo.usp_ImportDailyPrices quản lý giao dịch. ABORT hoàn tác giá khi lỗi và ghi đợt FAILED riêng. SKIP giữ dòng hợp lệ. Xác minh qua sổ cái và đếm lại giá.
+
 # 21. Kiểm thử
 
-Một lần chạy đầy đủ trên SQL Server 17.0.1165.4 Standard Developer Edition (64-bit), commit `522fc282d3fb`: **293 bản ghi** — 286 PASS, 1 NOT RUN, 6 NOT APPLICABLE.
+Kiểm thử tích hợp trên bản sao sạch. Lần chạy trên SQL Server 17.0.1165.4 Standard Developer Edition (64-bit), commit `6744bc9d659b`: **359 bản ghi** — 352 PASS, 1 NOT RUN, 6 NOT APPLICABLE.
 
 | Nhóm | Nội dung | PASS | Khác |
-|---|---|---|---|
+|-------|--------------------------------------------|----|-----------------|
 | DEP | triển khai mới / lặp lại, kiểm kê đối tượng | 11 | — |
 | INT | ràng buộc, trigger, mã lỗi chính xác | 55 | — |
 | EVAL | định nghĩa đánh giá = oracle độc lập | 29 | — |
@@ -423,8 +469,10 @@ Một lần chạy đầy đủ trên SQL Server 17.0.1165.4 Standard Developer 
 | CONC | hai phiên, cô lập, deadlock | 19 | 1 NOT RUN |
 | MIG | migration V1→V2 | 15 | — |
 | QRY | 30 truy vấn = phép tính độc lập | 37 | — |
-| DEMO | các tệp demo SSMS | 12 | — |
+| DEMO | các tệp demo SSMS | 13 | — |
 | COMPAT | 44 test V1 nguyên văn trên V2 | 42 | 6 NOT APPLICABLE |
+| APP | API, quyền và nhập đồng thời | 43 | — |
+| E2E | trình duyệt đối chiếu SQL | 22 | — |
 | DOCS | tài liệu nhất quán | 8 | — |
 
 Chi tiết từng test (mô tả, kỳ vọng, thực tế, thời điểm UTC, phiên bản engine, SHA): `evidence/final/results.json` và `SUMMARY.md`.
@@ -435,7 +483,12 @@ Chi tiết từng test (mô tả, kỳ vọng, thực tế, thời điểm UTC, 
 
 # 22. Trình diễn trực tiếp
 
-Năm demo trong SSMS (8–10 phút), mỗi tệp được test tự động chạy và kiểm kết quả (nhóm DEMO: 12/12 PASS): (1) thiết kế và toàn vẹn — tám thao tác sai bị chặn đúng mã lỗi; (2) truy vấn phức tạp — JOIN 4 bảng, GROUP BY + HAVING, truy vấn con tương quan, UNION/UNION ALL, bẫy NULL; (3) thủ tục và giao dịch — savepoint, giao dịch hỏng, ROLLBACK; (4) đúng đắn theo thời điểm — dự báo chưa trưởng thành không bị chấm, điểm NULL; (5) đồng thời — hai cửa sổ thật, phiên B bị chặn và đợi. Kết quả thực tế của demo 1:
+![Tổng quan trước nhập, đối chiếu số dòng với bảng gốc trong E2E-01](../evidence/final/e2e_screens/overview.png){ width=15cm }
+
+![Nhập CSV vào sandbox và đối chiếu sổ cái trong E2E-10](../evidence/final/e2e_screens/import_ok.png){ width=15cm }
+
+
+Năm demo trong SSMS (8–10 phút), mỗi tệp được test tự động chạy và kiểm kết quả (nhóm DEMO: 13/13 PASS): (1) thiết kế và toàn vẹn — tám thao tác sai bị chặn đúng mã lỗi; (2) truy vấn phức tạp — JOIN 4 bảng, GROUP BY + HAVING, truy vấn con tương quan, UNION/UNION ALL, bẫy NULL; (3) thủ tục và giao dịch — savepoint, giao dịch hỏng, ROLLBACK; (4) đúng đắn theo thời điểm — dự báo chưa trưởng thành không bị chấm, điểm NULL; (5) đồng thời — hai cửa sổ thật, phiên B bị chặn và đợi. Kết quả thực tế của demo 1:
 
 ```text
 Changed database context to 'MarketLabV2_Demo'.
@@ -443,7 +496,8 @@ Changed database context to 'MarketLabV2_Demo'.
     error 51010: OHLCV khong hop le.
 --- 2. Date outside the dataset trading calendar (Saturday 2025-01-04): expect 51011
     error 51011: Ngay khong thuoc lich phien cua dataset.
---- 3. Forecast for a stock that was NOT a member of the dataset universe on the origin date (DEMO08 joins only on 2025-02-03): expect 51041
+--- 3. Forecast for a stock that was NOT a member of the dataset universe on the origin
+    date (DEMO08 joins only on 2025-02-03): expect 51041
     error 51041: Ma khong thuoc universe cua dataset tai ngay goc (point-in-time).
 --- 4. A stored forecast cannot be rewritten (append-only): expect 51040
     error 51040: Du bao da luu la bat bien (append-only); khong UPDATE.
@@ -452,22 +506,25 @@ Changed database context to 'MarketLabV2_Demo'.
 --- 6. Removing a membership that stored forecasts depend on: expect 51043
     error 51043: Thay doi thanh phan chi so se lam du bao da luu nam ngoai universe.
 --- 7. Duplicate primary key, plain engine constraint: expect 2627
-    error 2627: Violation of PRIMARY KEY constraint 'PK_TradingDay'. Cannot insert duplicate key in object 'dbo.TradingDay'. The duplicate key value is (1, 2025-01-02).
---- 8. Real research data cannot be labelled as our own synthetic data (CHECK): expect 547
+    error 2627: Violation of PRIMARY KEY constraint 'PK_TradingDay'. Cannot insert
+    duplicate key in object 'dbo.TradingDay'. The duplicate key value is (1,
+    2025-01-02).
+--- 8. Real research data cannot be labelled as our own synthetic data (CHECK): expect
+    547
 ```
 
 Hướng dẫn: `docs/DEMO_GUIDE.md`; tệp tổng hợp `demo/MASTER_DEMO.sql`.
 
 # 23. Hạn chế và hướng phát triển
 
-**Hạn chế (đã được nêu trước, không phải bị hỏi mới nói):**
+**Phạm vi kiểm chứng**
 
-* Một instance, một máy, một phiên bản engine (SQL Server 17.0); phiên bản khác **NOT VERIFIED**.
+* Một instance, một máy, một phiên bản engine (SQL Server 17.0.1165.4); phiên bản khác **NOT VERIFIED**.
 * Dữ liệu mô phỏng; không có kết luận về thị trường thật; không phải khuyến nghị đầu tư.
 * Đồng thời: các cuộc đua lặp 8 lần chứng minh *bất biến*, không đo thông lượng; leo thang khoá dưới tải: NOT VERIFIED.
 * Benchmark cache ấm, một lần chạy mỗi cấu hình; chi phí ghi của chỉ mục không kết luận.
-* Sao lưu: chỉ full backup vào CSDL cô lập; point-in-time restore NOT VERIFIED; tệp `.bak` của lần chạy mẫu còn trong thư mục sao lưu của instance (cần dọn tay).
-* Bảo mật mức CSDL, chưa có TDE/RLS/Audit.
+* Sao lưu và phục hồi không nằm trong lần chạy hồi quy này.
+* Bảo mật mức CSDL, chưa có TDE/RLS/Audit. Dự báo đã lưu chỉ được bảo vệ khỏi UPDATE bằng trigger; chống DELETE dựa vào phân quyền, nên chủ sở hữu CSDL (`db_owner`) vẫn xoá được.
 * Chuẩn hoá phân tích bằng tay; `DailyPrice` là ngoại lệ BCNF có chủ ý.
 * Nâng cấp từ lược đồ 12 bảng cũ chưa kiểm thử; không có downgrade.
 

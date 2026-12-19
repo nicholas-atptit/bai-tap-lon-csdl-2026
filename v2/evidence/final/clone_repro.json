@@ -1,50 +1,41 @@
 {
- "timestamp_utc": "2026-12-18T16:49:14+00:00",
- "branch": "improvement/marketlab-v2-database-hardening",
- "source_head": "7725433855f4c1acd07960d0f4feb650fb6df16b",
- "cloned_head": "7725433855f4c1acd07960d0f4feb650fb6df16b",
- "source_tree_clean_under_v2": true,
- "steps": [
-  {
-   "step": "git clone --branch <branch> (local)",
-   "exit": 0
+  "source_head": "6744bc9d659b1ad4e82e59e9ac1d169612f7696f",
+  "cloned_head": "6744bc9d659b1ad4e82e59e9ac1d169612f7696f",
+  "source_tree_clean_under_v2": true,
+  "suite": {
+    "exit": 0,
+    "total": {
+      "PASS": 352,
+      "NOT RUN": 1,
+      "NOT APPLICABLE": 6
+    }
   },
-  {
-   "step": "build_v2.py --check",
-   "exit": 0,
-   "tail": "PASS: committed generated files match the builder"
+  "steps": {
+    "clone": "PASS",
+    "windows-identity": "PASS",
+    "drivers": "PASS",
+    "sqlcmd-version": "PASS",
+    "sqlcmd": "PASS",
+    "build_v2": "PASS",
+    "build_master_demo": "PASS",
+    "build_queries": "PASS",
+    "build_data_dictionary": "PASS",
+    "build_query_handbook": "PASS",
+    "build_sql_map": "PASS",
+    "publication": "PASS",
+    "manifest": "PASS",
+    "contract": "PASS",
+    "npm-ci": "PASS",
+    "vitest": "PASS",
+    "typescript-vite": "PASS",
+    "odbc": "PASS",
+    "fresh_clone": "PASS",
+    "regression": "PASS",
+    "cleanup": "PASS",
+    "benchmark": "PASS",
+    "inventory": "PASS",
+    "curate": "PASS",
+    "queries-current": "PASS"
   },
-  {
-   "step": "build_master_demo.py --check",
-   "exit": 0,
-   "tail": "PASS: master demo is in sync"
-  },
-  {
-   "step": "build_data_dictionary.py --check",
-   "exit": 0,
-   "tail": "PASS"
-  },
-  {
-   "step": "build_query_handbook.py --check",
-   "exit": 0,
-   "tail": "PASS: handbook matches generator"
-  },
-  {
-   "step": "check_v2_publication.py",
-   "exit": 0,
-   "tail": "tical to c8f7c392\nPASS  no uncommitted change outside v2/\nPASS  no secrets / private paths in deliverables\nPASS  no forbidden file types\nPASS  no file over 25 MB\nPASS  public sample is synthetic-only (tickers DEMO*, datasets SYNTHETIC/SYNTHETIC_OWN)\nPASS  only sample CSVs are published under v2/data\nPASS  build_v2.py --check\nPASS  build_queries.py --check\n\n9 passed, 0 failed (134 V2 files scanned)"
-  },
-  {
-   "step": "run_suite.py (full)",
-   "exit": 0,
-   "total": "{'PASS': 286, 'NOT RUN': 1, 'NOT APPLICABLE': 6}"
-  }
- ],
- "suite": {
-  "exit": 0,
-  "total": "{'PASS': 286, 'NOT RUN': 1, 'NOT APPLICABLE': 6}",
-  "tail": "runs\\20261218T164759Z\\results.json\n  NOT RUN CONC-20: expected=n/a actual=n/a NOT VERIFIED: only two-session experiments on one instance were executed.\n  NOT APPLICABLE COMPAT-12: expected=fails with 515 actual=515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_261218234909 \n  NOT APPLICABLE COMPAT-18: expected=fails with 51900 actual=51900: Table count \n  NOT APPLICABLE COMPAT-23: expected=fails with 213 actual=213: Column name or number of supplied values does not match table definition. \n  NOT APPLICABLE COMPAT-25: expected=fails with 213 actual=213: Column name or number of supplied values does not match table definition. \n  NOT APPLICABLE COMPAT-28: expected=fails with 51041 actual=51041: Ma khong thuoc universe cua dataset tai ngay goc (point-in-time). \n  NOT APPLICABLE COMPAT-32: expected=fails with 51055 actual=51055: Hieu chinh gia can ly do (@Reason)."
- },
- "all_steps_exit_0": true,
- "limits": "Same machine, same SQL Server instance/version, local clone (no network, no remote). Shows the COMMITTED files are self-sufficient; not a different machine or a different engine version (NOT VERIFIED)."
+  "limits": "Local Windows clone before document packaging. Visual review pending."
 }

@@ -36,9 +36,40 @@ def sql_block(rel: str, start: str, max_lines: int = 40, stop_at_go: bool = True
         if stop_at_end and l.rstrip().endswith(");"): break
     return "\n".join(out)
 
+_LONG_DECIMAL = re.compile(r"-?\d+\.\d{7,}")      # more fractional digits than the six a column can hold
+_EXPONENT = re.compile(r"-?\d(?:\.\d+)?[eE][+-]?\d+")
+
+
+def _cell(v):
+    # Every value in query_outputs.json is a STRING (sqlcmd text output): the metrics arrive as
+    # '0.2970805325234579', which is wider than its column and breaks mid-digit in Word. Format
+    # only strings that are pure decimals carrying more than six fractional digits; integers,
+    # dates, identifiers, UUIDs, categorical text and exponent-form numbers pass through
+    # untouched, and the evidence file keeps its full precision — this is a display rule only.
+    if v is None:
+        return "NULL"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, float):
+        return f"{v:.3e}" if v != 0.0 and abs(v) < 1e-6 else f"{v:.6f}"
+    text = str(v).strip()
+    if _LONG_DECIMAL.fullmatch(text):
+        x = float(text)
+        return f"{x:.3e}" if x != 0.0 and abs(x) < 1e-6 else f"{x:.6f}"
+    if _EXPONENT.fullmatch(text):
+        return text
+    return text.replace("|", "\\|")
+
+
 def md_table(cols, rows, limit=12):
-    esc = lambda v: "NULL" if v is None else str(v).replace("|", "\\|")
-    o = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)] + ["| " + " | ".join(esc(v) for v in r) + " |" for r in rows[:limit]]
+    body = [[_cell(v) for v in r] for r in rows[:limit]]
+    # Pandoc derives pipe-table column widths from the separator dashes. Equal dashes squeeze the
+    # widest column until Word breaks its identifiers mid-word ("ImportBat / ch", "St / ockIndex"),
+    # so size each column to the longest cell it holds (capped, so one long cell cannot swallow the page).
+    widths = [min(40, max([len(cols[i])] + [len(r[i]) for r in body])) for i in range(len(cols))]
+    total = sum(widths) or 1
+    dashes = ["-" * max(3, round(w / total * 72)) for w in widths]
+    o = ["| " + " | ".join(cols) + " |", "|" + "|".join(dashes) + "|"] + ["| " + " | ".join(r) + " |" for r in body]
     if len(rows) > limit: o.append("| … | " + " | ".join("" for _ in cols[1:]) + " |")
     return "\n".join(o)
 
@@ -137,7 +168,7 @@ ERD được dựng ở ba mức, đều **sinh từ metadata của chính SQL S
 
 ![ERD khái niệm — các thực thể và quan hệ chính](../docs/erd/conceptual_erd.png){{ width=95% }}
 
-![ERD vật lý — {len(META['tables'])} bảng, {len(META['fks'])} khoá ngoại, sinh từ sys.* của SQL Server](../docs/erd/physical_erd.png){{ width=100% }}
+{erd_markdown()}
 
 # 7. Lược đồ quan hệ
 
@@ -394,6 +425,58 @@ Mười kho trong tài khoản `nicholas-atptit` (đọc ở mức khái niệm;
 """)
     return text
 
+def wrap_code(md: str, limit: int = 88, indent: str = "    ", floor: int = 16) -> str:
+    """Break over-long fenced-code lines at spaces, never inside a quoted literal.
+
+    Word wraps at the panel edge and splits identifiers ("DatasetI / d,TradeDate"), which
+    reads as corruption. Breaking at whitespace leaves the text valid SQL and indents the
+    continuation, so a printed page shows a deliberate wrap. A cut must consume at least
+    `floor` characters and every pass must strictly shorten the remainder; without both,
+    a line whose only space sits inside the indent would not shrink and the loop would hang.
+    """
+    out, fenced = [], False
+    for line in md.split("\n"):
+        if line.startswith("```"):
+            fenced = not fenced
+            out.append(line)
+            continue
+        if not fenced or len(line) <= limit:
+            out.append(line)
+            continue
+        parts, rest, previous = [], line, len(line) + 1
+        while len(rest) > limit and len(rest) < previous:
+            previous = len(rest)
+            cut, quoted, comma = -1, False, -1
+            for i in range(min(limit, len(rest))):
+                ch = rest[i]
+                if ch == "'":
+                    quoted = not quoted
+                elif not quoted and i >= floor:
+                    if ch == " ":
+                        cut = i
+                    elif ch == ",":
+                        comma = i + 1   # SELECT lists are comma-separated with no spaces; break after the comma, never inside an identifier
+            if cut < floor:
+                cut = comma if comma > floor else limit
+            parts.append(rest[:cut].rstrip())
+            rest = indent + rest[cut:].lstrip()
+        parts.append(rest)
+        out.extend(parts)
+    return "\n".join(out)
+
+
+def erd_markdown() -> str:
+    # One generated figure, printed at the full text width. Slicing it into strips was tried
+    # and dropped: the diagram has no empty vertical band wide enough to cut on (measured
+    # ink profile), so every candidate cut would split a table box in half. The note names the
+    # vector artifact, which carries the diagram at a size the printed column cannot.
+    n, fk = len(META["tables"]), len(META["fks"])
+    return (f"![ERD vật lý — {n} bảng, {fk} khoá ngoại, sinh từ sys.* của SQL Server]"
+            f"(../docs/erd/physical_erd.png){{ width=16.5cm }}\n\n"
+            f"*ERD vật lý in ở đây chỉ đủ để thấy cấu trúc liên kết; chi tiết cột – khoá – kiểu đọc ở bản vector "
+            f"`docs/erd/physical_erd.pdf` / `.svg` và ở từ điển dữ liệu `docs/DATA_DICTIONARY.md`.*")
+
+
 def export(md_path: Path):
     docx = OUT / "BAO_CAO_MarketLab_V2.docx"
     ref = OUT / "_reference.docx"
@@ -429,8 +512,26 @@ def postprocess(docx: Path):
     from docx.shared import Pt, Cm
     d = Document(str(docx))
     for sec in d.sections: sec.left_margin = sec.right_margin = Cm(2.2); sec.top_margin = sec.bottom_margin = Cm(2.0)
+    usable_cm = 16.6
     for t in d.tables:
         tblPr = t._tbl.tblPr
+        # Pandoc leaves column widths to Word's autofit, and Word then breaks identifiers inside a
+        # cell ("DEMO_MODEL1_H5_AL / T", "ImportBat / ch"). Size each column from the longest text it
+        # holds, and drop the cell font only as far as needed when six wide columns cannot fit A4.
+        longest = [max((len(r.cells[i].text or "") for r in t.rows if i < len(r.cells)), default=3)
+                   for i in range(len(t.columns))]
+        need9 = sum(n * 0.19 + 0.45 for n in longest)
+        pt = 9.0 if need9 <= usable_cm else max(7.0, 9.0 * usable_cm / need9)
+        per_char = 0.19 * pt / 9.0
+        est = [n * per_char + 0.45 for n in longest]
+        total = sum(est) or 1
+        t.autofit = False
+        for i, e in enumerate(est):
+            cm = max(1.4, usable_cm * e / total)
+            t.columns[i].width = Cm(cm)
+            for row in t.rows:
+                if i < len(row.cells):
+                    row.cells[i].width = Cm(cm)
         b = OxmlElement("w:tblBorders")
         for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
             e = OxmlElement(f"w:{edge}"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:color"), "8A8A8A"); b.append(e)
@@ -441,7 +542,12 @@ def postprocess(docx: Path):
                     tcPr = c._tc.get_or_add_tcPr(); sh = OxmlElement("w:shd"); sh.set(qn("w:val"), "clear"); sh.set(qn("w:fill"), "DCE3EE"); tcPr.append(sh)
                 for p in c.paragraphs:
                     for r in p.runs:
-                        r.font.size = Pt(9); r.font.bold = True if ri == 0 else r.font.bold
+                        r.font.size = Pt(pt); r.font.bold = True if ri == 0 else r.font.bold
+    for sh in d.inline_shapes:      # a 34-inch-wide ERD printed at 80% of the column is a thumbnail, not a diagram
+        if sh.width > Cm(12):
+            ratio = sh.height / sh.width
+            sh.width = Cm(16.6)
+            sh.height = int(Cm(16.6) * ratio)
     d.core_properties.last_modified_by = "Lương Minh Quân"
     d.save(str(docx))
 
@@ -452,9 +558,37 @@ try {{ $d=$w.Documents.Open('{docx}'); foreach($t in $d.TablesOfContents){{ $t.U
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
     return pdf
 
+def self_test() -> int:
+    """Formatting contract for table cells. Run with --self-test; exits non-zero on a violation."""
+    cases = [
+        ("native float rounded", 0.2970805325234579, "0.297081"),
+        ("native float small -> exponent", 1.5e-9, "1.500e-09"),
+        ("numeric string rounded", "0.2970805325234579", "0.297081"),
+        ("numeric string already 6dp", "0.530000", "0.530000"),
+        ("numeric string negative", "-1.09411460622131", "-1.094115"),
+        ("integer string untouched", "106", "106"),
+        ("integer untouched", 106, "106"),
+        ("NULL unchanged", None, "NULL"),
+        ("ticker untouched", "DEMO_MODEL1_H5_ALT", "DEMO_MODEL1_H5_ALT"),
+        ("date untouched", "2025-02-19", "2025-02-19"),
+        ("uuid untouched", "A1B2C3D4-0000-1111-2222-333344445555", "A1B2C3D4-0000-1111-2222-333344445555"),
+        ("categorical untouched", "CLOSED", "CLOSED"),
+        ("exponent string untouched", "1.5e-08", "1.5e-08"),
+        ("pipe escaped", "a|b", "a\\|b"),
+        ("tiny numeric string -> exponent", "0.000000123", "1.230e-07"),
+    ]
+    bad = [(name, src, _cell(src), want) for name, src, want in cases if _cell(src) != want]
+    for name, src, got, want in bad:
+        print(f"FAIL {name}: input={src!r} got={got!r} want={want!r}")
+    print(f"{len(cases) - len(bad)}/{len(cases)} cell-format cases pass")
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        sys.exit(self_test())
     OUT.mkdir(exist_ok=True)
-    md = OUT / "BAO_CAO.md"; md.write_text(build(), encoding="utf-8"); print("wrote", md, md.stat().st_size, "bytes")
+    md = OUT / "BAO_CAO.md"; md.write_text(wrap_code(build()), encoding="utf-8"); print("wrote", md, md.stat().st_size, "bytes")
     if "--md-only" not in sys.argv:
         dx = export(md); print("docx", dx.stat().st_size)
         if "--docx-only" not in sys.argv:

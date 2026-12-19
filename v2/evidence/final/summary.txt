@@ -229,6 +229,7 @@ DEMO-02    PASS   PIT/evaluation demo: PIT vs terminal roster (7/7/1 on 01-03, 6
 DEMO-06    PASS   SQL-complexity demo: HAVING keeps 3 of 4 (dataset, industry) groups (the 116-row group is dropped); correlated subquery lists DEMO01 17400 vs 14400.00; UNION 16 / UNION ALL 32; NOT IN 0 / NOT EXISTS 1
 DEMO-03a   PASS   Import demo (first run): ABORT refuses with 51053 and records a FAILED batch with 4 rejects, no price stored; SKIP stores 2 and rejects 4 (BAD_NUMBER, UNKNOWN_TICKER, NOT_TRADING_DAY, OHLC_INVALID); the same SHA is refused 51052; the ledger reconciles
 DEMO-03b   PASS   Import demo is RE-RUNNABLE: second run exits 0; the SKIP import now reports the 2 good rows as already present (0 accepted, 2 present, 4 rejected)
+DEMO-03c   PASS   Q17 preserves imported prices after demo 03
 DEMO-04a   PASS   Transaction demo: procedure error leaves state 1 and work 1 survives; trigger error dooms (-1) then ROLLBACK; procedure pre-check keeps state 1; nothing persists
 DEMO-04b   PASS   Two-window demo (real sessions): B starts while A holds the uncommitted key; sys.dm_exec_requests shows B blocked; B WAITS (>= 3 s); after A rolls back B finishes with its own close 31.5; nothing is left behind (sandbox price count and manual-batch count unchanged)
 DEMO-05    PASS   Security demo: operator 229/229/OK/1088; analyst reads the view (4 rows) but 229/229; examiner sees 482 rows but cannot write (229/229); back to dbo; no UNEXPECTED
@@ -283,6 +284,71 @@ COMPAT-44  PASS   V1 test 'UNIQUE rejects duplicate code' passes unchanged on V2
 COMPAT-45  PASS   V1 test 'Views execute' passes unchanged on V2
 COMPAT-99  PASS   Matrix totals: 38 V1 tests pass unchanged, 6 superseded by documented contract changes, 0 unexplained
 COMPAT-98  PASS   The V1 business-query pack (Q01-Q16) still executes against V2 without error
+APP-01     PASS   API layer installs on the verified core and re-runs without error (idempotent); the core keeps exactly 17 base tables
+APP-02     PASS   API layer inventory: 7 views, 8 inline table-valued functions, 1 procedure in schema api; every api object is owned by dbo (ownership chaining)
+APP-03     PASS   Every SQL object named in the UI-to-SQL map exists in the database (no dangling reference)
+APP-41     PASS   Alternating impersonated sessions start clean after open transactions
+APP-04     PASS   Every data endpoint is in the SQL map and every map entry is a real route (health/docs/openapi/meta excluded)
+APP-05     PASS   The reader/operator users are WITHOUT LOGIN, belong to the intended roles only, and no password or login exists for them
+APP-06     PASS   Reader: no SELECT on base tables (229), no INSERT (229), no EXECUTE on the import procedure (229); operator: no SELECT on dbo.DailyPrice (229) and none on price functions (229)
+APP-07     PASS   usp_CompareStocks validates its input with distinct errors 52001..52007 (null, window order, dataset, token, duplicates, foreign ticker, no common date)
+APP-08     PASS   A window with no stored price yields Observations=0 and NULL (not 0) statistics; an unknown stock id yields no series rows
+APP-09     PASS   fn_TradingCalendar.IsoWeekday does not depend on SET DATEFIRST and equals the weekday computed independently in Python
+APP-10     PASS   fn_Forecasts at an AsOfDate before any target matures: every row IMMATURE with NULL labels and NULL scores (never 0); with AsOfDate NULL every row is ASOF_MISSING
+APP-11     PASS   GET /v1/overview equals nine independent COUNT/MAX queries on the base tables
+APP-11b    PASS   ...and those equal the direct SQL values (not just the constants)
+APP-12     PASS   GET /v1/datasets: id, code, kind, ObservedThrough and price-row count per dataset equal direct SQL; all three datasets are SYNTHETIC
+APP-13     PASS   GET /v1/datasets/2/stocks: per-stock price counts, first/last date and point-in-time universe flag (as of 2025-01-20) equal direct SQL
+APP-14     PASS   Stock search/paging/sort: q matches by prefix, a literal % matches nothing (LIKE escaped), limit+offset pages are disjoint and complete, descending sort reverses ascending
+APP-15     PASS   GET calendar: session set, stocks-with-price and missing-in-universe per session equal direct SQL; only_gaps returns exactly the sessions with a gap; BeyondObserved matches ObservedThrough
+APP-16     PASS   Series for DEMO01 (dataset 1): dates, closes, daily returns (LAG), MA20/MA50, period return, 252-day volatility, extremes and total volume equal an independent Python computation on the raw rows
+APP-17     PASS   Same checks inside a window starting 2025-01-20: moving averages are NULL until the window holds enough sessions (no look-back outside the window)
+APP-18     PASS   Dataset 2 DEMO02 has a missing session: it stays in the series as HasPrice=false with NULL prices; the next day's return is NULL (no return is bridged across a gap)
+APP-19     PASS   Compare 3 tickers: common dates and 'indexed to 100 at the first common date' equal Python; every ticker has the same number of dates; first value is exactly 100
+APP-20     PASS   Compare in dataset 2 uses EXACT common dates: the session DEMO02 lacks is absent for both tickers (no interpolation, no forward fill)
+APP-21     PASS   GET /v1/models/runs: stored prediction counts per run equal direct COUNT on dbo.Prediction
+APP-22     PASS   Forecasts of run 3 at 2025-02-19: status breakdown equals dbo.fn_PredictionEvaluation; total = stored rows; non-eligible rows have NULL labels and scores
+APP-23     PASS   Forecast filters (status, ticker) and ordering: only matching rows, ordered by origin date, count equals direct SQL
+APP-24     PASS   GET /v1/models/performance equals dbo.fn_ModelPerformance row for row (stored/evaluated/excluded, accuracy, Brier, log loss)
+APP-25     PASS   Accuracy and Brier score recomputed in Python from the forecast rows the API returned equal the performance endpoint (the table and the scorecard agree)
+APP-26     PASS   GET quality: per-ticker coverage equals dbo.vw_DatasetCoverage; class counts add up to (stocks x sessions); MISSING_IN_UNIVERSE count equals the sum of calendar gaps
+APP-27     PASS   GET /v1/imports equals dbo.ImportBatch (status, counts, SHA-256) and each batch's ledger matches DailyPrice
+APP-28     PASS   Import via the API: 201, 6 rows accepted into dataset 3, SHA-256 equals hashlib of the uploaded bytes (computed by the server), the path in the file name is stripped from the ledger label
+APP-29     PASS   The imported rows are visible in the series endpoint immediately (3 closes of 10.5) and the batch ledger reconciles with DailyPrice
+APP-30     PASS   Re-uploading identical bytes is refused 409 SQL_51052 (same SHA-256 into the same dataset); no extra price row; the response carries the FAILED batch
+APP-31     PASS   ABORT with 3 bad rows: 422 SQL_51053, nothing stored (DailyPrice unchanged), a FAILED batch with 3 rejects exists, staging is empty afterwards
+APP-32     PASS   SKIP with the same file plus one more good row: 201, 2 accepted (the file's own good row and the new one), 3 rejected, rejects listed with their reason codes through GET /imports/{id}/rejects
+APP-33     PASS   Structural CSV errors are rejected before SQL with a precise code: empty, header, non-UTF-8, wrong column count, field too long, too many rows, too large
+APP-34     PASS   Import validation: unknown dataset -> 404 (SQL 51014), bad on_reject -> 422, missing file -> 422; none leaves staging rows or prices
+APP-35     PASS   Error contract: every failing request returns {detail, code, request_id} with a matching X-Request-ID; statuses 404/422 as designed (no 500)
+APP-36     PASS   SQL-injection probes in q / ticker neither execute nor leak: results are empty or 422, and dbo.DailyPrice still holds its rows
+APP-37     PASS   Request log: one JSON line per request with route template, status, duration and request id; query values (a secret-looking q) and path values never appear in the log
+APP-38     PASS   CORS: the dev origin is allowed for GET, a foreign origin is not, DELETE is not an allowed method, and credentials are never allowed
+APP-39     PASS   Database unavailable / not installed: 503 with the standard error body and no connection-string or driver text
+APP-42     PASS   Concurrent identical bytes return the correct UUID ledger row to each caller
+APP-40     PASS   The app layer carries no AWS infrastructure (no S3/Lambda/Mangum/boto3/CloudFront reference) and no CSV/JSON data file in v2/app
+E2E-00     PASS   frontend type-checks and builds (tsc --noEmit; vite build)
+E2E-01     PASS   Overview screen: eight KPI numbers and the latest price date equal independent COUNT/MAX queries on the base tables (the page is not hard-coded)
+E2E-02     PASS   Data-management screen: dataset table (price rows, stocks with prices, sessions) equals direct SQL for all datasets
+E2E-03     PASS   Stock catalogue (dataset 2): price count per ticker and the point-in-time universe flag at ObservedThrough equal direct SQL; the pager reports 1–8 / 8
+E2E-03b    PASS   Searching 'DEMO03' leaves exactly one row, DEMO03
+E2E-04     PASS   Trading-calendar screen (dataset 2): per-session price count and missing-in-universe count equal direct SQL for all 42 sessions; sessions beyond ObservedThrough show — (not 0)
+E2E-04b    PASS   Gaps-only filter lists exactly the sessions with a missing-in-universe stock
+E2E-05     PASS   Market screen DEMO01: observations, last close, period return, highest/lowest close, total volume equal direct SQL; the price chart's text alternative names the same number of observations
+E2E-05b    PASS   Chart inspector: at the first observation the tooltip shows that date and its exact close; MA20 is reported as unavailable (history shorter than 20 sessions)
+E2E-06     PASS   Compare screen (DEMO01 vs DEMO02): common-date count and period return of each ticker on the common dates equal an independent computation
+E2E-06b    PASS   A fourth ticker cannot be selected: with 3 chosen, every unchecked box is disabled
+E2E-07     PASS   Forecast screen (dataset 2, first run, AsOf = ObservedThrough): status chips equal dbo.fn_PredictionEvaluation grouped by status; the pager total equals the stored rows (115)
+E2E-07b    PASS   Filtering to IMMATURE shows only immature rows, and their predicted/actual/return/Brier cells are — (NULL), never 0
+E2E-08     PASS   Model-performance screen (dataset 2): stored/evaluated/excluded counts and accuracy/Brier/log loss (4 decimals) equal dbo.fn_ModelPerformance for every run
+E2E-09     PASS   Data-quality screen (dataset 2): the five cell-class counts equal an independent classification written directly against the base tables
+E2E-09b    PASS   Genuine gaps listed on the page equal the MISSING_IN_UNIVERSE count
+E2E-10     PASS   Import in the browser (dataset 3): the page reports 6 accepted; DailyPrice grew by exactly 6; the ledger batch is CLOSED and reconciles with the data
+E2E-10b    PASS   Reloading the overview shows the new totals (PriceRows and ImportBatches rose) — the page reads the live database
+E2E-10c    PASS   A refused ABORT import shows the SQL error code 51053 and the FAILED batch; no price row was added
+E2E-10d    PASS   Import-history screen: accepted/rejected counts of every batch equal dbo.ImportBatch; opening the FAILED batch lists its 2 rejects with reason codes
+E2E-11     PASS   SQL-map screen: one row per UI function, listing every SQL object; each object exists in the database
+E2E-12     PASS   During the whole tour the browser logged no JavaScript error and no HTTP 4xx/5xx except the one intentional refused import (422 on /v1/imports) and its console echo
 DOCS-01    PASS   Every required document and figure exists (v2/docs)
 DOCS-02    PASS   README.md, START_HERE.md, CHANGELOG.md exist at v2/
 DOCS-08    PASS   Report (DOCX+PDF), slides (PPTX+PDF), release manifest, master demo and curated evidence exist and are non-empty
@@ -292,4 +358,4 @@ DOCS-06    PASS   Object counts quoted in the docs (17 tables, 21 FKs, 15 trigge
 DOCS-07    PASS   No document makes a blanket BCNF claim, an investment claim, or an unqualified 'all gates pass'
 DOCS-03    PASS   Every test ID quoted in a document exists in this run's results (no doc cites a test that does not exist)
 
-TOTAL {'PASS': 286, 'NOT RUN': 1, 'NOT APPLICABLE': 6}  elapsed 75s
+TOTAL {'PASS': 352, 'NOT RUN': 1, 'NOT APPLICABLE': 6}  elapsed 65s

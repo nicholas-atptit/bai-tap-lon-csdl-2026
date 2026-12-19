@@ -1,23 +1,25 @@
 # SUMMARY — kết quả của MỘT lần chạy đầy đủ (sinh tự động từ results.json)
 
 * Engine: 17.0.1165.4 — Standard Developer Edition (64-bit)
-* Commit chạy test: `522fc282d3fb`  (cây làm việc sạch)
-* Thư mục chạy gốc: `20261218T164607Z` (không commit; bản chọn lọc nằm ở đây)
+* Commit chạy test: `6744bc9d659b`  (cây làm việc sạch)
+* Thư mục chạy gốc: `20261218T185251Z` (không commit; bản chọn lọc nằm ở đây)
 
 | Trạng thái | Số test |
 |---|---|
-| PASS | 286 |
+| PASS | 352 |
 | NOT RUN | 1 |
 | NOT APPLICABLE | 6 |
-| **Tổng** | **293** |
+| **Tổng** | **359** |
 
 | Nhóm | PASS | NOT RUN | NOT APPLICABLE |
 |---|---|---|---|
+| APP | 43 | 0 | 0 |
 | COMPAT | 42 | 0 | 6 |
 | CONC | 19 | 1 | 0 |
-| DEMO | 12 | 0 | 0 |
+| DEMO | 13 | 0 | 0 |
 | DEP | 11 | 0 | 0 |
 | DOCS | 8 | 0 | 0 |
+| E2E | 22 | 0 | 0 |
 | EVAL | 29 | 0 | 0 |
 | IMP | 17 | 0 | 0 |
 | INT | 55 | 0 | 0 |
@@ -31,7 +33,7 @@
 | Test | Trạng thái | Lý do/ghi chú |
 |---|---|---|
 | CONC-20 | NOT RUN | NOT VERIFIED: only two-session experiments on one instance were executed. |
-| COMPAT-12 | NOT APPLICABLE | 515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_261218234718_v1c.dbo.DailyPrice'; column does not allow nulls. INSERT fails. |
+| COMPAT-12 | NOT APPLICABLE | 515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_34158625550510_v1c.dbo.DailyPrice'; column does not allow nulls. INSERT fails. |
 | COMPAT-18 | NOT APPLICABLE | 51900: Table count |
 | COMPAT-23 | NOT APPLICABLE | 213: Column name or number of supplied values does not match table definition. |
 | COMPAT-25 | NOT APPLICABLE | 213: Column name or number of supplied values does not match table definition. |
