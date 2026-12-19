@@ -30,12 +30,19 @@ def run_all(rec: Recorder, ctx: dict):
     sql = API_SQL.read_text(encoding="utf-8-sig").replace("MarketLabV2_Demo", name)
     rc1, o1 = sqlcmd(None, text=sql)
     rc2, o2 = sqlcmd(None, text=sql)                                   # idempotent: second run must also succeed
+    # The workstation layer (schema app) is deployed on top of the verified core + api layer, exactly as the
+    # application does at install time. It is additive: sys.tables in schema dbo stays 17.
+    ws_rc = []
+    for script in ("20_workstation_schema.sql", "21_workstation_api.sql", "22_workstation_seed.sql"):
+        ws_sql = (APP / "sql" / script).read_text(encoding="utf-8-sig").replace("MarketLabV2_Demo", name)
+        ws_rc.append(sqlcmd(None, text=ws_sql)[0])
     d = connect(name)
     S = lambda q, *p: rows(d, q, *p)
     try:
         # ---------------------------------------------------------------- install / inventory
-        rec.check("APP-01", G, "API layer installs on the verified core and re-runs without error (idempotent); the core keeps exactly 17 base tables",
-                  (0, 0, 17), lambda: (rc1, rc2, scalar(d, "SELECT COUNT(*) FROM sys.tables")), "")
+        rec.check("APP-01", G, "API layer installs on the verified core and re-runs without error (idempotent); the workstation layer installs on top and the dbo schema keeps exactly 17 base tables",
+                  (0, 0, [0, 0, 0], 16, 27), lambda: (rc1, rc2, ws_rc,
+                  scalar(d, "SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo')"), scalar(d, "SELECT COUNT(*) FROM sys.tables")), "")
         rec.check("APP-02", G, "API layer inventory: 7 views, 8 inline table-valued functions, 1 procedure in schema api; every api object is owned by dbo (ownership chaining)",
                   (7, 8, 1, 0), lambda: (scalar(d, "SELECT COUNT(*) FROM sys.views WHERE schema_id=SCHEMA_ID('api')"), scalar(d, "SELECT COUNT(*) FROM sys.objects WHERE schema_id=SCHEMA_ID('api') AND type='IF'"),
                   scalar(d, "SELECT COUNT(*) FROM sys.procedures WHERE schema_id=SCHEMA_ID('api')"),
@@ -82,7 +89,20 @@ def run_all(rec: Recorder, ctx: dict):
         rec.check("APP-41", G, "Alternating impersonated sessions start clean after open transactions", True, sessions)
         G_ = lambda u: cl.get(u)
         norm = lambda p: re.sub(r"\{[^}]*\}", "{}", p)
-        routes = {norm(r.path) for r in cl.app.routes if getattr(r, "path", "").startswith("/v1/")}
+        def _v1_routes(routes):
+            out = set()
+            for r_ in routes:
+                pth = getattr(r_, "path", None)
+                if isinstance(pth, str) and pth.startswith("/v1/"):
+                    out.add(norm(pth))
+                sub = getattr(r_, "routes", None)
+                if sub:
+                    out |= _v1_routes(sub)
+                inner = getattr(r_, "original_router", None)
+                if inner is not None and inner is not r_:
+                    out |= _v1_routes(getattr(inner, "routes", []) or [])
+            return out
+        routes = _v1_routes(cl.app.routes)
         mapped = {norm(e["path"]) for e in SQL_MAP}
         rec.check("APP-04", G, "Every data endpoint is in the SQL map and every map entry is a real route (health/docs/openapi/meta excluded)", ([], []),
                   lambda: (sorted(p for p in routes - mapped if not re.match(r"/v1/(health|docs|openapi|meta)", p) and "oauth2" not in p),

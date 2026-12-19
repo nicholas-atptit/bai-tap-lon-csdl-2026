@@ -25,6 +25,7 @@ from .db import Db
 from .errors import ApiError
 from .importer import import_csv
 from .sqlmap import SQL_MAP
+from .workstation import build_router
 
 log = logging.getLogger("marketlab.api")
 TICKER = re.compile(r"^[A-Za-z0-9._-]{1,20}$")
@@ -228,6 +229,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/v1/meta/sql-map")
     def sql_map():
         return {"items": SQL_MAP}
+
+    app.include_router(build_router(db, cfg))
 
     static = os.environ.get("MARKETLAB_STATIC_DIR")
     if static and Path(static).is_dir():

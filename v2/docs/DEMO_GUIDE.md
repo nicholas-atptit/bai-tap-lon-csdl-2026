@@ -102,3 +102,21 @@ Mọi file ở `v2/demo/`. Mỗi file được `t_demo.py` chạy thật trên C
 
 ## Điều **không** nói
 Không nói “hệ thống dự đoán thị trường”; không nói kết quả mô phỏng có giá trị đầu tư; không nói đã kiểm thử trên nhiều phiên bản SQL Server (xem `LIMITATIONS.md`). Nếu mất kết nối SQL Server: mở `evidence/final/demo_outputs/*.txt` và nói rõ đó là kết quả đã ghi.
+
+## Buổi trình diễn 10–15 phút với ứng dụng workstation (tiếng Anh)
+
+Trình bày theo màn hình, mỗi màn hình trả lời một yêu cầu của đề bài. Mọi con số trên màn hình đọc trực tiếp từ SQL Server.
+
+| Phút | Thao tác | Yêu cầu đề bài được chứng minh |
+|---|---|---|
+| 0–1 | Mở http://127.0.0.1:8000/ — **Command center**. Chỉ ra 8 KPI, card synchronization, worker heartbeat (IDLE), bảng run log. | Ứng dụng hoạt động; ≥30 dòng dữ liệu; kết nối SQL Server thật |
+| 1–2 | **Database explorer**: mở `dbo` → 16 bảng; mở một bảng → tab Columns / Constraints / Indexes; bấm Load ở Foreign-key relationships và Programmable objects. | ≥6 bảng nghiệp vụ; PK/FK/UNIQUE/NOT NULL/DEFAULT/CHECK; chỉ mục |
+| 2–4 | **Query library**: lọc theo category, mở W01 (LIKE), W05 (GROUP BY + HAVING), W06 (RIGHT JOIN), W11 (FULL OUTER JOIN + UNION), W09 (INTERSECT), W10 (EXCEPT), W08 (TOP PERCENT); đổi tham số và bấm Run; bấm Export CSV/XLSX. | ≥10 truy vấn nghiệp vụ; đủ cấu trúc SQL yêu cầu; xuất dữ liệu |
+| 4–5 | **Stored procedures**: mở danh mục, chạy `api.usp_CompareStocks` với dataset 1 và `DEMO01,DEMO02`. **Functions**: đánh giá `dbo.fn_CalculateReturn` với 100 và 110 → 10. | ≥3 thủ tục; ≥2 hàm |
+| 5–6 | **Reports & views**: chọn `app.vw_Dashboard` → Preview và Definition. | ≥3 view báo cáo |
+| 6–8 | **Integrity & transactions**: bấm Run all → 8 dòng; chỉ mã lỗi engine trả về (2627, 547, 515) và COMMIT để lại 1 dòng trong `app.TransactionDemoLog`, ROLLBACK không để lại. **Index performance**: chạy INDEXED rồi SCAN, so logical reads. | Ràng buộc; BEGIN TRAN/COMMIT/ROLLBACK; chỉ mục và STATISTICS IO |
+| 8–10 | **Synchronization**: giải thích nguồn VNDIRECT, worker heartbeat, run log (21,316 dòng đã lấy, 2 dòng bị từ chối). Bấm Synchronize now nếu mạng sẵn sàng: 0 dòng mới. | Dữ liệu thị trường thật; đồng bộ tự động |
+| 10–12 | **Market data**: lưới 30 mã VN30 sắp theo số phiên, mở ACB xem lịch sử + biểu đồ; **Import & export**: Validate một tệp CSV (xem trước chưa ghi), rồi Commit hoặc Discard. | Ứng dụng quản trị dữ liệu hoàn chỉnh; nhập giao dịch hai bước |
+| 12–13 | **UI → SQL map**: mỗi màn hình gọi view/thủ tục nào. **Database explorer** mở `app.QueryLibrary` để thấy câu SQL được lưu trong bảng. | Không có số liệu nào bịa: mọi số đến từ đối tượng SQL nêu tên được |
+
+Câu hỏi dự phòng: «Làm sao biết con số trên màn hình đúng?» → mở SQL provenance dưới mỗi màn hình, rồi chạy truy vấn `COUNT_BIG(*)` tương ứng trong SSMS; test `WS-*` so sánh từng endpoint với phép tính SQL độc lập. «Dữ liệu thật có được phép dùng?» → `RightsStatus = PUBLIC_ENDPOINT_RIGHTS_UNVERIFIED`, nhà cung cấp giữ quyền, mô hình bị chặn trên dataset này.

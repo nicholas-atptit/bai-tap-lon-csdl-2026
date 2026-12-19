@@ -1,8 +1,8 @@
-## Ứng viên tích hợp V2.1 · chưa phát hành
+## MarketLab V2.2 — ứng dụng quản trị dữ liệu thị trường
 
-Lõi V2 giữ 17 bảng, 21 FK, 31 CHECK, 15 trigger và 3 role. Số view / thủ tục / hàm lần lượt là 4 / 4 / 3 ở V1, 6 / 5 / 6 ở lõi V2 và 13 / 6 / 14 sau khi cài schema api. Hai user WITHOUT LOGIN thuộc các role hiện có. Có 11 màn hình, nhập CSV qua staging và kiểm tra Q17 sau demo 03.
+Lõi V2 giữ nguyên: 17 bảng (16 thực thể + 1 staging), 21 FK, 31 CHECK, 15 trigger, 6 view, 5 thủ tục, 6 hàm, 3 role. Lớp `api` thêm 7 view, 8 hàm trả bảng, 1 thủ tục. Lớp `app` (bổ sung cho ứng dụng) thêm 10 bảng, 14 view, 12 thủ tục, 3 hàm trả bảng và 16 truy vấn thư viện. Giao diện có 22 màn hình, tiếng Anh, có light/dark và xuất CSV/XLSX/JSON.
 
-Xem [cách chạy](app/README.md) và [quyết định phát hành](FINAL_RELEASE_AUDIT.md). Các số liệu và cổng kiểm thử bên dưới thuộc bản lõi trước tích hợp.
+Lần chạy đầy đủ gần nhất: 407 bản ghi — 400 PASS, 1 NOT RUN, 6 NOT APPLICABLE, 0 FAIL.
 
 # START_HERE — năm việc cần làm
 

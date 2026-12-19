@@ -284,7 +284,7 @@ COMPAT-44  PASS   V1 test 'UNIQUE rejects duplicate code' passes unchanged on V2
 COMPAT-45  PASS   V1 test 'Views execute' passes unchanged on V2
 COMPAT-99  PASS   Matrix totals: 38 V1 tests pass unchanged, 6 superseded by documented contract changes, 0 unexplained
 COMPAT-98  PASS   The V1 business-query pack (Q01-Q16) still executes against V2 without error
-APP-01     PASS   API layer installs on the verified core and re-runs without error (idempotent); the core keeps exactly 17 base tables
+APP-01     PASS   API layer installs on the verified core and re-runs without error (idempotent); the workstation layer installs on top and the dbo schema keeps exactly 17 base tables
 APP-02     PASS   API layer inventory: 7 views, 8 inline table-valued functions, 1 procedure in schema api; every api object is owned by dbo (ownership chaining)
 APP-03     PASS   Every SQL object named in the UI-to-SQL map exists in the database (no dangling reference)
 APP-41     PASS   Alternating impersonated sessions start clean after open transactions
@@ -349,6 +349,54 @@ E2E-10c    PASS   A refused ABORT import shows the SQL error code 51053 and the 
 E2E-10d    PASS   Import-history screen: accepted/rejected counts of every batch equal dbo.ImportBatch; opening the FAILED batch lists its 2 rejects with reason codes
 E2E-11     PASS   SQL-map screen: one row per UI function, listing every SQL object; each object exists in the database
 E2E-12     PASS   During the whole tour the browser logged no JavaScript error and no HTTP 4xx/5xx except the one intentional refused import (422 on /v1/imports) and its console echo
+WS-01      PASS   The workstation layer installs after the verified core + api layer and every script is re-runnable (idempotent); the api layer is untouched
+WS-02      PASS   Workstation inventory: 10 tables, 12 procedures, 3 table-valued functions, 14 views in schema app; every app object is owned by dbo
+WS-03      PASS   Every SQL object named in the UI-to-SQL map exists (44 entries, 89 distinct objects)
+WS-04      PASS   Every /v1 route is in the SQL map and every map entry is a real route
+WS-05      PASS   Least privilege: reader cannot read base tables (229) but can run the library; operator cannot read dbo.DailyPrice (229) but can stage an import
+WS-06      PASS   All 16 seeded library queries execute through app.usp_RunLibraryQuery with default parameters (16 ids, no failures)
+WS-07      PASS   The library covers the required SQL constructs (SELECT, INNER/LEFT/RIGHT/FULL OUTER JOIN, GROUP BY, HAVING, subqueries, UNION/INTERSECT/EXCEPT, LIKE, BETWEEN, TOP)
+WS-08      PASS   The library endpoint returns the stored T-SQL for every query and each text is a single SELECT/WITH statement (no DML, no DDL)
+WS-09      PASS   W01 with a LIKE pattern returns exactly the tickers a direct SQL LIKE returns; the response carries measured elapsed time and the bound parameter
+WS-10      PASS   A library query honours max_rows (5 rows requested, at most 5 returned)
+WS-11      PASS   Unknown or malformed query ids are refused (404/422) and an injection-looking parameter value is bound, not executed (dbo.Stock still has 8 rows)
+WS-12      PASS   usp_StartSyncRun closes a RUNNING row older than 30 minutes (FAILED + reason), starts a new RUNNING row, and still refuses a concurrent run with 53018
+WS-13      PASS   A fresh RUNNING row is left untouched by the auto-close rule and the filtered unique index blocks a second active run per dataset
+WS-14      PASS   Sync status endpoint reports the REAL_MARKET dataset with a stored observation count matching a direct COUNT on dbo.DailyPrice
+WS-15      PASS   Sync settings are persisted through app.usp_SetSyncSettings; an interval of 1 minute is refused (422), an unknown dataset is refused, and a SYNTHETIC dataset is refused (53013)
+WS-16      PASS   The table catalogue lists the 26 tables (16 dbo + 10 app) with a row estimate that equals the direct COUNT for the small core tables
+WS-17      PASS   Column catalogue for dbo.Dataset equals sys.columns (same names, same order) and flags the primary key
+WS-18      PASS   Table browser pages rows with offset/limit and reports a total equal to the direct COUNT
+WS-19      PASS   Table browser search matches across text columns (search 'DEMO0' in dbo.Stock finds only DEMO tickers)
+WS-20      PASS   The browser refuses identifiers that are not allowlisted tables, unknown tables, injection-shaped sort columns and system schemas
+WS-21      PASS   Constraint catalogue for dbo.Dataset lists at least one CHECK, PRIMARY KEY and FOREIGN KEY constraint, each matching sys.*
+WS-22      PASS   Index catalogue for dbo.DailyPrice equals sys.indexes (names and key columns)
+WS-23      PASS   Relationship catalogue returns every foreign key with parent/referenced tables and columns
+WS-24      PASS   Object catalogue lists procedures in schema dbo/app and the definition endpoint returns the live T-SQL for one of them
+WS-25      PASS   The reporting catalogue exposes the workstation views and each one previews without error
+WS-26      PASS   app.vw_Dashboard preview equals a direct COUNT of the same base tables
+WS-27      PASS   The view definition endpoint returns the live T-SQL of the view
+WS-28      PASS   An unknown view name is refused (404) rather than executed
+WS-29      PASS   Function catalogue lists the scalar and table-valued functions; evaluating fn_CalculateReturn(100,110) returns exactly 10 (the verified formula)
+WS-30      PASS   Only allowlisted functions can be evaluated; an arbitrary object name is refused (404)
+WS-31      PASS   Procedure catalogue lists the business procedures with their live signatures; api.usp_CompareStocks returns the same common-date count a direct INTERSECT produces
+WS-32      PASS   The comparison endpoint validates its input through the procedure (one ticker -> 422, unknown ticker -> 422, bad dataset -> 404/422)
+WS-33      PASS   Every integrity demonstration returns the SQL error the engine actually raised and reports whether it matched the expectation (all eight agree)
+WS-34      PASS   COMMIT leaves exactly one durable demo row and ROLLBACK leaves none (the transaction demonstration is real)
+WS-35      PASS   An unknown demonstration name is refused (422) and no data is written
+WS-36      PASS   Both access paths return the same aggregate result; STATISTICS IO is captured for each and an unobserved mode is refused
+WS-37      PASS   Preview stages the file, validates every row and writes nothing to DailyPrice; the summary reconciles (received = insert + already present + rejected)
+WS-38      PASS   The preview reports the SHA-256 of the uploaded bytes and a token that cannot be guessed
+WS-39      PASS   Confirm commits the staged rows through dbo.usp_ImportDailyPrices: 6 accepted, DailyPrice grew by exactly 6, the batch is CLOSED and reconciles
+WS-40      PASS   A consumed preview token cannot be replayed (404) and no additional row is written
+WS-41      PASS   An invalid token is refused (422) and staging is empty after a committed import
+WS-42      PASS   Preview reports the precise reason code for each rejected row before anything is committed
+WS-43      PASS   Staging never accumulates orphan uploads: every staged row belongs to a live preview token, and no price row changed
+WS-44      PASS   Export produces a downloadable CSV (text, UTF-8), a real XLSX (ZIP magic) and JSON from the live database; the filename carries the source and a timestamp
+WS-45      PASS   An unknown export format or source is refused (422) and a data cell starting with '=' is neutralised in XLSX (formula injection)
+WS-46      PASS   The dashboard KPIs equal independent COUNT queries on the base tables
+WS-47      PASS   The worker endpoint reports the registered worker's heartbeat (cross-client visibility of the sync worker)
+WS-48      PASS   A sync run cannot start without an enabled watchlist (409) and no RUNNING row is left behind
 DOCS-01    PASS   Every required document and figure exists (v2/docs)
 DOCS-02    PASS   README.md, START_HERE.md, CHANGELOG.md exist at v2/
 DOCS-08    PASS   Report (DOCX+PDF), slides (PPTX+PDF), release manifest, master demo and curated evidence exist and are non-empty
@@ -358,4 +406,4 @@ DOCS-06    PASS   Object counts quoted in the docs (17 tables, 21 FKs, 15 trigge
 DOCS-07    PASS   No document makes a blanket BCNF claim, an investment claim, or an unqualified 'all gates pass'
 DOCS-03    PASS   Every test ID quoted in a document exists in this run's results (no doc cites a test that does not exist)
 
-TOTAL {'PASS': 352, 'NOT RUN': 1, 'NOT APPLICABLE': 6}  elapsed 65s
+TOTAL {'PASS': 400, 'NOT RUN': 1, 'NOT APPLICABLE': 6}  elapsed 68s

@@ -177,8 +177,26 @@ def build():
                                  (17.3,"import_ok","E2E-10 · Sổ cái sau khi nhập")]:
             pic(s,R.FINAL/"e2e_screens"/(name+".png"),x,3.3,w=15.4)
             tb(s,x,14.6,15.4,1.8,caption,16,True)
+    s = new("Lớp workstation (schema app): ứng dụng quản trị dữ liệu", n); n += 1
+    table(s, ["Lớp", "Schema", "Đối tượng"], [("Lõi V2", "dbo, stg", "17 bảng, 6 view, 5 thủ tục, 6 hàm, 15 trigger"),
+                                              ("Lớp api", "api", "7 view, 8 hàm trả bảng, 1 thủ tục"),
+                                              ("Workstation (bổ sung)", "app", "10 bảng, 14 view, 12 thủ tục, 3 hàm trả bảng, 16 truy vấn")], 1.5, 3.4, 30.8, [7, 4, 19], 15, 1.3)
+    bullets(s, ["Không sửa lõi, không sửa schema api — chỉ thêm; cài theo thứ tự, chặn bằng extended property MarketLabWorkstation",
+                "Mọi đối tượng app do dbo sở hữu ⇒ chuỗi quyền sở hữu: ml_app_reader / ml_app_operator làm việc mà không có quyền trên bảng gốc",
+                "16 truy vấn thư viện (W01–W16) lưu trong app.QueryLibrary; client chỉ gửi QueryId + tham số đã bind, không bao giờ gửi SQL",
+                "Khám phá CSDL từ sys.*: bảng, cột, ràng buộc, chỉ mục, khoá ngoại, định nghĩa đối tượng",
+                "Màn hình Integrity & transactions chạy thật PK/FK/UNIQUE/NOT NULL/CHECK/DEFAULT/COMMIT/ROLLBACK và báo mã lỗi engine trả về"], y=9.4, h=9, size=18, gap=8)
+    s = new("Dữ liệu thị trường thật: nạp, đồng bộ, nhập hai bước", n); n += 1
+    bullets(s, ["VNDIRECT public API v4 → marketlab_api/marketdata.py → staging → dbo.usp_ImportDailyPrices → dbo.DailyPrice",
+                "Dataset REAL_MARKET_VN30_EOD: 30 mã VN30, OHLCV ngày, giá không điều chỉnh; mọi giá trị đến từ phản hồi nhà cung cấp",
+                "Dòng bị SQL Server từ chối (CHECK/OHLC/lịch) ghi vào dbo.ImportReject; không vá dữ liệu",
+                "Quyền phân phối chưa xác lập: RightsStatus = PUBLIC_ENDPOINT_RIGHTS_UNVERIFIED; trigger tr_ModelRun_Guard cấm gắn mô hình vào dataset REAL_MARKET",
+                "Worker nền đọc app.vw_SyncStatus, ghi nhịp tim vào app.WorkerHeartbeat; chỉ mục lọc UX_SyncRun_Active bảo đảm một lần chạy mỗi dataset",
+                "usp_StartSyncRun tự đóng lần chạy RUNNING treo quá 30 phút thành FAILED rồi mở lần mới (lần thứ hai bị từ chối 53018)",
+                "Nhập hai bước: preview (app.usp_PreviewImport, chưa ghi giá) → confirm (dbo.usp_ImportDailyPrices); token một lần, hạn 2 giờ",
+                "Xuất CSV/XLSX/JSON từ chính thủ tục đọc; ô bắt đầu bằng = + - @ được vô hiệu hoá"], size=19, gap=10)
     s = new("Kết quả kiểm thử tích hợp" if integrated else "Kiểm thử theo bằng chứng lưu trữ", n); n += 1
-    grp = [(g, R.GRP[g]["PASS"], ", ".join(f"{R.GRP[g][st]} {st}" for st in R.GRP[g] if st != "PASS") or "—") for g in ["DEP", "INT", "EVAL", "PROC", "IMP", "SEC", "CONC", "MIG", "QRY", "DEMO", "COMPAT", "APP", "E2E", "DOCS"] if g in R.GRP]
+    grp = [(g, R.GRP[g]["PASS"], ", ".join(f"{R.GRP[g][st]} {st}" for st in R.GRP[g] if st != "PASS") or "—") for g in ["DEP", "INT", "EVAL", "PROC", "IMP", "SEC", "CONC", "MIG", "QRY", "DEMO", "COMPAT", "APP", "E2E", "WS", "DOCS"] if g in R.GRP]
     table(s, ["Nhóm", "PASS", "Khác"], grp, 1.5, 3.2, 17, [4, 3, 8], 12, 0.80)
     bullets(s, [f"Commit {R.SHA} • {len(R.TESTS)} bản ghi: " + ", ".join(f"{R.TOT[k]} {k}" for k in ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"] if R.TOT[k]),
                 f"44 test V1 chạy nguyên văn: {R.COMPAT_UNCHANGED} PASS, {R.COMPAT_NA} NOT APPLICABLE có giải thích",

@@ -354,6 +354,29 @@ Schema api thêm 7 view, 8 hàm trả bảng và 1 thủ tục trên 17 bảng l
 
 POST /v1/imports kiểm tra CSV, tính SHA-256 và ghi staging theo UUID. dbo.usp_ImportDailyPrices quản lý giao dịch. ABORT hoàn tác giá khi lỗi và ghi đợt FAILED riêng. SKIP giữ dòng hợp lệ. Xác minh qua sổ cái và đếm lại giá.
 
+## Lớp workstation (schema app) — ứng dụng quản trị dữ liệu thị trường
+
+Lớp thứ ba bổ sung (không sửa lõi và không sửa schema api): 10 bảng, 12 thủ tục, 3 hàm trả bảng và 14 view trong schema `app`, do `dbo` sở hữu để chuỗi quyền sở hữu cho phép hai user WITHOUT LOGIN làm việc mà không cần quyền trên bảng gốc. Cài đặt theo thứ tự và được chặn bằng extended property `MarketLabWorkstation` (mã 52901).
+
+| Nhóm chức năng | Đối tượng SQL | Màn hình |
+|---|---|---|
+| Tổng quan vận hành | `app.vw_Dashboard`, `app.vw_SyncStatus`, `app.vw_WorkerStatus`, `app.vw_SyncRun` | Command center, Synchronization |
+| Dữ liệu thị trường | `app.fn_MarketInstruments`, `app.fn_PriceHistory`, `app.fn_MarketBreadth` | Market data |
+| Thư viện truy vấn (16 câu) | `app.QueryLibrary`, `app.usp_RunLibraryQuery` | Query library |
+| Thủ tục / hàm / view | `app.ProcedureInfo`, `app.FunctionInfo`, `app.ViewInfo`, `app.usp_EvaluateFunction`, `app.usp_PreviewView` | Stored procedures, Functions, Reports & views |
+| Khám phá CSDL | `app.vw_TableCatalog`, `ColumnCatalog`, `ConstraintCatalog`, `IndexCatalog`, `RelationshipCatalog`, `ObjectCatalog`, `app.usp_BrowseTable` | Database explorer |
+| Nhập hai bước | `app.usp_PreviewImport`, `app.ImportPreview` → `dbo.usp_ImportDailyPrices` | Import & export |
+| Đồng bộ tự động | `marketlab_api/worker.py`, `app.SyncSettings`, `app.SyncRun`, `app.usp_StartSyncRun`, `app.usp_FinishSyncRun`, `app.usp_Heartbeat` | Synchronization |
+| Minh hoạ toàn vẹn và chỉ mục | `app.usp_IntegrityDemo`, `app.usp_IndexDemo` với `SET STATISTICS IO ON` | Integrity & transactions, Index performance |
+
+**Dữ liệu thị trường thật.** Dataset `REAL_MARKET_VN30_EOD` được nạp từ endpoint công khai của VNDIRECT (30 mã VN30, OHLCV ngày, giá không điều chỉnh). Mọi giá trị lưu vào `dbo.DailyPrice` đều lấy từ phản hồi của nhà cung cấp; dòng SQL Server từ chối được `dbo.usp_ImportDailyPrices` ghi vào `dbo.ImportReject` và đếm trong `app.SyncRun`. Quyền phân phối lại **chưa** được xác lập (`RightsStatus = PUBLIC_ENDPOINT_RIGHTS_UNVERIFIED`), nên dataset này không dùng cho mô hình: trigger `tr_ModelRun_Guard` chặn gắn lần chạy mô hình vào dataset `REAL_MARKET`.
+
+**Đồng bộ và khoá.** `app.usp_StartSyncRun` đóng một lần chạy `RUNNING` treo quá 30 phút thành `FAILED` (kèm lý do) rồi mở lần chạy mới; một chỉ mục duy nhất có điều kiện `UX_SyncRun_Active` bảo đảm mỗi dataset chỉ có một lần chạy hoạt động, lần thứ hai bị từ chối với mã 53018. Worker nền đọc `app.vw_SyncStatus` và ghi nhịp tim vào `app.WorkerHeartbeat`, nên trạng thái của nó quan sát được từ SQL Server chứ không chỉ từ tiến trình Python.
+
+**Nhập hai bước.** `POST /v1/workstation/imports/preview` ghi tệp vào `stg.DailyPriceImport`, để `app.usp_PreviewImport` phân loại từng dòng (cùng chín lý do như trên) và trả về token + bản xem trước; **chưa** ghi giá. `POST /v1/workstation/imports/confirm` mới gọi `dbo.usp_ImportDailyPrices`. Token dùng một lần, hết hạn sau 2 giờ, và staging của các bản xem trước hết hạn được dọn tự động.
+
+**Xuất dữ liệu.** `POST /v1/workstation/export` sinh CSV (UTF-8 có BOM), XLSX (openpyxl) hoặc JSON từ chính các thủ tục đọc, nên tệp khớp với màn hình; ô văn bản bắt đầu bằng `=`, `+`, `-`, `@` được vô hiệu hoá để tránh chèn công thức.
+
 # 21. Kiểm thử
 
 Kết quả lưu trữ, chỉ đại diện commit ghi ở đây. Xem FINAL_RELEASE_AUDIT.md cho bản tích hợp. Lần chạy trên SQL Server {ENG} {ED}, commit `{SHA}`: **{len(TESTS)} bản ghi** — """ + ", ".join(f"{TOT[s]} {s}" for s in ["PASS", "FAIL", "BLOCKED", "NOT RUN", "NOT APPLICABLE"] if TOT[s]) + """.
@@ -362,7 +385,7 @@ Kết quả lưu trữ, chỉ đại diện commit ghi ở đây. Xem FINAL_RELE
         (g, d, GRP[g]["PASS"], ", ".join(f"{GRP[g][s]} {s}" for s in GRP[g] if s != "PASS") or "—") for g, d in [
             ("DEP", "triển khai mới / lặp lại, kiểm kê đối tượng"), ("INT", "ràng buộc, trigger, mã lỗi chính xác"), ("EVAL", "định nghĩa đánh giá = oracle độc lập"),
             ("PROC", "thủ tục, giao dịch, savepoint"), ("IMP", "nhập liệu, sổ cái, từ chối"), ("SEC", "vai trò, GRANT/DENY"), ("CONC", "hai phiên, cô lập, deadlock"),
-            ("MIG", "migration V1→V2"), ("QRY", "30 truy vấn = phép tính độc lập"), ("DEMO", "các tệp demo SSMS"), ("COMPAT", "44 test V1 nguyên văn trên V2"), ("APP", "API, quyền và nhập đồng thời"), ("E2E", "trình duyệt đối chiếu SQL"), ("DOCS", "tài liệu nhất quán")] if g in GRP], 20) + f"""
+            ("MIG", "migration V1→V2"), ("QRY", "30 truy vấn = phép tính độc lập"), ("DEMO", "các tệp demo SSMS"), ("COMPAT", "44 test V1 nguyên văn trên V2"), ("APP", "API, quyền và nhập đồng thời"), ("E2E", "trình duyệt đối chiếu SQL"), ("WS", "lớp workstation: 16 truy vấn, đồng bộ, khám phá CSDL, nhập hai bước"), ("DOCS", "tài liệu nhất quán")] if g in GRP], 20) + f"""
 
 Chi tiết từng test (mô tả, kỳ vọng, thực tế, thời điểm UTC, phiên bản engine, SHA): `evidence/final/results.json` và `SUMMARY.md`.
 

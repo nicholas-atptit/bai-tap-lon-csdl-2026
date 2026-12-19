@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "v2" / "evidence" / "runs"
 FINAL = ROOT / "v2" / "evidence" / "final"
-NEED = {"APP", "E2E", "DEP", "INT", "EVAL", "PROC", "IMP", "SEC", "CONC", "MIG", "COMPAT", "QRY", "DEMO", "DOCS"}
+NEED = {"APP", "E2E", "DEP", "INT", "EVAL", "PROC", "IMP", "SEC", "CONC", "MIG", "COMPAT", "QRY", "DEMO", "WS", "DOCS"}
 COPY = ["results.json", "summary.txt", "query_outputs.json", "migration_schema_diff.json", "v1_tests_on_v2.log", "v1_queries_on_v2.log", "deploy_main.log"]
 
 def redact(text: str) -> str:

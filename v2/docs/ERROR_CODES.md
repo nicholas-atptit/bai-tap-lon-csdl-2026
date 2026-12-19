@@ -59,6 +59,35 @@ Lỗi hệ thống thường gặp trong test: `547` (CHECK/FK), `2627`/`2601` (
 | 51055 | Hiệu chỉnh giá cần lý do (`@Reason`) | P `usp_InsertDailyPrice` |
 | 51100 | Xung đột khi nạp dữ liệu mẫu (mã hạt giống) | `03_insert_sample_data.sql` |
 
+## Lớp workstation (schema `app`)
+
+| Mã | Ý nghĩa | Nơi phát |
+|---|---|---|
+| 52901 | Cài đặt sai thứ tự: thiếu lớp `api` (20) hoặc thiếu schema `app` (21) | `20_workstation_schema.sql`, `21_workstation_api.sql` |
+| 53001 | `MaxRows` ngoài 1..20000; `ParamsJson`/`ArgsJson` không phải JSON object | P `app.usp_RunLibraryQuery`, P `app.usp_EvaluateFunction` |
+| 53002 | Không có truy vấn với `QueryId` này trong thư viện | P `app.usp_RunLibraryQuery` |
+| 53003 | `Offset` âm | P `app.usp_BrowseTable`, P `app.usp_PreviewView` |
+| 53004 | Bảng không được phép duyệt / không có cột đọc được | P `app.usp_BrowseTable` |
+| 53005 | Chuỗi tìm kiếm dài quá 200 ký tự | P `app.usp_BrowseTable` |
+| 53006 | Cột sắp xếp không thuộc bảng | P `app.usp_BrowseTable` |
+| 53007 | View không có trong danh mục hiển thị hoặc không tồn tại | P `app.usp_PreviewView` |
+| 53008 | Tên minh hoạ toàn vẹn không hợp lệ | P `app.usp_IntegrityDemo` |
+| 53009 | Hàm không có trong danh mục hiển thị / không có bộ xử lý | P `app.usp_EvaluateFunction` |
+| 53011 | `TickersJson`/`DatesJson` không phải mảng JSON, hoặc thiếu `ObservedThrough` | P `app.usp_EnsureMarket` |
+| 53012 | Dataset không tồn tại | P `app.usp_PreviewImport`, P `app.usp_IndexDemo`, P `app.usp_EnsureMarket` |
+| 53013 | Cấu hình đồng bộ / đồng bộ chỉ áp dụng cho dataset `REAL_MARKET` | P `app.usp_SetSyncSettings`, P `app.usp_StartSyncRun` |
+| 53014 | Chu kỳ đồng bộ ngoài 5..1440 phút | P `app.usp_SetSyncSettings` |
+| 53015 | Ngày bắt đầu backfill ở tương lai | P `app.usp_SetSyncSettings` |
+| 53016 | Chế độ đo chỉ mục phải là `INDEXED` hoặc `SCAN` | P `app.usp_IndexDemo` |
+| 53017 | Chế độ đồng bộ không hợp lệ (chỉ `MANUAL`, `BACKFILL`, `SCHEDULED`) | P `app.usp_StartSyncRun` |
+| 53018 | Đã có một lần đồng bộ đang chạy cho dataset này (chỉ mục lọc `UX_SyncRun_Active`) | P `app.usp_StartSyncRun` |
+| 53019 | Trạng thái kết thúc không hợp lệ | P `app.usp_FinishSyncRun` |
+| 53020 | Lần chạy `FAILED` phải có thông điệp lỗi | P `app.usp_FinishSyncRun` |
+| 53021 | Chỉ lần chạy đang `RUNNING` mới được kết thúc | P `app.usp_FinishSyncRun` |
+| 53022 | Trạng thái worker không hợp lệ | P `app.usp_Heartbeat` |
+
+Mã do engine trả về (2627 trùng khoá, 547 vi phạm FK/CHECK, 515 NOT NULL) được màn hình Integrity & transactions hiển thị nguyên văn để đối chiếu với kỳ vọng.
+
 ## Quy tắc diễn giải
 
 * **Mức khả phục hồi.** Lỗi do thủ tục tự kiểm tra (ví dụ 51041 qua `usp_AddPrediction`) đến ở `XACT_STATE() = 1`: người gọi có thể tiếp tục. Lỗi do **trigger** `THROW` bên trong `TRY…CATCH` của người gọi đưa giao dịch về `XACT_STATE() = -1` (phải `ROLLBACK`); nếu không có `TRY…CATCH`, engine huỷ **toàn bộ** giao dịch. Chi tiết và số liệu đo ở `TRANSACTIONS_CONCURRENCY.md`.

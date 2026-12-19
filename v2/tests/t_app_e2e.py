@@ -36,6 +36,8 @@ def run_all(rec: Recorder, ctx: dict):
         return
     name, rc, out = deploy_v2("e2e")
     rc1, o1 = sqlcmd(None, text=(APP / "sql" / "10_api_layer.sql").read_text(encoding="utf-8-sig").replace("MarketLabV2_Demo", name))
+    for _script in ("20_workstation_schema.sql", "21_workstation_api.sql", "22_workstation_seed.sql"):
+        sqlcmd(None, text=(APP / "sql" / _script).read_text(encoding="utf-8-sig").replace("MarketLabV2_Demo", name))
     d = connect(name)
     S = lambda q, *p: rows(d, q, *p)
     port = _free_port()
@@ -90,7 +92,7 @@ def run_all(rec: Recorder, ctx: dict):
             go("stocks"); sel(2); page.wait_for_selector("[data-testid=stocks-table] tbody tr")
             page.fill("input[type=search]", "")
             exp = {r[0]: (r[1], r[2]) for r in S("SELECT s.Ticker,(SELECT COUNT(*) FROM dbo.DailyPrice p WHERE p.DatasetId=2 AND p.StockId=s.StockId),"
-                                                  "CASE WHEN EXISTS(SELECT 1 FROM dbo.IndexMembership m WHERE m.IndexId=(SELECT UniverseIndexId FROM dbo.Dataset WHERE DatasetId=2) AND m.StockId=s.StockId AND (SELECT ObservedThrough FROM dbo.Dataset WHERE DatasetId=2) BETWEEN m.ValidFrom AND m.ValidTo) THEN 'Có' ELSE 'Không' END "
+                                                  "CASE WHEN EXISTS(SELECT 1 FROM dbo.IndexMembership m WHERE m.IndexId=(SELECT UniverseIndexId FROM dbo.Dataset WHERE DatasetId=2) AND m.StockId=s.StockId AND (SELECT ObservedThrough FROM dbo.Dataset WHERE DatasetId=2) BETWEEN m.ValidFrom AND m.ValidTo) THEN 'Yes' ELSE 'No' END "
                                                   "FROM dbo.Stock s WHERE s.MarketId=(SELECT MarketId FROM dbo.Dataset WHERE DatasetId=2)")}
             page.wait_for_function("document.querySelectorAll('[data-testid=stocks-table] tbody tr').length>=8 || document.querySelector('[data-testid=pager-range]')")
             got = {}
@@ -113,7 +115,7 @@ def run_all(rec: Recorder, ctx: dict):
                 cal_ui[tr.locator("td").first.inner_text()] = (int(_n(tr.locator("td[data-col=StocksWithPrice]").inner_text())), (lambda v: None if v is None else int(v))(_n(tr.locator("td[data-col=MissingInUniverse]").inner_text())))
             rec.check("E2E-04", G, "Trading-calendar screen (dataset 2): per-session price count and missing-in-universe count equal direct SQL for all 42 sessions; sessions beyond ObservedThrough show — (not 0)", (42, True),
                       lambda: (len(cal_ui), cal_ui == cal_exp), "")
-            page.check("text=Chỉ phiên có mã thiếu giá"); page.wait_for_timeout(400); page.wait_for_load_state("networkidle")
+            page.check("text=Only sessions with a missing instrument in the universe"); page.wait_for_timeout(400); page.wait_for_load_state("networkidle")
             gap_days = sorted(k for k, v in cal_exp.items() if v[1])
             rec.check("E2E-04b", G, "Gaps-only filter lists exactly the sessions with a missing-in-universe stock", gap_days,
                       lambda: sorted(tr.locator("td").first.inner_text() for tr in page.locator("[data-testid=calendar-table] tbody tr").all()), "")
@@ -123,16 +125,16 @@ def run_all(rec: Recorder, ctx: dict):
             sid = scalar(d, "SELECT StockId FROM dbo.Stock WHERE Ticker='DEMO01'")
             px = S("SELECT TradeDate,ClosePrice,Volume FROM dbo.DailyPrice WHERE DatasetId=1 AND StockId=? ORDER BY TradeDate", sid)
             closes = [float(r[1]) for r in px]
-            page.select_option("select[aria-label='Mã cổ phiếu']", "DEMO01"); page.wait_for_selector("[data-testid=series-title]:has-text('DEMO01')")
+            page.select_option("select[aria-label='Ticker']", "DEMO01"); page.wait_for_selector("[data-testid=series-title]:has-text('DEMO01')")
             rec.check("E2E-05", G, "Market screen DEMO01: observations, last close, period return, highest/lowest close, total volume equal direct SQL; the price chart's text alternative names the same number of observations",
                       (len(px), closes[-1], round((closes[-1] / closes[0] - 1) * 100, 2), max(closes), min(closes), sum(r[2] for r in px), len(px)),
                       lambda: (int(_n(T("kpi-Observations").inner_text())), _n(T("kpi-LastClose").inner_text()), _n(T("kpi-PeriodReturnPct").inner_text()), _n(T("kpi-HighestClose").inner_text()), _n(T("kpi-LowestClose").inner_text()), int(_n(T("kpi-TotalVolume").inner_text())),
-                               int(re.search(r"; (\d+) quan sát", page.locator("[data-testid='chart-Giá đóng cửa'] svg").get_attribute("aria-label")).group(1))), "")
-            page.locator("[data-testid='chart-Giá đóng cửa'] input[type=range]").fill("0")
+                               int(re.search(r"; (\d+) observations", page.locator("[data-testid='chart-Close price'] svg").get_attribute("aria-label")).group(1))), "")
+            page.locator("[data-testid='chart-Close price'] input[type=range]").fill("0")
             rec.check("E2E-05b", G, "Chart inspector: at the first observation the tooltip shows that date and its exact close; MA20 is reported as unavailable (history shorter than 20 sessions)",
                       (px[0][0].isoformat(), f"{float(px[0][1]):.4f}", True),
-                      lambda: (page.locator("[data-testid='tooltip-Giá đóng cửa']").inner_text().split("\n")[0].strip(), re.search(r"Đóng cửa: ([\d.,]+)", page.locator("[data-testid='tooltip-Giá đóng cửa']").inner_text()).group(1),
-                               "MA20: chưa đủ lịch sử" in page.locator("[data-testid='tooltip-Giá đóng cửa']").inner_text()), "")
+                      lambda: (page.locator("[data-testid='tooltip-Close price']").inner_text().split("\n")[0].strip(), re.search(r"Close: ([\d.,]+)", page.locator("[data-testid='tooltip-Close price']").inner_text()).group(1),
+                               "not available" in page.locator("[data-testid='tooltip-Close price']").inner_text()), "")
             shot("market")
             # ---- E2E-06 compare
             go("compare"); sel(1); page.wait_for_selector("fieldset.chips input[type=checkbox]")
@@ -190,9 +192,9 @@ def run_all(rec: Recorder, ctx: dict):
             good = tmp / "good.csv"; good.write_text(hdr + "".join(f"DEMO0{i},{x},10,11,9,10.5,{500 * i}\n" for x in days for i in (1, 2)), encoding="utf-8")
             bad_f = tmp / "bad.csv"; bad_f.write_text(hdr + f"DEMO03,{days[0]},10,11,9,10.5,100\nDEMO03,{days[1]},abc,11,9,10,100\nZZZ999,{days[0]},10,11,9,10,100\n", encoding="utf-8")
             n0 = scalar(d, "SELECT COUNT(*) FROM dbo.DailyPrice")
-            go("data"); sel(3); page.wait_for_selector("form[aria-label='Nhập CSV']")
-            page.select_option("form[aria-label='Nhập CSV'] select", "3")
-            page.set_input_files("input[type=file]", str(good)); page.click("button:has-text('Nhập')"); page.wait_for_selector("[data-testid=import-result]")
+            go("data"); sel(3); page.wait_for_selector("form[aria-label='CSV import']")
+            page.select_option("form[aria-label='CSV import'] select", "3")
+            page.set_input_files("input[type=file]", str(good)); page.click("button:has-text('Import')"); page.wait_for_selector("[data-testid=import-result]")
             rec.check("E2E-10", G, "Import in the browser (dataset 3): the page reports 6 accepted; DailyPrice grew by exactly 6; the ledger batch is CLOSED and reconciles with the data", (6, n0 + 6, "CLOSED", 1),
                       lambda: (int(_n(T("import-accepted").inner_text())), scalar(d, "SELECT COUNT(*) FROM dbo.DailyPrice"), scalar(d, "SELECT TOP(1) Status FROM dbo.ImportBatch ORDER BY BatchId DESC"),
                                scalar(d, "SELECT TOP(1) LedgerMatchesData FROM dbo.vw_ImportBatchSummary ORDER BY BatchId DESC")), "")
@@ -200,7 +202,7 @@ def run_all(rec: Recorder, ctx: dict):
             go("overview"); page.wait_for_selector("[data-testid=kpi-PriceRows]")
             rec.check("E2E-10b", G, "Reloading the overview shows the new totals (PriceRows and ImportBatches rose) — the page reads the live database", (n0 + 6, scalar(d, "SELECT COUNT(*) FROM dbo.ImportBatch")),
                       lambda: (int(_n(T("kpi-PriceRows").inner_text())), int(_n(T("kpi-ImportBatches").inner_text()))), "")
-            go("data"); sel(3); page.set_input_files("input[type=file]", str(bad_f)); page.click("button:has-text('Nhập')"); page.wait_for_selector("[data-testid=import-error]")
+            go("data"); sel(3); page.set_input_files("input[type=file]", str(bad_f)); page.click("button:has-text('Import')"); page.wait_for_selector("[data-testid=import-error]")
             rec.check("E2E-10c", G, "A refused ABORT import shows the SQL error code 51053 and the FAILED batch; no price row was added", (True, True, n0 + 6),
                       lambda: ("SQL_51053" in T("import-error").inner_text(), "FAILED" in T("import-error").inner_text(), scalar(d, "SELECT COUNT(*) FROM dbo.DailyPrice")), "")
             shot("import_refused")

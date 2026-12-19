@@ -70,3 +70,104 @@ export interface UploadResult {
   batch: { batch_id: number; status: string; rows_received: number; rows_accepted: number; rows_already_present: number; rows_rejected: number; sha256: string; failure_reason: string | null };
 }
 export interface SqlMapEntry { id: string; screen: string; method: string; path: string; role: string; objects: string[]; core: string[]; what: string }
+
+/* ------------------------------------------------------------------ workstation (schema app) */
+export interface DashboardRow {
+  Instruments: number; MarketInstruments: number; Datasets: number; MarketDatasets: number; PriceObservations: number; MarketObservations: number;
+  TradingDaysRepresented: number; MarketTradingDays: number; ModelRuns: number; Predictions: number; ImportBatches: number;
+  FailedImportBatches: number; OpenImportBatches: number; RejectedRows: number; LastObservationDate: string | null;
+  MarketLastObservationDate: string | null; LastImportAt: string | null; LastSuccessfulImportAt: string | null; EmptyMarketDatasets: number;
+}
+export interface InstrumentRow {
+  DatasetId: number; DatasetCode: string; DataKind: string; PriceUnit: string; StockId: number; Ticker: string; CompanyName: string | null;
+  Exchange: string | null; MarketName: string | null; IndustryName: string | null; FirstTradeDate: string | null; LastTradeDate: string | null;
+  PriceRows: number; LastSessionDate: string | null; LastClose: N; PrevClose: N; ChangeAbs: N; ChangePct: N; LastVolume: N;
+  LastBatchId: number | null; LastSourceKind: string | null; LastSourceLabel: string | null; LastSourceLoadedAt: string | null;
+}
+export interface PriceHistoryRow {
+  DatasetId: number; DatasetCode: string; StockId: number; Ticker: string; CompanyName: string | null; TradeDate: string;
+  OpenPrice: N; HighPrice: N; LowPrice: N; ClosePrice: N; Volume: N; PrevClose: N; ChangeAbs: N; ChangePct: N;
+  BatchId: number | null; LoadedAt: string | null; SourceKind: string | null; SourceLabel: string | null;
+}
+export interface BreadthRow {
+  TradeDate: string; InstrumentsTraded: number; Advancers: number; Decliners: number; Unchanged: number;
+  WithoutPreviousSession: number; TotalVolume: number; AverageClose: N;
+}
+export interface TableCatalogRow {
+  SchemaName: string; TableName: string; EstimatedRows: number; ColumnCount: number; ForeignKeyCount: number; IndexCount: number;
+  HasPrimaryKey: boolean; HasTriggers: boolean; AllowsRowBrowse: boolean;
+}
+export interface ColumnCatalogRow {
+  SchemaName: string; TableName: string; OrdinalPosition: number; ColumnName: string; DataType: string; IsNullable: boolean;
+  IsIdentity: boolean; IsComputed: boolean; DefaultDefinition: string | null; IsPrimaryKey: boolean; InUniqueConstraint: boolean;
+  IsForeignKey: boolean; IsIndexed: boolean;
+}
+export interface ConstraintRow {
+  SchemaName: string; TableName: string; ConstraintName: string; ConstraintType: string; Definition: string | null; ReferencedTable: string | null;
+}
+export interface IndexRow {
+  SchemaName: string; TableName: string; IndexName: string; IndexType: string; IsUnique: boolean; IsPrimaryKey: boolean; HasFilter: boolean;
+  FilterDefinition: string | null; KeyColumns: string; IncludedColumns: string | null;
+}
+export interface RelationshipRow {
+  ForeignKeyName: string; ParentTable: string; ReferencedTable: string; ParentColumns: string; ReferencedColumns: string;
+  OnDelete: string; OnUpdate: string; IsDisabled: boolean; IsNotTrusted: boolean;
+}
+export interface ObjectCatalogRow {
+  SchemaName: string; ObjectName: string; ObjectType: string; IsProcedure: boolean; IsFunction: boolean; IsView: boolean;
+  CreatedAt: string | null; ModifiedAt: string | null; Definition: string;
+}
+export interface QueryLibraryRow {
+  QueryId: string; Category: string; Title: string; Objective: string; Concepts: string; SqlText: string; ParamsJson: string;
+  SourceRef: string | null; SortOrder: number;
+}
+export interface QueryLibraryParam { key: string; label: string; type: string; default?: string }
+export interface QueryRunResult {
+  query_id: string; row_count: number; columns: string[]; items: Record<string, unknown>[]; elapsed_ms: number;
+  params: Record<string, string>; max_rows: number;
+}
+export interface ProcedureCatalogRow {
+  ProcedureName: string; Title: string; Purpose: string; ParametersNote: string; ResultNote: string; TransactionNote: string;
+  ErrorNote: string; SortOrder: number; LiveParameters: string | null;
+}
+export interface FunctionCatalogRow {
+  FunctionName: string; Title: string; Purpose: string; ParametersNote: string; ResultNote: string; ExampleSql: string;
+  SortOrder: number; LiveParameters: string | null;
+}
+export interface ViewCatalogRow {
+  ViewName: string; Title: string; Purpose: string; SupportsDatasetFilter: boolean; SortOrder: number; Definition?: string;
+}
+export interface ViewPreviewResponse { view: string; total: number; limit: number; offset: number; items: Record<string, unknown>[]; columns: string[] }
+export interface SyncStatusRow {
+  DatasetId: number; DatasetCode: string; DataKind: string; ObservedThrough: string; LastStoredSession: string | null;
+  StoredObservations: number; InstrumentsStored: number; AutoEnabled: boolean | null; IntervalMinutes: number | null;
+  BackfillStartDate: string | null; SettingsUpdatedAt: string | null; LastSyncRunId: number | null; LastSyncStatus: string | null;
+  LastSuccessfulSyncAt: string | null; RunningSyncs: number; EnabledTickers: number;
+}
+export interface SyncRunRow {
+  SyncRunId: number; DatasetId: number; DatasetCode: string; Mode: string; Status: string; Provider: string;
+  RequestedFrom: string | null; RequestedTo: string | null; TickersRequested: number; TickersSucceeded: number; RowsFetched: number;
+  RowsInserted: number; RowsAlreadyPresent: number; RowsRejected: number; BatchId: number | null; StartedAt: string;
+  FinishedAt: string | null; DurationSeconds: number | null; ErrorMessage: string | null; TriggeredBy: string | null;
+}
+export interface WorkerStatusRow { WorkerName: string; LastSeenAt: string; Status: string; Note: string | null; SecondsSinceHeartbeat: number }
+export interface SyncNowResult {
+  sync_run_id: number; dataset_id: number; provider: string; mode: string; status: string; tickers_requested: number;
+  tickers_succeeded: number; rows_fetched: number; rows_new: number; rows_already_present: number;
+  batch: { batch_id: number; status: string; rows_received: number; rows_accepted: number; rows_already_present: number; rows_rejected: number; sha256: string; failure_reason: string | null } | null;
+  provider_failures: string[]; elapsed_s: number;
+}
+export interface IntegrityResult {
+  DemoCase: string; ExpectedErrorNumber: number | null; ObservedErrorNumber: number | null; OutcomeAsExpected: boolean; Detail: string;
+}
+export interface IndexDemoResult { mode: string; dataset_id: number; row: Record<string, unknown> | null; logical_reads: number | null; messages: string[] }
+export interface ImportPreviewResult {
+  token: string; file_name: string; sha256: string; dataset_id: number; on_reject: string;
+  summary: { TotalRows: number; RowsToInsert: number; RowsAlreadyPresent: number; RowsRejected: number };
+  rows: { RowNumber: number; ReasonCode: string | null; ReasonDetail: string | null; RawRecord: string }[];
+}
+export interface CompareStockResult {
+  summary: { Ticker: string; CommonDates: number; FirstDate: string; LastDate: string; FirstClose: number; LastClose: number; PeriodReturnPct: N; MaxIndex100: number; MinIndex100: number; MeanVolume: N }[];
+  items: { Ticker: string; TradeDate: string; ClosePrice: number; Index100: number }[];
+  elapsed_ms: number;
+}

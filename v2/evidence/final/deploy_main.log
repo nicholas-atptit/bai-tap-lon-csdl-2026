@@ -1,8 +1,8 @@
 Changed database context to 'master'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
 Market: input 1 rows, inserted 1
 Industry: input 2 rows, inserted 2
 Stock: input 8 rows, inserted 8
@@ -17,11 +17,11 @@ TargetDefinition: input 1 rows, inserted 1
 ModelRun: input 4 rows, inserted 4
 ForecastOrigin: input 68 rows, inserted 68
 Prediction: input 482 rows, inserted 482
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
-Changed database context to 'MarketLabV2_t_52497260746645_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
+Changed database context to 'MarketLabV2_t_261219105947_main'.
 Result|DatabaseName|SchemaVersion
 ------|------------|-------------
-DEPLOY_COMPLETE|MarketLabV2_t_52497260746645_main|2.0
+DEPLOY_COMPLETE|MarketLabV2_t_261219105947_main|2.0

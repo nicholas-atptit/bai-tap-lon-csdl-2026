@@ -1,8 +1,8 @@
-## Ứng viên tích hợp V2.1 · chưa phát hành
+## Ứng dụng workstation (V2.2) · đã chạy và kiểm thử trên SQL Server cục bộ
 
-Lõi V2 giữ 17 bảng, 21 FK, 31 CHECK, 15 trigger và 3 role. Số view / thủ tục / hàm lần lượt là 4 / 4 / 3 ở V1, 6 / 5 / 6 ở lõi V2 và 13 / 6 / 14 sau khi cài schema api. Hai user WITHOUT LOGIN thuộc các role hiện có. Có 11 màn hình, nhập CSV qua staging và kiểm tra Q17 sau demo 03.
+Bản này bổ sung **lớp ứng dụng quản trị dữ liệu thị trường** trên nền lõi V2 đã kiểm chứng: schema `app` (10 bảng, 14 view, 12 thủ tục, 3 hàm trả bảng, 16 truy vấn thư viện), nạp **dữ liệu VN30 thật** từ endpoint công khai của VNDIRECT, đồng bộ tự động bằng worker nền, nhập hai bước có xem trước, xuất CSV/XLSX/JSON, khám phá CSDL từ `sys.*`, màn hình minh hoạ toàn vẹn và chỉ mục. Giao diện React được thiết kế lại hoàn toàn bằng tiếng Anh (sidebar, light/dark, 22 màn hình).
 
-Xem [cách chạy](app/README.md) và [quyết định phát hành](FINAL_RELEASE_AUDIT.md). Các số liệu và cổng kiểm thử bên dưới thuộc bản lõi trước tích hợp.
+Không sửa lõi V2 và không sửa `10_api_layer.sql`; mọi thứ thêm vào là bổ sung. Lần chạy đầy đủ gần nhất: **407 bản ghi — 400 PASS, 1 NOT RUN (CONC-20), 6 NOT APPLICABLE, 0 FAIL** (`evidence/final/SUMMARY.md`). Ma trận truy vết yêu cầu của môn học: [`docs/REQUIREMENT_TRACEABILITY.md`](docs/REQUIREMENT_TRACEABILITY.md).
 
 # MarketLab VN30 V2 — cơ sở dữ liệu quan hệ cho dữ liệu thị trường và đánh giá dự báo
 
@@ -32,7 +32,7 @@ Bài tập lớn **Cơ sở dữ liệu** (PTIT) — Lương Minh Quân, B24DCKD
 | View / Thủ tục / Hàm | 4 / 4 / 3 | 6 / 5 / 6 |
 | Chỉ mục phụ (ngoài PK/UQ) | 4 | 7 |
 | Vai trò CSDL tự tạo | 0 | 3 |
-| Truy vấn nghiệp vụ | 16 | 30 |
+| Truy vấn nghiệp vụ | 16 | 30 (lõi) + 16 thư viện trong `app` |
 
 Kết quả kiểm thử, lỗi V1 đã tái hiện, cổng chấp nhận: xem `evidence/final/SUMMARY.md`, `docs/BASELINE_AUDIT.md`, `docs/GATES.md`. **Không có con số nào trong README này được nhập tay ngoài bảng trên, vốn lấy từ lần đo.**
 

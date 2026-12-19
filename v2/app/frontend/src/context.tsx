@@ -5,7 +5,7 @@ export interface DatasetContext {
   datasets: Dataset[];
   dataset: Dataset;
   setDatasetId: (id: number) => void;
-  reload: () => void; // re-read the dataset list after an import changed the counts
+  reload: () => void; // re-read the dataset list after a write
 }
 export const Ctx = createContext<DatasetContext | null>(null);
 export function useDataset(): DatasetContext {

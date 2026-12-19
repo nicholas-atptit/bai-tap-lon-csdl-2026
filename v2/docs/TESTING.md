@@ -9,6 +9,8 @@ SQL Server (đã thử: 17.0.1165.4 Standard Developer, xác thực Windows, quy
 uv run --no-project --with pyodbc python v2/tests/run_suite.py
 # một vài nhóm
 uv run --no-project --with pyodbc python v2/tests/run_suite.py --only t_eval,t_proc
+# nhóm workstation (schema app, 16 truy vấn, đồng bộ, khám phá CSDL, nhập hai bước)
+uv run --no-project --with pyodbc python v2/tests/run_suite.py --only t_workstation
 # giữ lại CSDL tạm để soi
 uv run --no-project --with pyodbc python v2/tests/run_suite.py --only t_eval --keep
 

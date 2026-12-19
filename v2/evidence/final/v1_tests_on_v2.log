@@ -1,21 +1,21 @@
-Changed database context to 'MarketLabV2_t_34158625550510_v1c'.
+Changed database context to 'MarketLabV2_t_261219110032_v1c'.
 TestName|Status|Evidence
 --------|------|--------
 AsOf prevents future actuals|PASS|Executed; all writes rolled back
-CHECK negative volume|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_Volume". The conflict occurred in database "MarketLabV2_t_34158625550510_v1c", table "dbo.DailyPrice", column 'Volume'.
-CHECK OHLC range|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_OHLC". The conflict occurred in database "MarketLabV2_t_34158625550510_v1c", table "dbo.DailyPrice".
-CHECK positive price|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_Positive". The conflict occurred in database "MarketLabV2_t_34158625550510_v1c", table "dbo.DailyPrice".
-CHECK probability|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_Prediction_Probability". The conflict occurred in database "MarketLabV2_t_34158625550510_v1c", table "dbo.Prediction", column 'ProbabilityPositive'.
-CHECK target ordering|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_ForecastOrigin_Dates". The conflict occurred in database "MarketLabV2_t_34158625550510_v1c", table "dbo.ForecastOrigin".
+CHECK negative volume|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_Volume". The conflict occurred in database "MarketLabV2_t_261219110032_v1c", table "dbo.DailyPrice", column 'Volume'.
+CHECK OHLC range|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_OHLC". The conflict occurred in database "MarketLabV2_t_261219110032_v1c", table "dbo.DailyPrice".
+CHECK positive price|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_DailyPrice_Positive". The conflict occurred in database "MarketLabV2_t_261219110032_v1c", table "dbo.DailyPrice".
+CHECK probability|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_Prediction_Probability". The conflict occurred in database "MarketLabV2_t_261219110032_v1c", table "dbo.Prediction", column 'ProbabilityPositive'.
+CHECK target ordering|PASS|547: The UPDATE statement conflicted with the CHECK constraint "CK_ForecastOrigin_Dates". The conflict occurred in database "MarketLabV2_t_261219110032_v1c", table "dbo.ForecastOrigin".
 COMMIT then ROLLBACK|PASS|Executed; all writes rolled back
 Constraints enabled and trusted|PASS|Executed; all writes rolled back
 DEFAULT load timestamp|PASS|Executed; all writes rolled back
 DEFAULT stock flag|PASS|Executed; all writes rolled back
-FK rejects date outside calendar|FAIL|515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_34158625550510_v1c.dbo.DailyPrice'; column does not allow nulls. INSERT fails.
-FK rejects unknown industry|PASS|547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Stock_Industry". The conflict occurred in database "MarketLabV2_t_34158625550510_v1c", table "dbo.Industry", column 'IndustryId'.
+FK rejects date outside calendar|FAIL|515: Cannot insert the value NULL into column 'BatchId', table 'MarketLabV2_t_261219110032_v1c.dbo.DailyPrice'; column does not allow nulls. INSERT fails.
+FK rejects unknown industry|PASS|547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Stock_Industry". The conflict occurred in database "MarketLabV2_t_261219110032_v1c", table "dbo.Industry", column 'IndustryId'.
 Functions return/zero/null|PASS|Executed; all writes rolled back
 Missing endpoint excluded|PASS|Executed; all writes rolled back
-NOT NULL rejects missing name|PASS|515: Cannot insert the value NULL into column 'IndustryName', table 'MarketLabV2_t_34158625550510_v1c.dbo.Industry'; column does not allow nulls. INSERT fails.
+NOT NULL rejects missing name|PASS|515: Cannot insert the value NULL into column 'IndustryName', table 'MarketLabV2_t_261219110032_v1c.dbo.Industry'; column does not allow nulls. INSERT fails.
 PK rejects duplicate|PASS|2627: Violation of PRIMARY KEY constraint 'PK_Market'. Cannot insert duplicate key in object 'dbo.Market'. The duplicate key value is (1).
 Schema thirteen tables|FAIL|51900: Table count
 SP compare incompatible targets|PASS|51020: Khong so sanh khac dataset hoac dinh nghia bien muc tieu.
