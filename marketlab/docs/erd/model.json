@@ -1,0 +1,2323 @@
+{
+ "conceptual": {
+  "title": "Mô hình khái niệm",
+  "width": 1275,
+  "height": 600,
+  "attributes": false,
+  "boxes": [
+   {
+    "id": "Industry",
+    "x": 30,
+    "y": 40,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Ngành",
+    "sub": "Lĩnh vực và phân ngành ICB",
+    "h": 55
+   },
+   {
+    "id": "Instrument",
+    "x": 350,
+    "y": 40,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Mã chứng khoán",
+    "sub": "Cổ phiếu niêm yết",
+    "h": 55
+   },
+   {
+    "id": "DailyPrice",
+    "x": 670,
+    "y": 40,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Giá theo ngày",
+    "sub": "OHLCV cuối ngày",
+    "h": 55
+   },
+   {
+    "id": "Dataset",
+    "x": 990,
+    "y": 40,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Tập dữ liệu",
+    "sub": "Đơn vị giá, cơ sở điều chỉnh",
+    "h": 55
+   },
+   {
+    "id": "Exchange",
+    "x": 350,
+    "y": 210,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Sàn giao dịch",
+    "sub": "HOSE, HNX",
+    "h": 55
+   },
+   {
+    "id": "TradingSession",
+    "x": 670,
+    "y": 210,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Phiên giao dịch",
+    "sub": "Ngày giao dịch của một sàn",
+    "h": 55
+   },
+   {
+    "id": "ImportBatch",
+    "x": 990,
+    "y": 210,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Lô nhập",
+    "sub": "Một lần nạp dữ liệu",
+    "h": 55
+   },
+   {
+    "id": "IndexSnapshot",
+    "x": 30,
+    "y": 380,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Đợt công bố chỉ số",
+    "sub": "Thành phần tại một ngày",
+    "h": 55
+   },
+   {
+    "id": "MarketIndex",
+    "x": 350,
+    "y": 380,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Chỉ số thị trường",
+    "sub": "VN-Index, VN30, HNX30",
+    "h": 55
+   },
+   {
+    "id": "IndexPrice",
+    "x": 670,
+    "y": 380,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Giá chỉ số",
+    "sub": "Giá trị chỉ số theo ngày",
+    "h": 55
+   },
+   {
+    "id": "SyncJob",
+    "x": 990,
+    "y": 380,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Lượt đồng bộ",
+    "sub": "Một lần chạy từ nhà cung cấp",
+    "h": 55
+   },
+   {
+    "id": "DataSource",
+    "x": 670,
+    "y": 510,
+    "w": 215,
+    "keysOnly": false,
+    "label": "Nguồn dữ liệu",
+    "sub": "Nhà cung cấp hoặc tệp tải lên",
+    "h": 55
+   }
+  ],
+  "edges": [
+   {
+    "points": [
+     [
+      350,
+      67.5
+     ],
+     [
+      245,
+      67.5
+     ]
+    ],
+    "label": "phân loại",
+    "optional": true,
+    "manyBoth": false,
+    "child": "Instrument",
+    "parent": "Industry",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      67.5
+     ],
+     [
+      565,
+      67.5
+     ]
+    ],
+    "label": "ghi giá của",
+    "optional": false,
+    "manyBoth": false,
+    "child": "DailyPrice",
+    "parent": "Instrument",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      885,
+      67.5
+     ],
+     [
+      990,
+      67.5
+     ]
+    ],
+    "label": "thuộc",
+    "optional": false,
+    "manyBoth": false,
+    "child": "DailyPrice",
+    "parent": "Dataset",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      457.5,
+      95
+     ],
+     [
+      457.5,
+      210
+     ]
+    ],
+    "label": "niêm yết tại",
+    "optional": false,
+    "manyBoth": false,
+    "child": "Instrument",
+    "parent": "Exchange",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      237.5
+     ],
+     [
+      565,
+      237.5
+     ]
+    ],
+    "label": "mở phiên",
+    "optional": false,
+    "manyBoth": false,
+    "child": "TradingSession",
+    "parent": "Exchange",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      1097.5,
+      210
+     ],
+     [
+      1097.5,
+      95
+     ]
+    ],
+    "label": "nạp vào",
+    "optional": false,
+    "manyBoth": false,
+    "child": "ImportBatch",
+    "parent": "Dataset",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      850,
+      95
+     ],
+     [
+      850,
+      160
+     ],
+     [
+      940,
+      160
+     ],
+     [
+      940,
+      237
+     ],
+     [
+      990,
+      237
+     ]
+    ],
+    "label": "ghi bởi",
+    "optional": false,
+    "manyBoth": false,
+    "child": "DailyPrice",
+    "parent": "ImportBatch",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      457.5,
+      380
+     ],
+     [
+      457.5,
+      265
+     ]
+    ],
+    "label": "công bố",
+    "optional": false,
+    "manyBoth": false,
+    "child": "MarketIndex",
+    "parent": "Exchange",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      245,
+      407.5
+     ],
+     [
+      350,
+      407.5
+     ]
+    ],
+    "label": "có các đợt",
+    "optional": false,
+    "manyBoth": false,
+    "child": "IndexSnapshot",
+    "parent": "MarketIndex",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      407.5
+     ],
+     [
+      565,
+      407.5
+     ]
+    ],
+    "label": "có giá trị",
+    "optional": false,
+    "manyBoth": false,
+    "child": "IndexPrice",
+    "parent": "MarketIndex",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      137,
+      380
+     ],
+     [
+      137,
+      160
+     ],
+     [
+      400,
+      160
+     ],
+     [
+      400,
+      95
+     ]
+    ],
+    "label": "bao gồm (M:N)",
+    "optional": false,
+    "manyBoth": true,
+    "child": "IndexSnapshot",
+    "parent": "Instrument",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      1205,
+      407
+     ],
+     [
+      1232,
+      407
+     ],
+     [
+      1232,
+      78
+     ],
+     [
+      1205,
+      78
+     ]
+    ],
+    "label": "làm mới",
+    "optional": false,
+    "manyBoth": false,
+    "child": "SyncJob",
+    "parent": "Dataset",
+    "labelAt": [
+     1227,
+     300
+    ]
+   },
+   {
+    "points": [
+     [
+      1205,
+      55
+     ],
+     [
+      1258,
+      55
+     ],
+     [
+      1258,
+      537
+     ],
+     [
+      885,
+      537
+     ]
+    ],
+    "label": "lấy từ",
+    "optional": false,
+    "manyBoth": false,
+    "child": "Dataset",
+    "parent": "DataSource",
+    "labelAt": [
+     1253,
+     300
+    ]
+   },
+   {
+    "points": [
+     [
+      1097.5,
+      380
+     ],
+     [
+      1097.5,
+      265
+     ]
+    ],
+    "label": "tạo ra",
+    "optional": true,
+    "manyBoth": false,
+    "child": "SyncJob",
+    "parent": "ImportBatch",
+    "labelAt": null
+   }
+  ]
+ },
+ "physical-market": {
+  "title": "Mô hình vật lý: dữ liệu thị trường",
+  "width": 1250,
+  "height": 675,
+  "attributes": true,
+  "boxes": [
+   {
+    "id": "DataSource",
+    "x": 20,
+    "y": 30,
+    "w": 236,
+    "keysOnly": false,
+    "label": "DataSource",
+    "columns": [
+     {
+      "name": "SourceId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "SourceCode",
+      "type": "varchar(20)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "SourceName",
+      "type": "nvarchar(100)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "SourceKind",
+      "type": "varchar(20)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "Url",
+      "type": "nvarchar(400)",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "UsageNote",
+      "type": "nvarchar(400)",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 152
+   },
+   {
+    "id": "Dataset",
+    "x": 345,
+    "y": 30,
+    "w": 236,
+    "keysOnly": false,
+    "label": "Dataset",
+    "columns": [
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "DatasetCode",
+      "type": "varchar(30)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "SourceId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK"
+      ]
+     },
+     {
+      "name": "AdjustmentBasis",
+      "type": "varchar(12)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "PriceUnit",
+      "type": "nvarchar(60)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "Description",
+      "type": "nvarchar(400)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CreatedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 172
+   },
+   {
+    "id": "DailyPrice",
+    "x": 670,
+    "y": 30,
+    "w": 236,
+    "keysOnly": false,
+    "label": "DailyPrice",
+    "columns": [
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "TradeDate",
+      "type": "date",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "OpenPrice",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "HighPrice",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "LowPrice",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "ClosePrice",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "Volume",
+      "type": "bigint",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "BatchId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK"
+      ]
+     }
+    ],
+    "h": 212
+   },
+   {
+    "id": "Instrument",
+    "x": 995,
+    "y": 30,
+    "w": 236,
+    "keysOnly": false,
+    "label": "Instrument",
+    "columns": [
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "ExchangeId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "Ticker",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "CompanyNameVi",
+      "type": "nvarchar(200)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CompanyNameEn",
+      "type": "nvarchar(200)",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "ShortName",
+      "type": "nvarchar(100)",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "Isin",
+      "type": "char(12)",
+      "nullable": true,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "ListedDate",
+      "type": "date",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "IndustryId",
+      "type": "int",
+      "nullable": true,
+      "keys": [
+       "FK"
+      ]
+     },
+     {
+      "name": "IsTracked",
+      "type": "bit",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CreatedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 252
+   },
+   {
+    "id": "ImportBatch",
+    "x": 670,
+    "y": 306,
+    "w": 236,
+    "keysOnly": true,
+    "label": "ops.ImportBatch",
+    "columns": [
+     {
+      "name": "BatchId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "UQ"
+      ]
+     }
+    ],
+    "h": 52
+   },
+   {
+    "id": "Exchange",
+    "x": 995,
+    "y": 500,
+    "w": 236,
+    "keysOnly": false,
+    "label": "Exchange",
+    "columns": [
+     {
+      "name": "ExchangeId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "ExchangeCode",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "ExchangeName",
+      "type": "nvarchar(100)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CurrencyCode",
+      "type": "char(3)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "DailyPriceLimitPct",
+      "type": "decimal(4,2)",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 132
+   },
+   {
+    "id": "TradingSession",
+    "x": 670,
+    "y": 500,
+    "w": 236,
+    "keysOnly": false,
+    "label": "TradingSession",
+    "columns": [
+     {
+      "name": "ExchangeId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "TradeDate",
+      "type": "date",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "SourceId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK"
+      ]
+     }
+    ],
+    "h": 92
+   },
+   {
+    "id": "IndexPrice",
+    "x": 345,
+    "y": 440,
+    "w": 236,
+    "keysOnly": false,
+    "label": "IndexPrice",
+    "columns": [
+     {
+      "name": "IndexId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "TradeDate",
+      "type": "date",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "OpenValue",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "HighValue",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "LowValue",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CloseValue",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "Volume",
+      "type": "bigint",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 172
+   },
+   {
+    "id": "MarketIndex",
+    "x": 20,
+    "y": 440,
+    "w": 236,
+    "keysOnly": false,
+    "label": "MarketIndex",
+    "columns": [
+     {
+      "name": "IndexId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "ExchangeId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK"
+      ]
+     },
+     {
+      "name": "IndexCode",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "IndexName",
+      "type": "nvarchar(100)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "SourceId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK"
+      ]
+     }
+    ],
+    "h": 132
+   }
+  ],
+  "edges": [
+   {
+    "points": [
+     [
+      345,
+      111.0
+     ],
+     [
+      256,
+      111.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "Dataset",
+    "parent": "DataSource",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      126.0
+     ],
+     [
+      581,
+      126.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "DailyPrice",
+    "parent": "Dataset",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      906,
+      146.0
+     ],
+     [
+      995,
+      146.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "DailyPrice",
+    "parent": "Instrument",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      788.0,
+      242
+     ],
+     [
+      788.0,
+      306
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "DailyPrice",
+    "parent": "ImportBatch",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      1113.0,
+      282
+     ],
+     [
+      1113.0,
+      500
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "Instrument",
+    "parent": "Exchange",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      906,
+      556.0
+     ],
+     [
+      995,
+      556.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "TradingSession",
+    "parent": "Exchange",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      345,
+      516.0
+     ],
+     [
+      256,
+      516.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "IndexPrice",
+    "parent": "MarketIndex",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      543
+     ],
+     [
+      635,
+      543
+     ],
+     [
+      635,
+      400
+     ],
+     [
+      130,
+      400
+     ],
+     [
+      130,
+      182
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "TradingSession",
+    "parent": "DataSource",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      60,
+      440
+     ],
+     [
+      60,
+      182
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "MarketIndex",
+    "parent": "DataSource",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      130,
+      572
+     ],
+     [
+      130,
+      662
+     ],
+     [
+      1100,
+      662
+     ],
+     [
+      1100,
+      632
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "MarketIndex",
+    "parent": "Exchange",
+    "labelAt": null
+   }
+  ]
+ },
+ "physical-reference": {
+  "title": "Mô hình vật lý: phân loại và thành phần chỉ số",
+  "width": 1250,
+  "height": 620,
+  "attributes": true,
+  "boxes": [
+   {
+    "id": "Industry",
+    "x": 40,
+    "y": 50,
+    "w": 236,
+    "keysOnly": false,
+    "label": "Industry",
+    "columns": [
+     {
+      "name": "IndustryId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "IcbCode",
+      "type": "char(4)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "NameEn",
+      "type": "nvarchar(100)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "NameVi",
+      "type": "nvarchar(100)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "ParentIndustryId",
+      "type": "int",
+      "nullable": true,
+      "keys": [
+       "FK"
+      ]
+     }
+    ],
+    "h": 132
+   },
+   {
+    "id": "Instrument",
+    "x": 350,
+    "y": 30,
+    "w": 236,
+    "keysOnly": false,
+    "label": "Instrument",
+    "columns": [
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "ExchangeId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "Ticker",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "CompanyNameVi",
+      "type": "nvarchar(200)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CompanyNameEn",
+      "type": "nvarchar(200)",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "ShortName",
+      "type": "nvarchar(100)",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "Isin",
+      "type": "char(12)",
+      "nullable": true,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "ListedDate",
+      "type": "date",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "IndustryId",
+      "type": "int",
+      "nullable": true,
+      "keys": [
+       "FK"
+      ]
+     },
+     {
+      "name": "IsTracked",
+      "type": "bit",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CreatedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 252
+   },
+   {
+    "id": "Exchange",
+    "x": 670,
+    "y": 50,
+    "w": 236,
+    "keysOnly": false,
+    "label": "Exchange",
+    "columns": [
+     {
+      "name": "ExchangeId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "ExchangeCode",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "ExchangeName",
+      "type": "nvarchar(100)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CurrencyCode",
+      "type": "char(3)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "DailyPriceLimitPct",
+      "type": "decimal(4,2)",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 132
+   },
+   {
+    "id": "IndexSnapshotMember",
+    "x": 350,
+    "y": 420,
+    "w": 236,
+    "keysOnly": false,
+    "label": "IndexSnapshotMember",
+    "columns": [
+     {
+      "name": "SnapshotId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     }
+    ],
+    "h": 72
+   },
+   {
+    "id": "IndexSnapshot",
+    "x": 670,
+    "y": 380,
+    "w": 236,
+    "keysOnly": false,
+    "label": "IndexSnapshot",
+    "columns": [
+     {
+      "name": "SnapshotId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "IndexId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "AsOfDate",
+      "type": "date",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "SourceId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "EvidenceNote",
+      "type": "nvarchar(500)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RecordedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 152
+   },
+   {
+    "id": "MarketIndex",
+    "x": 970,
+    "y": 380,
+    "w": 236,
+    "keysOnly": false,
+    "label": "MarketIndex",
+    "columns": [
+     {
+      "name": "IndexId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "ExchangeId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK"
+      ]
+     },
+     {
+      "name": "IndexCode",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "IndexName",
+      "type": "nvarchar(100)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "SourceId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK"
+      ]
+     }
+    ],
+    "h": 132
+   },
+   {
+    "id": "DataSource",
+    "x": 970,
+    "y": 550,
+    "w": 236,
+    "keysOnly": true,
+    "label": "DataSource",
+    "columns": [
+     {
+      "name": "SourceId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     }
+    ],
+    "h": 52
+   }
+  ],
+  "edges": [
+   {
+    "points": [
+     [
+      350,
+      136.0
+     ],
+     [
+      276,
+      136.0
+     ]
+    ],
+    "label": "",
+    "optional": true,
+    "manyBoth": false,
+    "child": "Instrument",
+    "parent": "Industry",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      586,
+      136.0
+     ],
+     [
+      670,
+      136.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "Instrument",
+    "parent": "Exchange",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      468.0,
+      420
+     ],
+     [
+      468.0,
+      282
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "IndexSnapshotMember",
+    "parent": "Instrument",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      586,
+      456.0
+     ],
+     [
+      670,
+      456.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "IndexSnapshotMember",
+    "parent": "IndexSnapshot",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      906,
+      451.0
+     ],
+     [
+      970,
+      451.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "IndexSnapshot",
+    "parent": "MarketIndex",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      1088.0,
+      380
+     ],
+     [
+      1088.0,
+      116.0
+     ],
+     [
+      906,
+      116.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "MarketIndex",
+    "parent": "Exchange",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      788.0,
+      532
+     ],
+     [
+      788.0,
+      576.0
+     ],
+     [
+      970,
+      576.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "IndexSnapshot",
+    "parent": "DataSource",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      1088.0,
+      512
+     ],
+     [
+      1088.0,
+      550
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "MarketIndex",
+    "parent": "DataSource",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      140,
+      182
+     ],
+     [
+      140,
+      230
+     ],
+     [
+      10,
+      230
+     ],
+     [
+      10,
+      90
+     ],
+     [
+      40,
+      90
+     ]
+    ],
+    "label": "",
+    "optional": true,
+    "manyBoth": false,
+    "child": "Industry",
+    "parent": "Industry",
+    "labelAt": null
+   }
+  ]
+ },
+ "physical-operations": {
+  "title": "Mô hình vật lý: nhập liệu và đồng bộ",
+  "width": 1250,
+  "height": 680,
+  "attributes": true,
+  "boxes": [
+   {
+    "id": "Dataset",
+    "x": 30,
+    "y": 40,
+    "w": 236,
+    "keysOnly": true,
+    "label": "Dataset",
+    "columns": [
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     }
+    ],
+    "h": 52
+   },
+   {
+    "id": "ImportBatch",
+    "x": 345,
+    "y": 20,
+    "w": 236,
+    "keysOnly": false,
+    "label": "ops.ImportBatch",
+    "columns": [
+     {
+      "name": "BatchId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "Channel",
+      "type": "varchar(16)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "SourceLabel",
+      "type": "nvarchar(200)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "ContentSha256",
+      "type": "char(64)",
+      "nullable": false,
+      "keys": [
+       "UQ"
+      ]
+     },
+     {
+      "name": "RowsReceived",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsAccepted",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsDuplicate",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsFlagged",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsRejected",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "Status",
+      "type": "varchar(8)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "FailureReason",
+      "type": "nvarchar(400)",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "CreatedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "CreatedBy",
+      "type": "sysname",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 312
+   },
+   {
+    "id": "ImportReject",
+    "x": 670,
+    "y": 20,
+    "w": 236,
+    "keysOnly": false,
+    "label": "ops.ImportReject",
+    "columns": [
+     {
+      "name": "BatchId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "RowNumber",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "ReasonCode",
+      "type": "varchar(24)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "ReasonDetail",
+      "type": "nvarchar(300)",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "RawRecord",
+      "type": "nvarchar(500)",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 132
+   },
+   {
+    "id": "DailyPrice",
+    "x": 670,
+    "y": 200,
+    "w": 236,
+    "keysOnly": true,
+    "label": "DailyPrice",
+    "columns": [
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "TradeDate",
+      "type": "date",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     }
+    ],
+    "h": 92
+   },
+   {
+    "id": "PriceRevision",
+    "x": 995,
+    "y": 160,
+    "w": 236,
+    "keysOnly": false,
+    "label": "ops.PriceRevision",
+    "columns": [
+     {
+      "name": "RevisionId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "TradeDate",
+      "type": "date",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "OldOpen … OldVolume",
+      "type": "snapshot",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "NewOpen … NewVolume",
+      "type": "snapshot",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "Status",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "DetectedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "ResolvedAt",
+      "type": "datetime2",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "ResolvedBy",
+      "type": "sysname",
+      "nullable": true,
+      "keys": []
+     }
+    ],
+    "h": 232
+   },
+   {
+    "id": "SyncSchedule",
+    "x": 20,
+    "y": 250,
+    "w": 236,
+    "keysOnly": false,
+    "label": "ops.SyncSchedule",
+    "columns": [
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "IsEnabled",
+      "type": "bit",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "IntervalMinutes",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "HistoryStartDate",
+      "type": "date",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "UpdatedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     }
+    ],
+    "h": 132
+   },
+   {
+    "id": "SyncJob",
+    "x": 345,
+    "y": 410,
+    "w": 236,
+    "keysOnly": false,
+    "label": "ops.SyncJob",
+    "columns": [
+     {
+      "name": "JobId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     },
+     {
+      "name": "DatasetId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "Mode",
+      "type": "varchar(12)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "Status",
+      "type": "varchar(10)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RequestedFrom",
+      "type": "date",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RequestedTo",
+      "type": "date",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "BatchId",
+      "type": "int",
+      "nullable": true,
+      "keys": [
+       "FK",
+       "UQ"
+      ]
+     },
+     {
+      "name": "StartedAt",
+      "type": "datetime2",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "FinishedAt",
+      "type": "datetime2",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "ErrorMessage",
+      "type": "nvarchar(1000)",
+      "nullable": true,
+      "keys": []
+     }
+    ],
+    "h": 232
+   },
+   {
+    "id": "SyncJobItem",
+    "x": 670,
+    "y": 420,
+    "w": 236,
+    "keysOnly": false,
+    "label": "ops.SyncJobItem",
+    "columns": [
+     {
+      "name": "JobId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK",
+       "FK"
+      ]
+     },
+     {
+      "name": "Status",
+      "type": "varchar(8)",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsFetched",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsInserted",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsFlagged",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "RowsRejected",
+      "type": "int",
+      "nullable": false,
+      "keys": []
+     },
+     {
+      "name": "LastBarDate",
+      "type": "date",
+      "nullable": true,
+      "keys": []
+     },
+     {
+      "name": "ErrorMessage",
+      "type": "nvarchar(400)",
+      "nullable": true,
+      "keys": []
+     }
+    ],
+    "h": 212
+   },
+   {
+    "id": "Instrument",
+    "x": 995,
+    "y": 560,
+    "w": 236,
+    "keysOnly": true,
+    "label": "Instrument",
+    "columns": [
+     {
+      "name": "InstrumentId",
+      "type": "int",
+      "nullable": false,
+      "keys": [
+       "PK"
+      ]
+     }
+    ],
+    "h": 52
+   }
+  ],
+  "edges": [
+   {
+    "points": [
+     [
+      345,
+      78
+     ],
+     [
+      266,
+      78
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "ImportBatch",
+    "parent": "Dataset",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      131.0
+     ],
+     [
+      581,
+      131.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "ImportReject",
+    "parent": "ImportBatch",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      214
+     ],
+     [
+      581,
+      214
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "DailyPrice",
+    "parent": "ImportBatch",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      995,
+      261.0
+     ],
+     [
+      906,
+      261.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "PriceRevision",
+    "parent": "DailyPrice",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      143.0,
+      250
+     ],
+     [
+      143.0,
+      92
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "SyncSchedule",
+    "parent": "Dataset",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      345,
+      440
+     ],
+     [
+      8,
+      440
+     ],
+     [
+      8,
+      70
+     ],
+     [
+      30,
+      70
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "SyncJob",
+    "parent": "Dataset",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      463.0,
+      410
+     ],
+     [
+      463.0,
+      332
+     ]
+    ],
+    "label": "",
+    "optional": true,
+    "manyBoth": false,
+    "child": "SyncJob",
+    "parent": "ImportBatch",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      670,
+      526.0
+     ],
+     [
+      581,
+      526.0
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "SyncJobItem",
+    "parent": "SyncJob",
+    "labelAt": null
+   },
+   {
+    "points": [
+     [
+      906,
+      574
+     ],
+     [
+      995,
+      574
+     ]
+    ],
+    "label": "",
+    "optional": false,
+    "manyBoth": false,
+    "child": "SyncJobItem",
+    "parent": "Instrument",
+    "labelAt": null
+   }
+  ]
+ }
+}

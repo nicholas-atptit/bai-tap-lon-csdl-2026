@@ -1,0 +1,164 @@
+[
+ {
+  "number": 1,
+  "key": "title",
+  "title": "MarketLab",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 2,
+  "key": "problem",
+  "title": "Dữ liệu giá rải rác rất dễ sai và khó kiểm tra",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 3,
+  "key": "value",
+  "title": "Một kho dữ liệu của chính mình, kiểm soát được và truy vấn được",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 4,
+  "key": "sqlserver",
+  "title": "Quy tắc nằm trong hệ quản trị, không nằm ở sự cẩn thận của người nhập",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 5,
+  "key": "operation",
+  "title": "Từ nguồn dữ liệu đến màn hình qua một đường đi duy nhất",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 6,
+  "key": "data",
+  "title": "Dữ liệu cuối ngày từ DNSE, đã đối soát từng dòng",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 7,
+  "key": "erd_concept",
+  "title": "Mô hình khái niệm xoay quanh giá theo ngày",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 8,
+  "key": "erd_market",
+  "title": "Thiết kế vật lý: khóa chính ghép chống trùng ngay từ cấu trúc",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 9,
+  "key": "erd_reference",
+  "title": "Danh mục, lịch giao dịch và chỉ số được tách riêng",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 10,
+  "key": "tables",
+  "title": "Mười một bảng nghiệp vụ, mỗi bảng một loại sự việc",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 11,
+  "key": "normal_forms",
+  "title": "Từ một bảng phẳng đến dạng chuẩn 3",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 12,
+  "key": "create",
+  "title": "CREATE TABLE giữ quy tắc ngay trong cấu trúc",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 13,
+  "key": "query_lib",
+  "title": "Mười sáu truy vấn nghiệp vụ, mỗi truy vấn một câu hỏi",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 14,
+  "key": "join",
+  "title": "FULL OUTER JOIN: rổ VN30 thay đổi thế nào giữa hai đợt",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 15,
+  "key": "having",
+  "title": "GROUP BY và HAVING: mã nào đủ lịch sử và thanh khoản",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 16,
+  "key": "objects",
+  "title": "Đóng gói logic: 9 view, 11 thủ tục, 5 hàm",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 17,
+  "key": "txn",
+  "title": "COMMIT hoặc ROLLBACK: nạp trọn vẹn hoặc không nạp gì",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 18,
+  "key": "index_security",
+  "title": "Đúng chỉ mục thì đọc ít hơn hàng trăm lần",
+  "presenter": "Lương Minh Quân"
+ },
+ {
+  "number": 19,
+  "key": "app_overview",
+  "title": "Tổng quan: biết ngay dữ liệu đến đâu và thị trường ra sao",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 20,
+  "key": "app_history",
+  "title": "Dữ liệu thị trường: tìm mã, xem lịch sử giá và biểu đồ",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 21,
+  "key": "app_compare",
+  "title": "So sánh cổ phiếu và lịch giao dịch",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 22,
+  "key": "app_explorer",
+  "title": "Khám phá cơ sở dữ liệu ngay trên web",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 23,
+  "key": "app_import",
+  "title": "Nhập tệp: xem trước, từ chối, rồi mới ghi",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 24,
+  "key": "app_sync",
+  "title": "Đồng bộ, lịch sử và xuất dữ liệu",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 25,
+  "key": "verification",
+  "title": "Đã kiểm chứng những gì và bằng cách nào",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 26,
+  "key": "product",
+  "title": "Dùng được hôm nay, và cần gì để thành sản phẩm thương mại",
+  "presenter": "Phùng Quốc Khánh Nam"
+ },
+ {
+  "number": 27,
+  "key": "conclusion",
+  "title": "Kết luận và hỏi đáp",
+  "presenter": "Phùng Quốc Khánh Nam"
+ }
+]

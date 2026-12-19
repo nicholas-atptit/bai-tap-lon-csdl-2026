@@ -1,0 +1,17 @@
+# provider data and local build output; publication uses an explicit reviewed allowlist
+logs/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+deliverables/sql/02_populate_genuine_data.sql
+deliverables/sql/_verify/
+deliverables/demo/
+# intermediate render assets: the final DOCX/PDF/PPTX already embed them
+deliverables/presentation/crops/
+deliverables/handover/images/
+# the team's own working comparison, not part of the submission package
+docs/COMPARISON.md

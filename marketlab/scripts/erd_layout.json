@@ -1,0 +1,731 @@
+{
+ "conceptual": {
+  "title": "Mô hình khái niệm",
+  "width": 1275,
+  "height": 600,
+  "attributes": false,
+  "boxes": [
+   {
+    "id": "Industry",
+    "x": 30,
+    "y": 40,
+    "label": "Ngành",
+    "sub": "Lĩnh vực và phân ngành ICB"
+   },
+   {
+    "id": "Instrument",
+    "x": 350,
+    "y": 40,
+    "label": "Mã chứng khoán",
+    "sub": "Cổ phiếu niêm yết"
+   },
+   {
+    "id": "DailyPrice",
+    "x": 670,
+    "y": 40,
+    "label": "Giá theo ngày",
+    "sub": "OHLCV cuối ngày"
+   },
+   {
+    "id": "Dataset",
+    "x": 990,
+    "y": 40,
+    "label": "Tập dữ liệu",
+    "sub": "Đơn vị giá, cơ sở điều chỉnh"
+   },
+   {
+    "id": "Exchange",
+    "x": 350,
+    "y": 210,
+    "label": "Sàn giao dịch",
+    "sub": "HOSE, HNX"
+   },
+   {
+    "id": "TradingSession",
+    "x": 670,
+    "y": 210,
+    "label": "Phiên giao dịch",
+    "sub": "Ngày giao dịch của một sàn"
+   },
+   {
+    "id": "ImportBatch",
+    "x": 990,
+    "y": 210,
+    "label": "Lô nhập",
+    "sub": "Một lần nạp dữ liệu"
+   },
+   {
+    "id": "IndexSnapshot",
+    "x": 30,
+    "y": 380,
+    "label": "Đợt công bố chỉ số",
+    "sub": "Thành phần tại một ngày"
+   },
+   {
+    "id": "MarketIndex",
+    "x": 350,
+    "y": 380,
+    "label": "Chỉ số thị trường",
+    "sub": "VN-Index, VN30, HNX30"
+   },
+   {
+    "id": "IndexPrice",
+    "x": 670,
+    "y": 380,
+    "label": "Giá chỉ số",
+    "sub": "Giá trị chỉ số theo ngày"
+   },
+   {
+    "id": "SyncJob",
+    "x": 990,
+    "y": 380,
+    "label": "Lượt đồng bộ",
+    "sub": "Một lần chạy từ nhà cung cấp"
+   },
+   {
+    "id": "DataSource",
+    "x": 670,
+    "y": 510,
+    "label": "Nguồn dữ liệu",
+    "sub": "Nhà cung cấp hoặc tệp tải lên"
+   }
+  ],
+  "edges": [
+   {
+    "child": "Instrument",
+    "parent": "Industry",
+    "from": "L",
+    "to": "R",
+    "label": "phân loại",
+    "optional": true
+   },
+   {
+    "child": "DailyPrice",
+    "parent": "Instrument",
+    "from": "L",
+    "to": "R",
+    "label": "ghi giá của"
+   },
+   {
+    "child": "DailyPrice",
+    "parent": "Dataset",
+    "from": "R",
+    "to": "L",
+    "label": "thuộc"
+   },
+   {
+    "child": "Instrument",
+    "parent": "Exchange",
+    "from": "B",
+    "to": "T",
+    "label": "niêm yết tại"
+   },
+   {
+    "child": "TradingSession",
+    "parent": "Exchange",
+    "from": "L",
+    "to": "R",
+    "label": "mở phiên"
+   },
+   {
+    "child": "ImportBatch",
+    "parent": "Dataset",
+    "from": "T",
+    "to": "B",
+    "label": "nạp vào"
+   },
+   {
+    "child": "DailyPrice",
+    "parent": "ImportBatch",
+    "from": "B",
+    "to": "L",
+    "points": [
+     [
+      850,
+      95
+     ],
+     [
+      850,
+      160
+     ],
+     [
+      940,
+      160
+     ],
+     [
+      940,
+      237
+     ],
+     [
+      990,
+      237
+     ]
+    ],
+    "label": "ghi bởi"
+   },
+   {
+    "child": "MarketIndex",
+    "parent": "Exchange",
+    "from": "T",
+    "to": "B",
+    "label": "công bố"
+   },
+   {
+    "child": "IndexSnapshot",
+    "parent": "MarketIndex",
+    "from": "R",
+    "to": "L",
+    "label": "có các đợt"
+   },
+   {
+    "child": "IndexPrice",
+    "parent": "MarketIndex",
+    "from": "L",
+    "to": "R",
+    "label": "có giá trị"
+   },
+   {
+    "child": "IndexSnapshot",
+    "parent": "Instrument",
+    "from": "T",
+    "to": "L",
+    "offset": 0.75,
+    "label": "bao gồm (M:N)",
+    "manyBoth": true,
+    "points": [
+     [
+      137,
+      380
+     ],
+     [
+      137,
+      160
+     ],
+     [
+      400,
+      160
+     ],
+     [
+      400,
+      95
+     ]
+    ]
+   },
+   {
+    "child": "SyncJob",
+    "parent": "Dataset",
+    "from": "R",
+    "to": "R",
+    "points": [
+     [
+      1205,
+      407
+     ],
+     [
+      1232,
+      407
+     ],
+     [
+      1232,
+      78
+     ],
+     [
+      1205,
+      78
+     ]
+    ],
+    "label": "làm mới",
+    "labelAt": [
+     1227,
+     300
+    ]
+   },
+   {
+    "child": "Dataset",
+    "parent": "DataSource",
+    "from": "R",
+    "to": "R",
+    "points": [
+     [
+      1205,
+      55
+     ],
+     [
+      1258,
+      55
+     ],
+     [
+      1258,
+      537
+     ],
+     [
+      885,
+      537
+     ]
+    ],
+    "label": "lấy từ",
+    "labelAt": [
+     1253,
+     300
+    ]
+   },
+   {
+    "child": "SyncJob",
+    "parent": "ImportBatch",
+    "from": "T",
+    "to": "B",
+    "label": "tạo ra",
+    "optional": true
+   }
+  ]
+ },
+ "physical-market": {
+  "title": "Mô hình vật lý: dữ liệu thị trường",
+  "width": 1250,
+  "height": 675,
+  "attributes": true,
+  "boxes": [
+   {
+    "id": "DataSource",
+    "table": "dbo.DataSource",
+    "x": 20,
+    "y": 30
+   },
+   {
+    "id": "Dataset",
+    "table": "dbo.Dataset",
+    "x": 345,
+    "y": 30
+   },
+   {
+    "id": "DailyPrice",
+    "table": "dbo.DailyPrice",
+    "x": 670,
+    "y": 30
+   },
+   {
+    "id": "Instrument",
+    "table": "dbo.Instrument",
+    "x": 995,
+    "y": 30
+   },
+   {
+    "id": "ImportBatch",
+    "table": "ops.ImportBatch",
+    "x": 670,
+    "y": 306,
+    "keysOnly": true
+   },
+   {
+    "id": "Exchange",
+    "table": "dbo.Exchange",
+    "x": 995,
+    "y": 500
+   },
+   {
+    "id": "TradingSession",
+    "table": "dbo.TradingSession",
+    "x": 670,
+    "y": 500
+   },
+   {
+    "id": "IndexPrice",
+    "table": "dbo.IndexPrice",
+    "x": 345,
+    "y": 440
+   },
+   {
+    "id": "MarketIndex",
+    "table": "dbo.MarketIndex",
+    "x": 20,
+    "y": 440
+   }
+  ],
+  "edges": [
+   {
+    "child": "Dataset",
+    "parent": "DataSource",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "DailyPrice",
+    "parent": "Dataset",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "DailyPrice",
+    "parent": "Instrument",
+    "from": "R",
+    "to": "L"
+   },
+   {
+    "child": "DailyPrice",
+    "parent": "ImportBatch",
+    "from": "B",
+    "to": "T"
+   },
+   {
+    "child": "Instrument",
+    "parent": "Exchange",
+    "from": "B",
+    "to": "T"
+   },
+   {
+    "child": "TradingSession",
+    "parent": "Exchange",
+    "from": "R",
+    "to": "L"
+   },
+   {
+    "child": "IndexPrice",
+    "parent": "MarketIndex",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "TradingSession",
+    "parent": "DataSource",
+    "from": "L",
+    "to": "B",
+    "points": [
+     [
+      670,
+      543
+     ],
+     [
+      635,
+      543
+     ],
+     [
+      635,
+      400
+     ],
+     [
+      130,
+      400
+     ],
+     [
+      130,
+      182
+     ]
+    ]
+   },
+   {
+    "child": "MarketIndex",
+    "parent": "DataSource",
+    "from": "T",
+    "to": "B",
+    "points": [
+     [
+      60,
+      440
+     ],
+     [
+      60,
+      182
+     ]
+    ]
+   },
+   {
+    "child": "MarketIndex",
+    "parent": "Exchange",
+    "from": "B",
+    "to": "B",
+    "points": [
+     [
+      130,
+      572
+     ],
+     [
+      130,
+      662
+     ],
+     [
+      1100,
+      662
+     ],
+     [
+      1100,
+      632
+     ]
+    ]
+   }
+  ],
+  "boxWidth": 236
+ },
+ "physical-reference": {
+  "title": "Mô hình vật lý: phân loại và thành phần chỉ số",
+  "width": 1250,
+  "height": 620,
+  "attributes": true,
+  "boxes": [
+   {
+    "id": "Industry",
+    "table": "dbo.Industry",
+    "x": 40,
+    "y": 50
+   },
+   {
+    "id": "Instrument",
+    "table": "dbo.Instrument",
+    "x": 350,
+    "y": 30
+   },
+   {
+    "id": "Exchange",
+    "table": "dbo.Exchange",
+    "x": 670,
+    "y": 50
+   },
+   {
+    "id": "IndexSnapshotMember",
+    "table": "dbo.IndexSnapshotMember",
+    "x": 350,
+    "y": 420
+   },
+   {
+    "id": "IndexSnapshot",
+    "table": "dbo.IndexSnapshot",
+    "x": 670,
+    "y": 380
+   },
+   {
+    "id": "MarketIndex",
+    "table": "dbo.MarketIndex",
+    "x": 970,
+    "y": 380
+   },
+   {
+    "id": "DataSource",
+    "table": "dbo.DataSource",
+    "x": 970,
+    "y": 550,
+    "keysOnly": true
+   }
+  ],
+  "edges": [
+   {
+    "child": "Instrument",
+    "parent": "Industry",
+    "from": "L",
+    "to": "R",
+    "optional": true
+   },
+   {
+    "child": "Instrument",
+    "parent": "Exchange",
+    "from": "R",
+    "to": "L"
+   },
+   {
+    "child": "IndexSnapshotMember",
+    "parent": "Instrument",
+    "from": "T",
+    "to": "B"
+   },
+   {
+    "child": "IndexSnapshotMember",
+    "parent": "IndexSnapshot",
+    "from": "R",
+    "to": "L"
+   },
+   {
+    "child": "IndexSnapshot",
+    "parent": "MarketIndex",
+    "from": "R",
+    "to": "L"
+   },
+   {
+    "child": "MarketIndex",
+    "parent": "Exchange",
+    "from": "T",
+    "to": "R"
+   },
+   {
+    "child": "IndexSnapshot",
+    "parent": "DataSource",
+    "from": "B",
+    "to": "L"
+   },
+   {
+    "child": "MarketIndex",
+    "parent": "DataSource",
+    "from": "B",
+    "to": "T"
+   },
+   {
+    "child": "Industry",
+    "parent": "Industry",
+    "from": "B",
+    "to": "L",
+    "points": [
+     [
+      140,
+      182
+     ],
+     [
+      140,
+      230
+     ],
+     [
+      10,
+      230
+     ],
+     [
+      10,
+      90
+     ],
+     [
+      40,
+      90
+     ]
+    ],
+    "optional": true
+   }
+  ],
+  "boxWidth": 236
+ },
+ "physical-operations": {
+  "title": "Mô hình vật lý: nhập liệu và đồng bộ",
+  "width": 1250,
+  "height": 680,
+  "attributes": true,
+  "boxes": [
+   {
+    "id": "Dataset",
+    "table": "dbo.Dataset",
+    "x": 30,
+    "y": 40,
+    "keysOnly": true
+   },
+   {
+    "id": "ImportBatch",
+    "table": "ops.ImportBatch",
+    "x": 345,
+    "y": 20
+   },
+   {
+    "id": "ImportReject",
+    "table": "ops.ImportReject",
+    "x": 670,
+    "y": 20
+   },
+   {
+    "id": "DailyPrice",
+    "table": "dbo.DailyPrice",
+    "x": 670,
+    "y": 200,
+    "keysOnly": true
+   },
+   {
+    "id": "PriceRevision",
+    "table": "ops.PriceRevision",
+    "x": 995,
+    "y": 160
+   },
+   {
+    "id": "SyncSchedule",
+    "table": "ops.SyncSchedule",
+    "x": 20,
+    "y": 250
+   },
+   {
+    "id": "SyncJob",
+    "table": "ops.SyncJob",
+    "x": 345,
+    "y": 410
+   },
+   {
+    "id": "SyncJobItem",
+    "table": "ops.SyncJobItem",
+    "x": 670,
+    "y": 420
+   },
+   {
+    "id": "Instrument",
+    "table": "dbo.Instrument",
+    "x": 995,
+    "y": 560,
+    "keysOnly": true
+   }
+  ],
+  "edges": [
+   {
+    "child": "ImportBatch",
+    "parent": "Dataset",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "ImportReject",
+    "parent": "ImportBatch",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "DailyPrice",
+    "parent": "ImportBatch",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "PriceRevision",
+    "parent": "DailyPrice",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "SyncSchedule",
+    "parent": "Dataset",
+    "from": "T",
+    "to": "B"
+   },
+   {
+    "child": "SyncJob",
+    "parent": "Dataset",
+    "from": "L",
+    "to": "L",
+    "points": [
+     [
+      345,
+      440
+     ],
+     [
+      8,
+      440
+     ],
+     [
+      8,
+      70
+     ],
+     [
+      30,
+      70
+     ]
+    ]
+   },
+   {
+    "child": "SyncJob",
+    "parent": "ImportBatch",
+    "from": "T",
+    "to": "B",
+    "optional": true
+   },
+   {
+    "child": "SyncJobItem",
+    "parent": "SyncJob",
+    "from": "L",
+    "to": "R"
+   },
+   {
+    "child": "SyncJobItem",
+    "parent": "Instrument",
+    "from": "R",
+    "to": "L"
+   }
+  ],
+  "boxWidth": 236
+ }
+}
