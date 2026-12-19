@@ -1,5 +1,5 @@
 ﻿/* MarketLab - views, stored procedures and functions. Read only. */
-USE [MarketLab_t_bootstrap_261220064108];
+USE [MarketLab];
 GO
 SET NOCOUNT ON;
 GO

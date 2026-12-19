@@ -1,5 +1,5 @@
 ﻿/* MarketLab - business queries. Identical to app.QueryCatalog, which SQL Lab executes. */
-USE [MarketLab_t_bootstrap_261220064108];
+USE [MarketLab];
 GO
 SET NOCOUNT ON;
 GO

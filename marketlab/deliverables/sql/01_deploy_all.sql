@@ -1,15 +1,15 @@
 ﻿/* MarketLab - complete deployment script (generated from database/versioned and database/repeatable).
    Run in SSMS or:  sqlcmd -S localhost -E -C -b -I -i deploy_all.sql
-   It creates the database [MarketLab_t_bootstrap_261220064108] only if it does not exist and refuses to run over an existing one. */
+   It creates the database [MarketLab] only if it does not exist and refuses to run over an existing one. */
 SET NOCOUNT ON;
 GO
-IF DB_ID(N'MarketLab_t_bootstrap_261220064108') IS NOT NULL THROW 50000, 'Database MarketLab_t_bootstrap_261220064108 already exists. Nothing was changed.', 1;
+IF DB_ID(N'MarketLab') IS NOT NULL THROW 50000, 'Database MarketLab already exists. Nothing was changed.', 1;
 GO
-CREATE DATABASE [MarketLab_t_bootstrap_261220064108];
+CREATE DATABASE [MarketLab];
 GO
-ALTER DATABASE [MarketLab_t_bootstrap_261220064108] SET READ_COMMITTED_SNAPSHOT ON;
+ALTER DATABASE [MarketLab] SET READ_COMMITTED_SNAPSHOT ON;
 GO
-USE [MarketLab_t_bootstrap_261220064108];
+USE [MarketLab];
 GO
 SET ANSI_NULLS ON; SET QUOTED_IDENTIFIER ON;
 GO

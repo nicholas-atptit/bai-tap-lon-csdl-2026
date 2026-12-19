@@ -1,6 +1,6 @@
 ﻿/* MarketLab - constraints and transactions. Every attempt either fails or is rolled back: the script leaves the
    database exactly as it found it. */
-USE [MarketLab_t_bootstrap_261220064108];
+USE [MarketLab];
 GO
 SET NOCOUNT ON; SET ANSI_NULLS ON; SET QUOTED_IDENTIFIER ON;
 GO
